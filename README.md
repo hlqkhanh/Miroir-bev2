@@ -1,95 +1,137 @@
-# Miroir Java
+# Miroir Backend (Java / Spring Boot)
 
-Runtime hiện tại: **Nginx 5003 → hai API 5101/5102 và một worker 5103**, Redis/generation dùng chung, counter hot riêng từng JVM, chat/Socket.IO tạm tắt. Chạy/dừng, kiến trúc và kiểm thử: [DISTRIBUTED_DEPLOYMENT.md](docs/DISTRIBUTED_DEPLOYMENT.md). Frontend dùng bản sao `../miroir/frontend-java` trên cổng 5175.
+Backend service for **MIROIR**, a fashion e-commerce and AI styling platform featuring multi-shop catalog management, transactional checkout, PayOS billing/subscriptions, returns/disputes, virtual try-on, and multimodal RAG outfit recommendations.
 
-Login và OTP/quên mật khẩu hiện có giới hạn IP ở Nginx và quota Redis chung giữa hai API; xem [AUTH_RATE_LIMIT.md](docs/AUTH_RATE_LIMIT.md) về ngưỡng, HTTP 429/Retry-After, Redis auth riêng 6381 và kết quả test.
+Built with **Java 21**, **Spring Boot 4.2**, **MongoDB**, **Redis**, **Redisson**, **Resilience4j**, and **Nginx** as a five-module DDD modular monolith.
 
-Backend Spring Boot 4.2 / Java 21, giữ MongoDB, route và nghiệp vụ của Miroir. JSON response được chuẩn hóa thành success/message/code/result theo thay đổi đã thống nhất. Runtime xử lý bằng Java; không gọi backend Node hay chạy JavaScript để xử lý nghiệp vụ.
+---
 
-## Cấu trúc
+## Runtime Architecture
 
-| Module | Trách nhiệm |
+```text
+React Frontend (frontend-java :5175)
+        │
+        ▼
+  Nginx Gateway (:5003)  ── per-IP rate limits, passive failover, /actuator blocked
+   ├── api-1 (:5101)  ──┐
+   └── api-2 (:5102)  ──┼── MongoDB Atlas (Transactions + Vector Search)
+                        ├── Catalog Redis (:6380, 64 MB allkeys-lru) ── payload, generation, Redisson RLock
+  worker-1 (:5103)   ───┼── Auth Redis    (:6381, 64 MB noeviction)  ── login & OTP token buckets
+                        └── Prometheus + Grafana (:3000)             ── API, JVM, MongoDB, AI circuits
+```
+
+- **Two API instances (`WORKERS_ENABLED=false`)** serve stateless HTTP traffic behind Nginx round-robin with no sticky sessions.
+- **One dedicated worker (`WORKERS_ENABLED=true`)** executes scheduled background workflows (`catalog-cache-outbox`, `catalog-ai`, `product-image-ai`, `expire-orders`, `billing`, `account-media-deletions`, `strategy-reports`) and blocks `/api/*`.
+- **Chat / Socket.IO** is intentionally disabled across gateway, backend (`CHAT_ENABLED=false`, `SOCKET_ENABLED=false`), and `frontend-java` in the current multi-instance topology.
+
+---
+
+## Module Structure
+
+Dependency direction: `controller → application → domain`; `infrastructure` implements domain repositories and application ports; `start` wires configuration, indexes, and worker schedules.
+
+| Module | Responsibility |
 | --- | --- |
-| `miroir-domain` | Aggregate/VO có kiểu: Order, Cart, Product, Shop, Account, ReturnRequest, Dispute, Conversation và các model Billing; repository contract và domain policy. Không phụ thuộc Spring/Mongo/HTTP. |
-| `miroir-application` | Use case riêng theo thao tác và các port có kiểu. Các thao tác ghi dùng `@Transactional`; `*Support` điều phối use case, query projection và tích hợp. |
-| `miroir-infrastructure` | Spring Data MongoDB (`MongoTemplate`, document có kiểu, `MongoTransactionManager`), JWT/bcrypt, POI Excel, Cloudinary, PayOS SDK, Gemini/Groq, PiAPI/Genlook, GHN/GHTK, Resend và Socket.IO. |
-| `miroir-controller` | Route, xác thực request, multipart, rate limit, chuyển dữ liệu và lỗi sang HTTP. |
-| `miroir-start` | Điểm chạy, cấu hình dependency injection, tạo index và lịch worker. |
+| `miroir-domain` | Pure Java aggregates, value objects, domain policies, and repository contracts (`Order`, `Cart`, `Product`, `Shop`, `Account`, `ReturnRequest`, `Dispute`, `Billing*`, `Styling`, `Shipping`). Zero Spring/Mongo/HTTP dependencies. |
+| `miroir-application` | Typed commands, queries, application ports, and `@Transactional` use cases orchestrated by domain `*Support` facades. |
+| `miroir-infrastructure` | Spring Data MongoDB (`MongoTemplate`, `MongoTransactionManager`, transaction retry advisors), Redis catalog cache + Redisson `RLock` + transactional outbox, Redis auth rate limiter, Resilience4j AI circuit breakers, PayOS SDK, Gemini/Groq, PiAPI/Genlook, GHN/GHTK, Cloudinary, Resend, and Apache POI Excel adapters. |
+| `miroir-controller` | 32 REST controllers, stateless Spring Security JWT filter chain (`@PreAuthorize`, `@AuthenticationPrincipal`), direct command binding, standardized `ResultMessage<T>` envelopes, and centralized `@RestControllerAdvice` error handling. |
+| `miroir-start` | Application entrypoint (`--seed-admin` CLI support), Spring configuration classes, MongoDB index bootstrap, and `WorkerSchedule`. |
 
-Hướng phụ thuộc: controller → application → domain; infrastructure triển khai repository của domain và port của application; start ghép các thành phần. Đây là modular monolith theo DDD. Checkout, Cart, tồn kho, Billing/thanh toán, cập nhật Product/Shop, xác thực/profile, vòng đời Order, trả hàng và khiếu nại đã xử lý dữ liệu nghiệp vụ có kiểu. Mongo mapper giữ nguyên collection, schema và dữ liệu cũ. Refactor toàn bộ backend vẫn đang tiếp tục: bảo trì/import catalog, cấu hình/tạo vận đơn, hội thoại, styling và một số phép tính báo cáo còn đường xử lý `Map`. Các JSON projection tương thích và payload provider linh hoạt được giữ ở biên tích hợp. Tiến độ và log mới nhất nằm trong `work/spring-data-oop-progress.json`; các tài liệu DDD trước đó mô tả từng mốc lịch sử.
+---
 
-Transaction dùng `@Transactional(transactionManager = "mongoTransactionManager")` trên Spring bean và `MongoTemplate` dùng chung database factory. `UnitOfWork` tùy biến đã được loại bỏ. Các worker vẫn chia transaction theo từng đơn hàng/hóa đơn/dòng import; gửi email và gọi provider được giữ ngoài các transaction ghi tương ứng. Retry toàn transaction chỉ dành cho `TransientTransactionError`; `UnknownTransactionCommitResult` chỉ retry commit, tránh thực hiện lại nghiệp vụ khi kết quả commit chưa rõ.
+## Key Engineering Highlights
 
-API protected dùng Spring Security stateless JWT, `@PreAuthorize` và `@AuthenticationPrincipal`. Giữ token user/shop/admin hiện có; ownership/subscription vẫn được kiểm tra trong nghiệp vụ. Xem [thiết kế bảo mật và kết quả kiểm thử](docs/SPRING_SECURITY.md), gồm khác biệt 401 trước validation với request chưa xác thực.
+### 1. Security, API Contracts & Two-Layer Auth Throttling
+- **Stateless Spring Security:** Bearer JWT authentication (`USER`, `SHOP_OWNER`, `ADMIN`) verifying live account status per request; resource ownership and subscription eligibility enforced in application workflows. Actuator Prometheus metrics are isolated behind a separate constant-time bearer token (`MIROIR_METRICS_TOKEN`). See [SPRING_SECURITY.md](docs/SPRING_SECURITY.md).
+- **Standardized Contracts:** Unified `{ success, message, code, result }` JSON envelope via `ResultMessage<T>` and `GlobalExceptionHandler`; strict response DTO mapping (`FAIL_ON_UNKNOWN_PROPERTIES`) and null-means-unchanged update semantics. See [TYPED_API_RESULTS.md](docs/TYPED_API_RESULTS.md) and [NULL_UPDATE_CONTRACT.md](docs/NULL_UPDATE_CONTRACT.md).
+- **Two-Layer Auth Rate Limiting:** Nginx per-IP throttling (`limit_req`) combined with atomic Redis token buckets on an isolated `noeviction` Redis (`:6381`) using HMAC-hashed subject keys and fail-closed `503` behavior. See [AUTH_RATE_LIMIT.md](docs/AUTH_RATE_LIMIT.md).
 
-Các workflow bảo trì đã có model/contract/use case riêng cho đóng tài khoản, dọn ảnh, seed admin, migration gói legacy, đối soát hoàn tiền, nhắc chuyển khoản quá hạn và báo cáo định kỳ. Xem [thiết kế và kiểm thử bảo trì](docs/DDD_MAINTENANCE.md).
+### 2. Transactional Checkout, Inventory & Billing
+- **Atomic Checkout & Idempotency:** Multi-shop checkout executes inside native MongoDB transactions (`@Transactional("mongoTransactionManager")`) with conditional variant stock updates (`stockQuantity >= qty`) and persistent idempotency keys (`checkout_batches`), never trusting cached catalog prices or stock.
+- **Safe Transaction Retries:** Full transaction retries run only on `TransientTransactionError`, while `UnknownTransactionCommitResult` retries commit only (`RetryingMongoTransactionManager`).
+- **Billing & Lifecycle Workers:** Monthly subscription plans with proration/credit, PayOS webhook verification + active status sync, postpaid commission/try-on overage ledgers, invoice overdue suspension, and automated order expiration/restock.
 
-Vòng rà soát toàn backend tiếp theo đã hoàn thiện PaymentCheckout, OTP, AddressBook, ShippingConfiguration, review/feedback, notification, favorite, lệnh admin và catalog job. Query facade dùng `ReadStore` chỉ đọc; application không gọi ghi document trực tiếp. Xem [báo cáo DDD toàn backend và kiểm thử mới nhất](docs/DDD_FULL_AUDIT.md).
+### 3. Distributed Catalog Caching, SWR & Transactional Outbox
+- **Shared Redis Cache (`v4`):** Caches public catalog projections (`products`, `products/{id}`, `shops/{id}`, `outfits`) with per-JVM **Caffeine** hot-product admission (`>= 3` views / 60s, max 10,000 IDs/JVM), **Redisson `RLock`** stampede protection, and **stale-while-revalidate** (30–33s soft TTL, +60s stale window, bounded background refresh pool). Cold-cache lock timeouts or Redis outages fail closed with retryable `HTTP 503` + `Retry-After: 1` to protect MongoDB. See [REDIS_CACHE_LOCK.md](docs/REDIS_CACHE_LOCK.md) and [HOT_PRODUCT_CACHE.md](docs/HOT_PRODUCT_CACHE.md).
+- **Transactional Outbox Invalidation:** Fast-path MongoDB driver commit listeners are paired with a durable `catalog_cache_outbox` collection written atomically in the same MongoDB transaction across product, inventory, order, shop, subscription, and review writes. The worker claims batches atomically (`workerToken` + 60s lease fencing), coalesces up to 100 events into a single Redis generation UUID rotation, backs off exponentially (`2s..60s`) on Redis errors, and relies on a 7-day TTL index on `completedAt` for automatic retention. See [CATALOG_CACHE_OUTBOX.md](docs/CATALOG_CACHE_OUTBOX.md).
 
-Checkout nhận `CheckoutRequest`, chuyển thành `CheckoutCommand` bằng user ID đã xác thực rồi gọi use case; không truyền raw request Map vào application checkout. Xem [typed checkout và kiểm thử tương thích](docs/CHECKOUT_TYPED_INPUT.md).
+### 4. Multimodal AI Pipeline, Hybrid RAG & Resilience
+- **Product-Image AI & Hybrid Stylist RAG:** Saving a product image enqueues durable MongoDB jobs (`product_image_jobs`) with lease/version fencing. The worker downloads and normalizes images safely (HTTPS host allowlist, size/pixel caps), runs structured attribute analysis (`gemini-3.5-flash-lite`) for selective merchant approval, and generates native 768-dim image embeddings (`gemini-embedding-2`). The AI stylist fuses Atlas Vector Search text and image candidates via **Reciprocal Rank Fusion (RRF)**, applies user-memory reranking and product-ID grounding validation, and preserves shop/plan/stock filters. See [PRODUCT_IMAGE_AI.md](docs/PRODUCT_IMAGE_AI.md).
+- **Resilience4j AI Circuit Breakers:** Six isolated per-process circuit breakers (`gemini_generation`, `gemini_embedding`, `gemini_image_analysis`, `gemini_image_embedding`, `piapi_create`, `piapi_status`) record HTTP 408/5xx/slow calls (ignoring 4xx/429), protect outbound provider calls, preserve pending async try-on semantics, and export Micrometer/Grafana metrics. See [AI_CIRCUIT_BREAKERS.md](docs/AI_CIRCUIT_BREAKERS.md).
 
-Các HTTP input còn lại (JSON, query và multipart) đã chuyển sang DTO + command/query có kiểu, bao gồm các input lồng nhau và trường PATCH có presence. Xem [phạm vi, bridge tương thích và kiểm thử](docs/TYPED_BACKEND_INPUTS.md).
+---
 
-Các bridge `legacyInput()` đã được loại bỏ; validation/normalization xử lý trực tiếp command và truyền model có kiểu đến adapter. Xem [typed processing, phạm vi Map còn lại và kết quả kiểm thử](docs/TYPED_PROCESSING.md).
+## Quick Start
 
-Input thông thường được Jackson bind trực tiếp thành command/query của application; đã bỏ 50 DTO trùng cấu trúc và 8 mapper dư thừa. Chỉ giữ request/mapper riêng cho checkout và webhook PayOS. Không có `HttpField`, `InputField` hay deserializer riêng trên từng field. Xem [thiết kế và kiểm thử mới nhất](docs/DIRECT_COMMAND_INPUTS.md); các tài liệu `PLAIN_INPUTS`, `DIRECT_DTO_BINDING` và `NULL_UPDATE_CONTRACT` ghi lại những giai đoạn trước.
+### Prerequisites
+- **JDK 21** (Maven Wrapper `mvnw` / `mvnw.cmd` included)
+- **MongoDB** replica set or MongoDB Atlas (transactions required)
+- **Docker** (optional — required for Redis, Nginx gateway, and Prometheus/Grafana stack)
 
-Hợp đồng cập nhật mới coi thiếu/null là giữ nguyên; đã bỏ HttpField khỏi 172 property văn bản và thêm DELETE rõ ràng cho giá vốn/ảnh. Frontend dành cho Java được tách sang `../miroir/frontend-java` (dev port 5175). Xem [quy ước cập nhật và kết quả kiểm thử](docs/NULL_UPDATE_CONTRACT.md).
-
-Các JSON response dùng `ResultMessage<T>` và `ResultUtil`; lỗi được xử lý tập trung bằng `@RestControllerAdvice`. `frontend-java` đã được đồng bộ; frontend gốc giữ nguyên. Xem [thiết kế response và kiểm thử](docs/TYPED_API_RESULTS.md).
-
-## Chạy
-
-Cần JDK 21 và MongoDB replica set/Atlas hỗ trợ transaction. Maven Wrapper được kèm theo.
+### Standalone Local Run
 
 ```powershell
 Copy-Item .env.example .env
-# Điền cấu hình trong .env, đặc biệt MongoDB và JWT secret.
+# Configure MONGODB_URI, MONGODB_DB_NAME, JWT_SECRET, and optional provider keys in .env
+
 ./run.ps1 Build
 ./run.ps1 Run
 ```
 
-API ở `http://localhost:5001/api`; Socket.IO v4 namespace `/chat` trên cổng 5002. Khi chạy frontend thử nghiệm, đặt `VITE_API_BASE_URL=http://localhost:5001/api` và `VITE_SOCKET_URL=http://localhost:5002`. Để giữ nguyên URL cho các client khi chuyển hệ thống, dùng cùng public ingress cho `/api` và `/socket.io`; có cấu hình tham khảo tại `deploy/nginx.conf.example`. Cấu hình ingress chưa được triển khai.
+Default standalone API runs at `http://localhost:5001/api`.
 
-Spring không tự đọc `.env`; script `run.ps1` nạp file này vào process, hoặc truyền biến môi trường trực tiếp khi chạy jar. Không sao chép secret vào source control. Để token cũ còn hiệu lực, giữ nguyên JWT secrets.
-
-Tạo/cập nhật admin chỉ khi chủ động chạy lệnh sau, không tự seed khi server khởi động:
+Seed or update an admin account explicitly (not auto-seeded at startup):
 
 ```powershell
 $env:ADMIN_EMAIL='admin@example.test'
-$env:ADMIN_PASSWORD='your-password'
+$env:ADMIN_PASSWORD='your-secure-password'
 ./run.ps1 SeedAdmin
 ```
 
-## Kiểm thử
-
-Redis cache cho catalog trên một instance: [cấu hình, cache miss, invalidation và giới hạn nhất quán](cache/README.md).
-
-Giám sát API/JVM và MongoDB dùng Actuator/Micrometer, Prometheus và Grafana. Xem [cấu hình, dashboard, giới hạn Atlas Free/Flex và cách chạy](monitoring/README.md).
-
-Đo chịu tải catalog bằng k6: [cách cài, tăng RPS, ngưỡng dừng và đọc kết quả](load-tests/catalog/README.md). Các bài này chạy riêng với JUnit; không tự phát tải khi chạy Maven verify.
+### Distributed Local Topology (Nginx + 2 APIs + 1 Worker + 2 Redis)
 
 ```powershell
+./mvnw.cmd -B package -DskipTests
+./tools/start-distributed.ps1 -DockerApi
+
+# Stop the local cluster
+./tools/stop-distributed.ps1
+```
+
+See [DISTRIBUTED_DEPLOYMENT.md](docs/DISTRIBUTED_DEPLOYMENT.md) and [monitoring/README.md](monitoring/README.md) for full cluster, Redis, and Prometheus/Grafana instructions.
+
+---
+
+## Testing & Verification
+
+Run the architecture boundary checks and full Maven verification suite:
+
+```powershell
+# Verify DDD module dependency & controller boundary rules
+./tools/verify-architecture.ps1
+
+# Run unit tests (Mongo/Redis integration tests skip when local URI is unset)
+./run.ps1 Verify
+
+# Run full suite including MongoDB replica-set integration tests
 $env:MIROIR_TEST_MONGO_URI='mongodb://127.0.0.1:27029/?directConnection=true'
 ./run.ps1 Verify
 ```
 
-Các integration test chỉ nhận URI localhost, tạo database UUID riêng rồi dọn database của chính test. Nếu thiếu biến trên, Mongo integration test sẽ bị skip; cần xem số skipped để đánh giá kết quả. Test HTTP migration sử dụng hai bản database local, được lưu tại `tools/compatibility` và cần source Node reference, không nằm trong runtime Java. Xem `docs/VALIDATION.md` để phân biệt kiểm thử đã chạy với phần chưa xác nhận.
+- Integration tests enforce localhost-only MongoDB URIs, create isolated UUID databases, and clean them up automatically.
+- Catalog k6 load tests are documented separately in [load-tests/catalog/README.md](load-tests/catalog/README.md).
 
-## Chuyển đổi và rollback
+---
 
-Đợt thay đổi response này không thay runtime backend đang chạy hoặc sửa frontend gốc/mobile; chỉ đồng bộ bản sao frontend-java. Giữ `WORKERS_ENABLED=false` trong thời gian đối chiếu. Khi thực hiện cutover, chỉ một backend nhận traffic ghi/webhook và chạy worker. Chuyển ingress về Node là hướng rollback; dữ liệu ghi sau cutover phải được kiểm tra tương thích trước khi rollback. Không chạy hai bộ worker đồng thời trên DB production.
+## Architecture & Operations Docs
 
-Các collection, business ID, BSON `_id` và trường không liên quan được giữ lại; không tạo bảng SQL hay ghi `_class`. Khởi động Java tạo lại 44 index từ source và gỡ index dispute cũ như Node. Vector Search vẫn yêu cầu các Atlas index hiện có, không tự tạo bởi bộ index B-tree này.
-
-Đã kiểm tra cấu hình thật của backend cũ: xem `docs/LIVE_PROVIDER_REPORT.md` và cập nhật Gemini/RAG tại `docs/STYLING_VALIDATION.md`. Launcher `tools/start-live-check.ps1` mở Java trên 5003/5004 với adapter thật, tắt worker và việc tự tạo index để kiểm tra song song. Nó không chuyển frontend hoặc traffic đang chạy sang server này. Live probe nằm ngoài bộ JUnit mặc định; chọn `-IncludeGemini` để gọi Gemini thật.
-
-Kế hoạch gốc ở `docs/MIGRATION_PLAN.md`; `docs/use-case-tracker.csv` ánh xạ 183 export sang code Java. Trạng thái ánh xạ không có nghĩa mọi nhánh đã đạt parity hoặc đã kiểm thử trên production.
-
-## Cập nhật ảnh sản phẩm — 10/12/2026
-
-Worker hỗ trợ phân tích ảnh thành gợi ý để shop duyệt và tạo image embedding riêng, không chặn thao tác lưu sản phẩm. Stylist hợp nhất ứng viên text/ảnh qua RRF, giữ các bộ lọc nghiệp vụ. Xem [PRODUCT_IMAGE_AI.md](docs/PRODUCT_IMAGE_AI.md) để sử dụng, cấu hình Atlas, retry và xem giới hạn kiểm chứng. Runtime local hiện dùng Nginx 5003 → API 5101/5102 và worker 5103; giao diện `frontend-java` cổng 5175, chat tắt. Hướng dẫn migration/cutover cũ ở trên là tài liệu lịch sử, không thay thế cấu hình cụm hiện tại.
-
-## Cập nhật Transactional Outbox cho Catalog Cache — 13/12/2026
-
-Bổ sung collection `catalog_cache_outbox` ghi trong cùng Mongo transaction của các luồng ghi ảnh hưởng public catalog (sản phẩm, tồn kho, đơn hàng, shop, chủ shop/gói dịch vụ, đánh giá) và worker `WorkerSchedule.catalogCacheOutbox` gom lô xoay generation Redis có lease/token fencing và backoff khi Redis gián đoạn; giữ `CatalogCacheInvalidationListener` làm fast-path. Xem [CATALOG_CACHE_OUTBOX.md](docs/CATALOG_CACHE_OUTBOX.md).
+- [Distributed Deployment (Nginx + 2 APIs + Worker)](docs/DISTRIBUTED_DEPLOYMENT.md)
+- [Catalog Cache, Redisson Lock & SWR](docs/REDIS_CACHE_LOCK.md)
+- [Transactional Outbox for Catalog Invalidation](docs/CATALOG_CACHE_OUTBOX.md)
+- [Auth Rate Limiting (Nginx + Redis)](docs/AUTH_RATE_LIMIT.md)
+- [Spring Security Architecture](docs/SPRING_SECURITY.md)
+- [Resilience4j AI Circuit Breakers](docs/AI_CIRCUIT_BREAKERS.md)
+- [Product-Image AI & Multimodal Retrieval](docs/PRODUCT_IMAGE_AI.md)
+- [Typed API Results & Error Handling](docs/TYPED_API_RESULTS.md)
+- [Monitoring (Prometheus & Grafana)](monitoring/README.md)
