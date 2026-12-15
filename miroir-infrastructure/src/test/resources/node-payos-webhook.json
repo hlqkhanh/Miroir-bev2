@@ -1,0 +1,27 @@
+{
+  "checksum": "local-checksum-only",
+  "webhook": {
+    "code": "00",
+    "desc": "success",
+    "success": true,
+    "data": {
+      "orderCode": 12345678,
+      "amount": 200000,
+      "description": "Test transaction",
+      "accountNumber": "000000",
+      "reference": "TEST-REF",
+      "transactionDateTime": "2026-12-02 18:00:00",
+      "currency": "VND",
+      "paymentLinkId": "test-link",
+      "code": "00",
+      "desc": "success",
+      "counterAccountBankId": "",
+      "counterAccountBankName": "",
+      "counterAccountName": "",
+      "counterAccountNumber": "",
+      "virtualAccountName": "",
+      "virtualAccountNumber": ""
+    },
+    "signature": "31611579956920ac628022438dbbea5616a802b7468715f6cd2525b16e005d60"
+  }
+}

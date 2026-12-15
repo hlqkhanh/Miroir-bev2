@@ -1,0 +1,3392 @@
+{
+  "advice": [
+    {
+      "dashboard": {
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "summary": {
+          "paidOrders": 0,
+          "totalOrders": 5,
+          "averageOrderValue": 300000,
+          "collectedRevenue": 1200000,
+          "projectedRevenue": 500000
+        },
+        "finance": {
+          "eligibleRevenue": 0,
+          "marginRate": null,
+          "missingCostItems": 3,
+          "grossProfit": null,
+          "knownCost": 0
+        },
+        "fitFinder": {
+          "feedback": {
+            "tooSmall": 0,
+            "tooLarge": 0,
+            "total": 0,
+            "trueToSize": 0
+          },
+          "sizeReturnCount": 0,
+          "totalReturns": 2,
+          "applied": 3,
+          "opened": 8
+        },
+        "topProducts": [],
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        }
+      },
+      "expected": {
+        "version": 2,
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "source": "rules",
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        },
+        "headline": "Ưu tiên hành động từ dữ liệu của shop",
+        "summary": "Phân tích 5 đơn hàng, 0 phản hồi size và 2 yêu cầu trả hàng trong kỳ. Mỗi nhận định đi kèm nguồn số liệu và giới hạn kết luận.",
+        "sections": [
+          {
+            "id": "pricing",
+            "category": "Giá & lợi nhuận",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Hoàn thiện cơ sở trước khi điều chỉnh giá",
+            "evidence": [
+              {
+                "id": "paid-orders",
+                "label": "Đơn đã thanh toán",
+                "value": "0 / 5 đơn",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Số đơn có trạng thái đã thanh toán / tổng đơn được tạo trong kỳ."
+              },
+              {
+                "id": "aov",
+                "label": "Giá trị đơn đã trả tiền TB",
+                "value": "Chưa có đơn đã trả tiền",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "1.200.000 ₫ doanh thu đã thu ÷ 0 đơn đã thanh toán. Bao gồm phí giao hàng nếu có."
+              },
+              {
+                "id": "margin",
+                "label": "Biên lãi gộp",
+                "value": "Chưa đủ dữ liệu",
+                "source": "Đơn đã giao, giá vốn & hoàn tiền",
+                "formula": "(0 ₫ doanh thu hàng hóa sau hoàn tiền − 0 ₫ giá vốn đã biết) ÷ doanh thu hàng hóa sau hoàn tiền. Chỉ tính khi đủ giá vốn."
+              }
+            ],
+            "reasoning": "Có 0 đơn đã thanh toán và 3 đơn vị sản phẩm thiếu giá vốn. Chưa có đủ doanh thu đủ điều kiện hoặc giá vốn để đánh giá biên lãi; không thể kết luận nên tăng hay giảm giá.",
+            "actions": [
+              "Bổ sung giá vốn tại thời điểm bán và kiểm tra trạng thái giao hàng, thanh toán.",
+              "Thu thập đơn đã giao có đủ giá vốn rồi đánh giá lại trước khi thay đổi giá."
+            ],
+            "limitation": "Lãi gộp chưa trừ quảng cáo, vận hành và các phí khác. Chưa có dữ liệu giá đối thủ hoặc thử nghiệm giá để xác định giá tối ưu.",
+            "followUp": "Theo dõi lãi gộp, biên lãi và giá trị đơn đã thanh toán trong kỳ tiếp theo."
+          },
+          {
+            "id": "sizing",
+            "category": "Bảng size & độ vừa vặn",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Thu thập phản hồi trước khi sửa bảng size",
+            "evidence": [
+              {
+                "id": "fit-feedback",
+                "label": "Phản hồi chật / rộng",
+                "value": "0 / 0 phản hồi",
+                "source": "Phản hồi size sau giao hàng",
+                "formula": "0 phản hồi chật + 0 phản hồi rộng; 0 phản hồi đúng size."
+              },
+              {
+                "id": "size-returns",
+                "label": "Yêu cầu trả do size",
+                "value": "0 / 2 yêu cầu",
+                "source": "Yêu cầu trả hàng tạo trong kỳ",
+                "formula": "Yêu cầu có lý do size/độ vừa vặn ÷ tất cả yêu cầu trả hàng (gồm cả yêu cầu chưa duyệt). Đây không phải tỷ lệ trên đơn đã bán."
+              },
+              {
+                "id": "fit-applied",
+                "label": "Lượt áp dụng / mở Fit Finder",
+                "value": "3 / 8 lượt",
+                "source": "Sự kiện Fit Finder trong kỳ",
+                "formula": "Đếm sự kiện áp dụng size và mở công cụ; chưa ghép theo người dùng hoặc phiên, không coi là tỷ lệ chuyển đổi."
+              }
+            ],
+            "reasoning": "Chưa có phản hồi sau giao hàng. 8 lượt mở công cụ và 0 yêu cầu trả do size chưa đủ để kết luận cần tăng hoặc giảm kích thước bảng size.",
+            "actions": [
+              "Mời khách đã nhận hàng phản hồi đúng size, chật hoặc rộng.",
+              "Bổ sung số đo thực tế cho các biến thể còn thiếu và tiếp tục theo dõi phản hồi."
+            ],
+            "limitation": "Phản hồi tự nguyện có thể thiên lệch; lượt dùng công cụ không chứng minh Fit Finder làm giảm trả hàng. Chưa đủ dữ liệu để kết luận một size cụ thể bị lỗi.",
+            "followUp": "Theo dõi số phản hồi lệch size trên tổng phản hồi và lý do trả hàng sau khi cập nhật."
+          },
+          {
+            "id": "promotion",
+            "category": "Khuyến mãi & bán hàng",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Tạo đường cơ sở trước khi chạy khuyến mãi",
+            "evidence": [
+              {
+                "id": "best-seller",
+                "label": "Sản phẩm dẫn đầu doanh thu",
+                "value": "Chưa có sản phẩm đã bán",
+                "source": "Dòng hàng trong đơn đã thanh toán",
+                "formula": "Loại đơn chưa thanh toán khỏi danh sách bán chạy."
+              },
+              {
+                "id": "pending-revenue",
+                "label": "Giá trị đơn chờ thanh toán",
+                "value": "500.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Tổng giá trị đơn COD chưa thu, chờ chuyển khoản hoặc chờ xác minh; loại đơn đã hủy/hết hạn. Không phải dự báo doanh thu."
+              },
+              {
+                "id": "campaign-data",
+                "label": "Dữ liệu hiệu quả chiến dịch",
+                "value": "Chưa được thu thập",
+                "source": "Phạm vi dữ liệu hiện có",
+                "formula": "Chưa có mã chiến dịch gắn với đơn, chi phí quảng cáo hoặc nhóm đối chứng để đo hiệu quả khuyến mãi."
+              }
+            ],
+            "reasoning": "Chưa có doanh số đã thu theo sản phẩm để chọn mặt hàng thử nghiệm. Tổng đơn và lượt xem riêng lẻ không cho biết khuyến mãi có tạo thêm doanh thu hay không.",
+            "actions": [
+              "Gắn mã chiến dịch với đơn hàng và ghi nhận mức giảm giá, chi phí quảng cáo.",
+              "Thu thập đơn đã thanh toán và giá vốn để thiết lập số liệu trước chiến dịch."
+            ],
+            "limitation": "Chưa thể tính hiệu quả đầu tư hoặc đề xuất một mức giảm giá cụ thể. Sản phẩm bán chạy chưa chắc là sản phẩm lãi cao nhất.",
+            "followUp": "So sánh lãi gộp sau chi phí chiến dịch và số đơn đã thanh toán giữa nhóm thử và nhóm đối chứng."
+          }
+        ]
+      }
+    },
+    {
+      "dashboard": {
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "summary": {
+          "paidOrders": 4,
+          "totalOrders": 5,
+          "averageOrderValue": 300000,
+          "collectedRevenue": 1200000,
+          "projectedRevenue": 500000
+        },
+        "finance": {
+          "eligibleRevenue": 0,
+          "marginRate": null,
+          "missingCostItems": 3,
+          "grossProfit": null,
+          "knownCost": 0
+        },
+        "fitFinder": {
+          "feedback": {
+            "tooSmall": 0,
+            "tooLarge": 0,
+            "total": 0,
+            "trueToSize": 0
+          },
+          "sizeReturnCount": 0,
+          "totalReturns": 2,
+          "applied": 3,
+          "opened": 8
+        },
+        "topProducts": [
+          {
+            "name": "Shirt",
+            "quantity": 7,
+            "orderCount": 4,
+            "collectedRevenue": 1000000
+          }
+        ],
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        }
+      },
+      "expected": {
+        "version": 2,
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "source": "rules",
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        },
+        "headline": "Ưu tiên hành động từ dữ liệu của shop",
+        "summary": "Phân tích 5 đơn hàng, 0 phản hồi size và 2 yêu cầu trả hàng trong kỳ. Mỗi nhận định đi kèm nguồn số liệu và giới hạn kết luận.",
+        "sections": [
+          {
+            "id": "pricing",
+            "category": "Giá & lợi nhuận",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Hoàn thiện cơ sở trước khi điều chỉnh giá",
+            "evidence": [
+              {
+                "id": "paid-orders",
+                "label": "Đơn đã thanh toán",
+                "value": "4 / 5 đơn",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Số đơn có trạng thái đã thanh toán / tổng đơn được tạo trong kỳ."
+              },
+              {
+                "id": "aov",
+                "label": "Giá trị đơn đã trả tiền TB",
+                "value": "300.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "1.200.000 ₫ doanh thu đã thu ÷ 4 đơn đã thanh toán. Bao gồm phí giao hàng nếu có."
+              },
+              {
+                "id": "margin",
+                "label": "Biên lãi gộp",
+                "value": "Chưa đủ dữ liệu",
+                "source": "Đơn đã giao, giá vốn & hoàn tiền",
+                "formula": "(0 ₫ doanh thu hàng hóa sau hoàn tiền − 0 ₫ giá vốn đã biết) ÷ doanh thu hàng hóa sau hoàn tiền. Chỉ tính khi đủ giá vốn."
+              }
+            ],
+            "reasoning": "Có 4 đơn đã thanh toán và 3 đơn vị sản phẩm thiếu giá vốn. Chưa có đủ doanh thu đủ điều kiện hoặc giá vốn để đánh giá biên lãi; không thể kết luận nên tăng hay giảm giá.",
+            "actions": [
+              "Bổ sung giá vốn tại thời điểm bán và kiểm tra trạng thái giao hàng, thanh toán.",
+              "Thu thập đơn đã giao có đủ giá vốn rồi đánh giá lại trước khi thay đổi giá."
+            ],
+            "limitation": "Lãi gộp chưa trừ quảng cáo, vận hành và các phí khác. Chưa có dữ liệu giá đối thủ hoặc thử nghiệm giá để xác định giá tối ưu.",
+            "followUp": "Theo dõi lãi gộp, biên lãi và giá trị đơn đã thanh toán trong kỳ tiếp theo."
+          },
+          {
+            "id": "sizing",
+            "category": "Bảng size & độ vừa vặn",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Thu thập phản hồi trước khi sửa bảng size",
+            "evidence": [
+              {
+                "id": "fit-feedback",
+                "label": "Phản hồi chật / rộng",
+                "value": "0 / 0 phản hồi",
+                "source": "Phản hồi size sau giao hàng",
+                "formula": "0 phản hồi chật + 0 phản hồi rộng; 0 phản hồi đúng size."
+              },
+              {
+                "id": "size-returns",
+                "label": "Yêu cầu trả do size",
+                "value": "0 / 2 yêu cầu",
+                "source": "Yêu cầu trả hàng tạo trong kỳ",
+                "formula": "Yêu cầu có lý do size/độ vừa vặn ÷ tất cả yêu cầu trả hàng (gồm cả yêu cầu chưa duyệt). Đây không phải tỷ lệ trên đơn đã bán."
+              },
+              {
+                "id": "fit-applied",
+                "label": "Lượt áp dụng / mở Fit Finder",
+                "value": "3 / 8 lượt",
+                "source": "Sự kiện Fit Finder trong kỳ",
+                "formula": "Đếm sự kiện áp dụng size và mở công cụ; chưa ghép theo người dùng hoặc phiên, không coi là tỷ lệ chuyển đổi."
+              }
+            ],
+            "reasoning": "Chưa có phản hồi sau giao hàng. 8 lượt mở công cụ và 0 yêu cầu trả do size chưa đủ để kết luận cần tăng hoặc giảm kích thước bảng size.",
+            "actions": [
+              "Mời khách đã nhận hàng phản hồi đúng size, chật hoặc rộng.",
+              "Bổ sung số đo thực tế cho các biến thể còn thiếu và tiếp tục theo dõi phản hồi."
+            ],
+            "limitation": "Phản hồi tự nguyện có thể thiên lệch; lượt dùng công cụ không chứng minh Fit Finder làm giảm trả hàng. Chưa đủ dữ liệu để kết luận một size cụ thể bị lỗi.",
+            "followUp": "Theo dõi số phản hồi lệch size trên tổng phản hồi và lý do trả hàng sau khi cập nhật."
+          },
+          {
+            "id": "promotion",
+            "category": "Khuyến mãi & bán hàng",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Chọn sản phẩm thử nghiệm từ doanh số đã thu",
+            "evidence": [
+              {
+                "id": "best-seller",
+                "label": "Sản phẩm dẫn đầu doanh thu",
+                "value": "Shirt",
+                "source": "Dòng hàng trong đơn đã thanh toán",
+                "formula": "7 sản phẩm, 4 đơn, 1.000.000 ₫ doanh thu dòng hàng; chưa trừ hoàn tiền từng phần."
+              },
+              {
+                "id": "pending-revenue",
+                "label": "Giá trị đơn chờ thanh toán",
+                "value": "500.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Tổng giá trị đơn COD chưa thu, chờ chuyển khoản hoặc chờ xác minh; loại đơn đã hủy/hết hạn. Không phải dự báo doanh thu."
+              },
+              {
+                "id": "campaign-data",
+                "label": "Dữ liệu hiệu quả chiến dịch",
+                "value": "Chưa được thu thập",
+                "source": "Phạm vi dữ liệu hiện có",
+                "formula": "Chưa có mã chiến dịch gắn với đơn, chi phí quảng cáo hoặc nhóm đối chứng để đo hiệu quả khuyến mãi."
+              }
+            ],
+            "reasoning": "“Shirt” dẫn đầu doanh thu dòng hàng đã thanh toán trong kỳ nên có thể được cân nhắc cho thử nghiệm trưng bày hoặc bán kèm. Doanh số này không chứng minh khách nhạy giá hay chương trình khuyến mãi có hiệu quả.",
+            "actions": [
+              "Gắn mã chiến dịch với đơn hàng và ghi nhận mức giảm giá, chi phí quảng cáo.",
+              "Thử một thay đổi nhỏ với sản phẩm dẫn đầu; so sánh số đơn và lãi gộp với nhóm đối chứng cùng thời gian trước khi mở rộng."
+            ],
+            "limitation": "Chưa thể tính hiệu quả đầu tư hoặc đề xuất một mức giảm giá cụ thể. Sản phẩm bán chạy chưa chắc là sản phẩm lãi cao nhất.",
+            "followUp": "So sánh lãi gộp sau chi phí chiến dịch và số đơn đã thanh toán giữa nhóm thử và nhóm đối chứng."
+          }
+        ]
+      }
+    },
+    {
+      "dashboard": {
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "summary": {
+          "paidOrders": 0,
+          "totalOrders": 5,
+          "averageOrderValue": 300000,
+          "collectedRevenue": 1200000,
+          "projectedRevenue": 500000
+        },
+        "finance": {
+          "eligibleRevenue": 0,
+          "marginRate": null,
+          "missingCostItems": 3,
+          "grossProfit": null,
+          "knownCost": 0
+        },
+        "fitFinder": {
+          "feedback": {
+            "tooSmall": 2,
+            "tooLarge": 0,
+            "total": 5,
+            "trueToSize": 3
+          },
+          "sizeReturnCount": 1,
+          "totalReturns": 2,
+          "applied": 3,
+          "opened": 8
+        },
+        "topProducts": [],
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        }
+      },
+      "expected": {
+        "version": 2,
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "source": "rules",
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        },
+        "headline": "Ưu tiên hành động từ dữ liệu của shop",
+        "summary": "Phân tích 5 đơn hàng, 5 phản hồi size và 2 yêu cầu trả hàng trong kỳ. Mỗi nhận định đi kèm nguồn số liệu và giới hạn kết luận.",
+        "sections": [
+          {
+            "id": "sizing",
+            "category": "Bảng size & độ vừa vặn",
+            "priority": "high",
+            "status": "observed",
+            "title": "Ưu tiên kiểm tra các phản hồi lệch size",
+            "evidence": [
+              {
+                "id": "fit-feedback",
+                "label": "Phản hồi chật / rộng",
+                "value": "2 / 5 phản hồi",
+                "source": "Phản hồi size sau giao hàng",
+                "formula": "2 phản hồi chật + 0 phản hồi rộng; 3 phản hồi đúng size. Tỷ trọng lệch size: 40%."
+              },
+              {
+                "id": "size-returns",
+                "label": "Yêu cầu trả do size",
+                "value": "1 / 2 yêu cầu",
+                "source": "Yêu cầu trả hàng tạo trong kỳ",
+                "formula": "Yêu cầu có lý do size/độ vừa vặn ÷ tất cả yêu cầu trả hàng (gồm cả yêu cầu chưa duyệt). Đây không phải tỷ lệ trên đơn đã bán."
+              },
+              {
+                "id": "fit-applied",
+                "label": "Lượt áp dụng / mở Fit Finder",
+                "value": "3 / 8 lượt",
+                "source": "Sự kiện Fit Finder trong kỳ",
+                "formula": "Đếm sự kiện áp dụng size và mở công cụ; chưa ghép theo người dùng hoặc phiên, không coi là tỷ lệ chuyển đổi."
+              }
+            ],
+            "reasoning": "Trong 5 phản hồi tự nguyện, có 2 phản hồi không vừa (40%). Đây là tín hiệu để kiểm tra số đo thực tế và hướng dẫn chọn size ở các dòng hàng bị phản ánh.",
+            "actions": [
+              "Đối chiếu các phản hồi và yêu cầu trả theo sản phẩm, biến thể, lý do cụ thể.",
+              "Đo lại sản phẩm được phản ánh; bổ sung số đo và mô tả độ ôm/rộng trước khi sửa hướng dẫn chọn size."
+            ],
+            "limitation": "Phản hồi tự nguyện có thể thiên lệch; lượt dùng công cụ không chứng minh Fit Finder làm giảm trả hàng. Chưa đủ dữ liệu để kết luận một size cụ thể bị lỗi.",
+            "followUp": "Theo dõi số phản hồi lệch size trên tổng phản hồi và lý do trả hàng sau khi cập nhật."
+          },
+          {
+            "id": "pricing",
+            "category": "Giá & lợi nhuận",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Hoàn thiện cơ sở trước khi điều chỉnh giá",
+            "evidence": [
+              {
+                "id": "paid-orders",
+                "label": "Đơn đã thanh toán",
+                "value": "0 / 5 đơn",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Số đơn có trạng thái đã thanh toán / tổng đơn được tạo trong kỳ."
+              },
+              {
+                "id": "aov",
+                "label": "Giá trị đơn đã trả tiền TB",
+                "value": "Chưa có đơn đã trả tiền",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "1.200.000 ₫ doanh thu đã thu ÷ 0 đơn đã thanh toán. Bao gồm phí giao hàng nếu có."
+              },
+              {
+                "id": "margin",
+                "label": "Biên lãi gộp",
+                "value": "Chưa đủ dữ liệu",
+                "source": "Đơn đã giao, giá vốn & hoàn tiền",
+                "formula": "(0 ₫ doanh thu hàng hóa sau hoàn tiền − 0 ₫ giá vốn đã biết) ÷ doanh thu hàng hóa sau hoàn tiền. Chỉ tính khi đủ giá vốn."
+              }
+            ],
+            "reasoning": "Có 0 đơn đã thanh toán và 3 đơn vị sản phẩm thiếu giá vốn. Chưa có đủ doanh thu đủ điều kiện hoặc giá vốn để đánh giá biên lãi; không thể kết luận nên tăng hay giảm giá.",
+            "actions": [
+              "Bổ sung giá vốn tại thời điểm bán và kiểm tra trạng thái giao hàng, thanh toán.",
+              "Thu thập đơn đã giao có đủ giá vốn rồi đánh giá lại trước khi thay đổi giá."
+            ],
+            "limitation": "Lãi gộp chưa trừ quảng cáo, vận hành và các phí khác. Chưa có dữ liệu giá đối thủ hoặc thử nghiệm giá để xác định giá tối ưu.",
+            "followUp": "Theo dõi lãi gộp, biên lãi và giá trị đơn đã thanh toán trong kỳ tiếp theo."
+          },
+          {
+            "id": "promotion",
+            "category": "Khuyến mãi & bán hàng",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Tạo đường cơ sở trước khi chạy khuyến mãi",
+            "evidence": [
+              {
+                "id": "best-seller",
+                "label": "Sản phẩm dẫn đầu doanh thu",
+                "value": "Chưa có sản phẩm đã bán",
+                "source": "Dòng hàng trong đơn đã thanh toán",
+                "formula": "Loại đơn chưa thanh toán khỏi danh sách bán chạy."
+              },
+              {
+                "id": "pending-revenue",
+                "label": "Giá trị đơn chờ thanh toán",
+                "value": "500.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Tổng giá trị đơn COD chưa thu, chờ chuyển khoản hoặc chờ xác minh; loại đơn đã hủy/hết hạn. Không phải dự báo doanh thu."
+              },
+              {
+                "id": "campaign-data",
+                "label": "Dữ liệu hiệu quả chiến dịch",
+                "value": "Chưa được thu thập",
+                "source": "Phạm vi dữ liệu hiện có",
+                "formula": "Chưa có mã chiến dịch gắn với đơn, chi phí quảng cáo hoặc nhóm đối chứng để đo hiệu quả khuyến mãi."
+              }
+            ],
+            "reasoning": "Chưa có doanh số đã thu theo sản phẩm để chọn mặt hàng thử nghiệm. Tổng đơn và lượt xem riêng lẻ không cho biết khuyến mãi có tạo thêm doanh thu hay không.",
+            "actions": [
+              "Gắn mã chiến dịch với đơn hàng và ghi nhận mức giảm giá, chi phí quảng cáo.",
+              "Thu thập đơn đã thanh toán và giá vốn để thiết lập số liệu trước chiến dịch."
+            ],
+            "limitation": "Chưa thể tính hiệu quả đầu tư hoặc đề xuất một mức giảm giá cụ thể. Sản phẩm bán chạy chưa chắc là sản phẩm lãi cao nhất.",
+            "followUp": "So sánh lãi gộp sau chi phí chiến dịch và số đơn đã thanh toán giữa nhóm thử và nhóm đối chứng."
+          }
+        ]
+      }
+    },
+    {
+      "dashboard": {
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "summary": {
+          "paidOrders": 4,
+          "totalOrders": 5,
+          "averageOrderValue": 300000,
+          "collectedRevenue": 1200000,
+          "projectedRevenue": 500000
+        },
+        "finance": {
+          "eligibleRevenue": 0,
+          "marginRate": null,
+          "missingCostItems": 3,
+          "grossProfit": null,
+          "knownCost": 0
+        },
+        "fitFinder": {
+          "feedback": {
+            "tooSmall": 2,
+            "tooLarge": 0,
+            "total": 5,
+            "trueToSize": 3
+          },
+          "sizeReturnCount": 1,
+          "totalReturns": 2,
+          "applied": 3,
+          "opened": 8
+        },
+        "topProducts": [
+          {
+            "name": "Shirt",
+            "quantity": 7,
+            "orderCount": 4,
+            "collectedRevenue": 1000000
+          }
+        ],
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        }
+      },
+      "expected": {
+        "version": 2,
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "source": "rules",
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        },
+        "headline": "Ưu tiên hành động từ dữ liệu của shop",
+        "summary": "Phân tích 5 đơn hàng, 5 phản hồi size và 2 yêu cầu trả hàng trong kỳ. Mỗi nhận định đi kèm nguồn số liệu và giới hạn kết luận.",
+        "sections": [
+          {
+            "id": "sizing",
+            "category": "Bảng size & độ vừa vặn",
+            "priority": "high",
+            "status": "observed",
+            "title": "Ưu tiên kiểm tra các phản hồi lệch size",
+            "evidence": [
+              {
+                "id": "fit-feedback",
+                "label": "Phản hồi chật / rộng",
+                "value": "2 / 5 phản hồi",
+                "source": "Phản hồi size sau giao hàng",
+                "formula": "2 phản hồi chật + 0 phản hồi rộng; 3 phản hồi đúng size. Tỷ trọng lệch size: 40%."
+              },
+              {
+                "id": "size-returns",
+                "label": "Yêu cầu trả do size",
+                "value": "1 / 2 yêu cầu",
+                "source": "Yêu cầu trả hàng tạo trong kỳ",
+                "formula": "Yêu cầu có lý do size/độ vừa vặn ÷ tất cả yêu cầu trả hàng (gồm cả yêu cầu chưa duyệt). Đây không phải tỷ lệ trên đơn đã bán."
+              },
+              {
+                "id": "fit-applied",
+                "label": "Lượt áp dụng / mở Fit Finder",
+                "value": "3 / 8 lượt",
+                "source": "Sự kiện Fit Finder trong kỳ",
+                "formula": "Đếm sự kiện áp dụng size và mở công cụ; chưa ghép theo người dùng hoặc phiên, không coi là tỷ lệ chuyển đổi."
+              }
+            ],
+            "reasoning": "Trong 5 phản hồi tự nguyện, có 2 phản hồi không vừa (40%). Đây là tín hiệu để kiểm tra số đo thực tế và hướng dẫn chọn size ở các dòng hàng bị phản ánh.",
+            "actions": [
+              "Đối chiếu các phản hồi và yêu cầu trả theo sản phẩm, biến thể, lý do cụ thể.",
+              "Đo lại sản phẩm được phản ánh; bổ sung số đo và mô tả độ ôm/rộng trước khi sửa hướng dẫn chọn size."
+            ],
+            "limitation": "Phản hồi tự nguyện có thể thiên lệch; lượt dùng công cụ không chứng minh Fit Finder làm giảm trả hàng. Chưa đủ dữ liệu để kết luận một size cụ thể bị lỗi.",
+            "followUp": "Theo dõi số phản hồi lệch size trên tổng phản hồi và lý do trả hàng sau khi cập nhật."
+          },
+          {
+            "id": "pricing",
+            "category": "Giá & lợi nhuận",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Hoàn thiện cơ sở trước khi điều chỉnh giá",
+            "evidence": [
+              {
+                "id": "paid-orders",
+                "label": "Đơn đã thanh toán",
+                "value": "4 / 5 đơn",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Số đơn có trạng thái đã thanh toán / tổng đơn được tạo trong kỳ."
+              },
+              {
+                "id": "aov",
+                "label": "Giá trị đơn đã trả tiền TB",
+                "value": "300.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "1.200.000 ₫ doanh thu đã thu ÷ 4 đơn đã thanh toán. Bao gồm phí giao hàng nếu có."
+              },
+              {
+                "id": "margin",
+                "label": "Biên lãi gộp",
+                "value": "Chưa đủ dữ liệu",
+                "source": "Đơn đã giao, giá vốn & hoàn tiền",
+                "formula": "(0 ₫ doanh thu hàng hóa sau hoàn tiền − 0 ₫ giá vốn đã biết) ÷ doanh thu hàng hóa sau hoàn tiền. Chỉ tính khi đủ giá vốn."
+              }
+            ],
+            "reasoning": "Có 4 đơn đã thanh toán và 3 đơn vị sản phẩm thiếu giá vốn. Chưa có đủ doanh thu đủ điều kiện hoặc giá vốn để đánh giá biên lãi; không thể kết luận nên tăng hay giảm giá.",
+            "actions": [
+              "Bổ sung giá vốn tại thời điểm bán và kiểm tra trạng thái giao hàng, thanh toán.",
+              "Thu thập đơn đã giao có đủ giá vốn rồi đánh giá lại trước khi thay đổi giá."
+            ],
+            "limitation": "Lãi gộp chưa trừ quảng cáo, vận hành và các phí khác. Chưa có dữ liệu giá đối thủ hoặc thử nghiệm giá để xác định giá tối ưu.",
+            "followUp": "Theo dõi lãi gộp, biên lãi và giá trị đơn đã thanh toán trong kỳ tiếp theo."
+          },
+          {
+            "id": "promotion",
+            "category": "Khuyến mãi & bán hàng",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Chọn sản phẩm thử nghiệm từ doanh số đã thu",
+            "evidence": [
+              {
+                "id": "best-seller",
+                "label": "Sản phẩm dẫn đầu doanh thu",
+                "value": "Shirt",
+                "source": "Dòng hàng trong đơn đã thanh toán",
+                "formula": "7 sản phẩm, 4 đơn, 1.000.000 ₫ doanh thu dòng hàng; chưa trừ hoàn tiền từng phần."
+              },
+              {
+                "id": "pending-revenue",
+                "label": "Giá trị đơn chờ thanh toán",
+                "value": "500.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Tổng giá trị đơn COD chưa thu, chờ chuyển khoản hoặc chờ xác minh; loại đơn đã hủy/hết hạn. Không phải dự báo doanh thu."
+              },
+              {
+                "id": "campaign-data",
+                "label": "Dữ liệu hiệu quả chiến dịch",
+                "value": "Chưa được thu thập",
+                "source": "Phạm vi dữ liệu hiện có",
+                "formula": "Chưa có mã chiến dịch gắn với đơn, chi phí quảng cáo hoặc nhóm đối chứng để đo hiệu quả khuyến mãi."
+              }
+            ],
+            "reasoning": "“Shirt” dẫn đầu doanh thu dòng hàng đã thanh toán trong kỳ nên có thể được cân nhắc cho thử nghiệm trưng bày hoặc bán kèm. Doanh số này không chứng minh khách nhạy giá hay chương trình khuyến mãi có hiệu quả.",
+            "actions": [
+              "Gắn mã chiến dịch với đơn hàng và ghi nhận mức giảm giá, chi phí quảng cáo.",
+              "Thử một thay đổi nhỏ với sản phẩm dẫn đầu; so sánh số đơn và lãi gộp với nhóm đối chứng cùng thời gian trước khi mở rộng."
+            ],
+            "limitation": "Chưa thể tính hiệu quả đầu tư hoặc đề xuất một mức giảm giá cụ thể. Sản phẩm bán chạy chưa chắc là sản phẩm lãi cao nhất.",
+            "followUp": "So sánh lãi gộp sau chi phí chiến dịch và số đơn đã thanh toán giữa nhóm thử và nhóm đối chứng."
+          }
+        ]
+      }
+    },
+    {
+      "dashboard": {
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "summary": {
+          "paidOrders": 0,
+          "totalOrders": 5,
+          "averageOrderValue": 300000,
+          "collectedRevenue": 1200000,
+          "projectedRevenue": 500000
+        },
+        "finance": {
+          "eligibleRevenue": 1000000,
+          "marginRate": -0.1,
+          "missingCostItems": 0,
+          "grossProfit": -100000,
+          "knownCost": 1100000
+        },
+        "fitFinder": {
+          "feedback": {
+            "tooSmall": 0,
+            "tooLarge": 0,
+            "total": 0,
+            "trueToSize": 0
+          },
+          "sizeReturnCount": 0,
+          "totalReturns": 2,
+          "applied": 3,
+          "opened": 8
+        },
+        "topProducts": [],
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        }
+      },
+      "expected": {
+        "version": 2,
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "source": "rules",
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        },
+        "headline": "Ưu tiên hành động từ dữ liệu của shop",
+        "summary": "Phân tích 5 đơn hàng, 0 phản hồi size và 2 yêu cầu trả hàng trong kỳ. Mỗi nhận định đi kèm nguồn số liệu và giới hạn kết luận.",
+        "sections": [
+          {
+            "id": "pricing",
+            "category": "Giá & lợi nhuận",
+            "priority": "high",
+            "status": "observed",
+            "title": "Rà soát sản phẩm đang không tạo lãi gộp",
+            "evidence": [
+              {
+                "id": "paid-orders",
+                "label": "Đơn đã thanh toán",
+                "value": "0 / 5 đơn",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Số đơn có trạng thái đã thanh toán / tổng đơn được tạo trong kỳ."
+              },
+              {
+                "id": "aov",
+                "label": "Giá trị đơn đã trả tiền TB",
+                "value": "Chưa có đơn đã trả tiền",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "1.200.000 ₫ doanh thu đã thu ÷ 0 đơn đã thanh toán. Bao gồm phí giao hàng nếu có."
+              },
+              {
+                "id": "margin",
+                "label": "Biên lãi gộp",
+                "value": "-10%",
+                "source": "Đơn đã giao, giá vốn & hoàn tiền",
+                "formula": "(1.000.000 ₫ doanh thu hàng hóa sau hoàn tiền − 1.100.000 ₫ giá vốn đã biết) ÷ doanh thu hàng hóa sau hoàn tiền. Chỉ tính khi đủ giá vốn."
+              }
+            ],
+            "reasoning": "Shop ghi nhận -100.000 ₫ lãi gộp trên 1.000.000 ₫ doanh thu hàng hóa đủ điều kiện. Đây là cơ sở kiểm tra khả năng giảm giá, nhưng chưa chứng minh mức giá hiện tại tối ưu.",
+            "actions": [
+              "Kiểm tra các dòng hàng có giá bán thấp hơn hoặc bằng giá vốn; tạm hoãn giảm giá thêm cho đến khi làm rõ.",
+              "Đối chiếu giá vốn và lãi gộp theo từng sản phẩm trước khi chọn mặt hàng điều chỉnh giá.",
+              "Nếu thử giá mới, theo dõi lãi gộp và số đơn đã trả tiền của nhóm thử so với nhóm giữ giá trong cùng thời gian."
+            ],
+            "limitation": "Lãi gộp chưa trừ quảng cáo, vận hành và các phí khác. Chưa có dữ liệu giá đối thủ hoặc thử nghiệm giá để xác định giá tối ưu.",
+            "followUp": "Theo dõi lãi gộp, biên lãi và giá trị đơn đã thanh toán trong kỳ tiếp theo."
+          },
+          {
+            "id": "sizing",
+            "category": "Bảng size & độ vừa vặn",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Thu thập phản hồi trước khi sửa bảng size",
+            "evidence": [
+              {
+                "id": "fit-feedback",
+                "label": "Phản hồi chật / rộng",
+                "value": "0 / 0 phản hồi",
+                "source": "Phản hồi size sau giao hàng",
+                "formula": "0 phản hồi chật + 0 phản hồi rộng; 0 phản hồi đúng size."
+              },
+              {
+                "id": "size-returns",
+                "label": "Yêu cầu trả do size",
+                "value": "0 / 2 yêu cầu",
+                "source": "Yêu cầu trả hàng tạo trong kỳ",
+                "formula": "Yêu cầu có lý do size/độ vừa vặn ÷ tất cả yêu cầu trả hàng (gồm cả yêu cầu chưa duyệt). Đây không phải tỷ lệ trên đơn đã bán."
+              },
+              {
+                "id": "fit-applied",
+                "label": "Lượt áp dụng / mở Fit Finder",
+                "value": "3 / 8 lượt",
+                "source": "Sự kiện Fit Finder trong kỳ",
+                "formula": "Đếm sự kiện áp dụng size và mở công cụ; chưa ghép theo người dùng hoặc phiên, không coi là tỷ lệ chuyển đổi."
+              }
+            ],
+            "reasoning": "Chưa có phản hồi sau giao hàng. 8 lượt mở công cụ và 0 yêu cầu trả do size chưa đủ để kết luận cần tăng hoặc giảm kích thước bảng size.",
+            "actions": [
+              "Mời khách đã nhận hàng phản hồi đúng size, chật hoặc rộng.",
+              "Bổ sung số đo thực tế cho các biến thể còn thiếu và tiếp tục theo dõi phản hồi."
+            ],
+            "limitation": "Phản hồi tự nguyện có thể thiên lệch; lượt dùng công cụ không chứng minh Fit Finder làm giảm trả hàng. Chưa đủ dữ liệu để kết luận một size cụ thể bị lỗi.",
+            "followUp": "Theo dõi số phản hồi lệch size trên tổng phản hồi và lý do trả hàng sau khi cập nhật."
+          },
+          {
+            "id": "promotion",
+            "category": "Khuyến mãi & bán hàng",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Tạo đường cơ sở trước khi chạy khuyến mãi",
+            "evidence": [
+              {
+                "id": "best-seller",
+                "label": "Sản phẩm dẫn đầu doanh thu",
+                "value": "Chưa có sản phẩm đã bán",
+                "source": "Dòng hàng trong đơn đã thanh toán",
+                "formula": "Loại đơn chưa thanh toán khỏi danh sách bán chạy."
+              },
+              {
+                "id": "pending-revenue",
+                "label": "Giá trị đơn chờ thanh toán",
+                "value": "500.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Tổng giá trị đơn COD chưa thu, chờ chuyển khoản hoặc chờ xác minh; loại đơn đã hủy/hết hạn. Không phải dự báo doanh thu."
+              },
+              {
+                "id": "campaign-data",
+                "label": "Dữ liệu hiệu quả chiến dịch",
+                "value": "Chưa được thu thập",
+                "source": "Phạm vi dữ liệu hiện có",
+                "formula": "Chưa có mã chiến dịch gắn với đơn, chi phí quảng cáo hoặc nhóm đối chứng để đo hiệu quả khuyến mãi."
+              }
+            ],
+            "reasoning": "Chưa có doanh số đã thu theo sản phẩm để chọn mặt hàng thử nghiệm. Tổng đơn và lượt xem riêng lẻ không cho biết khuyến mãi có tạo thêm doanh thu hay không.",
+            "actions": [
+              "Gắn mã chiến dịch với đơn hàng và ghi nhận mức giảm giá, chi phí quảng cáo.",
+              "Thu thập đơn đã thanh toán và giá vốn để thiết lập số liệu trước chiến dịch."
+            ],
+            "limitation": "Chưa thể tính hiệu quả đầu tư hoặc đề xuất một mức giảm giá cụ thể. Sản phẩm bán chạy chưa chắc là sản phẩm lãi cao nhất.",
+            "followUp": "So sánh lãi gộp sau chi phí chiến dịch và số đơn đã thanh toán giữa nhóm thử và nhóm đối chứng."
+          }
+        ]
+      }
+    },
+    {
+      "dashboard": {
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "summary": {
+          "paidOrders": 4,
+          "totalOrders": 5,
+          "averageOrderValue": 300000,
+          "collectedRevenue": 1200000,
+          "projectedRevenue": 500000
+        },
+        "finance": {
+          "eligibleRevenue": 1000000,
+          "marginRate": -0.1,
+          "missingCostItems": 0,
+          "grossProfit": -100000,
+          "knownCost": 1100000
+        },
+        "fitFinder": {
+          "feedback": {
+            "tooSmall": 0,
+            "tooLarge": 0,
+            "total": 0,
+            "trueToSize": 0
+          },
+          "sizeReturnCount": 0,
+          "totalReturns": 2,
+          "applied": 3,
+          "opened": 8
+        },
+        "topProducts": [
+          {
+            "name": "Shirt",
+            "quantity": 7,
+            "orderCount": 4,
+            "collectedRevenue": 1000000
+          }
+        ],
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        }
+      },
+      "expected": {
+        "version": 2,
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "source": "rules",
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        },
+        "headline": "Ưu tiên hành động từ dữ liệu của shop",
+        "summary": "Phân tích 5 đơn hàng, 0 phản hồi size và 2 yêu cầu trả hàng trong kỳ. Mỗi nhận định đi kèm nguồn số liệu và giới hạn kết luận.",
+        "sections": [
+          {
+            "id": "pricing",
+            "category": "Giá & lợi nhuận",
+            "priority": "high",
+            "status": "observed",
+            "title": "Rà soát sản phẩm đang không tạo lãi gộp",
+            "evidence": [
+              {
+                "id": "paid-orders",
+                "label": "Đơn đã thanh toán",
+                "value": "4 / 5 đơn",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Số đơn có trạng thái đã thanh toán / tổng đơn được tạo trong kỳ."
+              },
+              {
+                "id": "aov",
+                "label": "Giá trị đơn đã trả tiền TB",
+                "value": "300.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "1.200.000 ₫ doanh thu đã thu ÷ 4 đơn đã thanh toán. Bao gồm phí giao hàng nếu có."
+              },
+              {
+                "id": "margin",
+                "label": "Biên lãi gộp",
+                "value": "-10%",
+                "source": "Đơn đã giao, giá vốn & hoàn tiền",
+                "formula": "(1.000.000 ₫ doanh thu hàng hóa sau hoàn tiền − 1.100.000 ₫ giá vốn đã biết) ÷ doanh thu hàng hóa sau hoàn tiền. Chỉ tính khi đủ giá vốn."
+              }
+            ],
+            "reasoning": "Shop ghi nhận -100.000 ₫ lãi gộp trên 1.000.000 ₫ doanh thu hàng hóa đủ điều kiện. Đây là cơ sở kiểm tra khả năng giảm giá, nhưng chưa chứng minh mức giá hiện tại tối ưu.",
+            "actions": [
+              "Kiểm tra các dòng hàng có giá bán thấp hơn hoặc bằng giá vốn; tạm hoãn giảm giá thêm cho đến khi làm rõ.",
+              "Đối chiếu giá vốn và lãi gộp theo từng sản phẩm trước khi chọn mặt hàng điều chỉnh giá.",
+              "Nếu thử giá mới, theo dõi lãi gộp và số đơn đã trả tiền của nhóm thử so với nhóm giữ giá trong cùng thời gian."
+            ],
+            "limitation": "Lãi gộp chưa trừ quảng cáo, vận hành và các phí khác. Chưa có dữ liệu giá đối thủ hoặc thử nghiệm giá để xác định giá tối ưu.",
+            "followUp": "Theo dõi lãi gộp, biên lãi và giá trị đơn đã thanh toán trong kỳ tiếp theo."
+          },
+          {
+            "id": "sizing",
+            "category": "Bảng size & độ vừa vặn",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Thu thập phản hồi trước khi sửa bảng size",
+            "evidence": [
+              {
+                "id": "fit-feedback",
+                "label": "Phản hồi chật / rộng",
+                "value": "0 / 0 phản hồi",
+                "source": "Phản hồi size sau giao hàng",
+                "formula": "0 phản hồi chật + 0 phản hồi rộng; 0 phản hồi đúng size."
+              },
+              {
+                "id": "size-returns",
+                "label": "Yêu cầu trả do size",
+                "value": "0 / 2 yêu cầu",
+                "source": "Yêu cầu trả hàng tạo trong kỳ",
+                "formula": "Yêu cầu có lý do size/độ vừa vặn ÷ tất cả yêu cầu trả hàng (gồm cả yêu cầu chưa duyệt). Đây không phải tỷ lệ trên đơn đã bán."
+              },
+              {
+                "id": "fit-applied",
+                "label": "Lượt áp dụng / mở Fit Finder",
+                "value": "3 / 8 lượt",
+                "source": "Sự kiện Fit Finder trong kỳ",
+                "formula": "Đếm sự kiện áp dụng size và mở công cụ; chưa ghép theo người dùng hoặc phiên, không coi là tỷ lệ chuyển đổi."
+              }
+            ],
+            "reasoning": "Chưa có phản hồi sau giao hàng. 8 lượt mở công cụ và 0 yêu cầu trả do size chưa đủ để kết luận cần tăng hoặc giảm kích thước bảng size.",
+            "actions": [
+              "Mời khách đã nhận hàng phản hồi đúng size, chật hoặc rộng.",
+              "Bổ sung số đo thực tế cho các biến thể còn thiếu và tiếp tục theo dõi phản hồi."
+            ],
+            "limitation": "Phản hồi tự nguyện có thể thiên lệch; lượt dùng công cụ không chứng minh Fit Finder làm giảm trả hàng. Chưa đủ dữ liệu để kết luận một size cụ thể bị lỗi.",
+            "followUp": "Theo dõi số phản hồi lệch size trên tổng phản hồi và lý do trả hàng sau khi cập nhật."
+          },
+          {
+            "id": "promotion",
+            "category": "Khuyến mãi & bán hàng",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Chọn sản phẩm thử nghiệm từ doanh số đã thu",
+            "evidence": [
+              {
+                "id": "best-seller",
+                "label": "Sản phẩm dẫn đầu doanh thu",
+                "value": "Shirt",
+                "source": "Dòng hàng trong đơn đã thanh toán",
+                "formula": "7 sản phẩm, 4 đơn, 1.000.000 ₫ doanh thu dòng hàng; chưa trừ hoàn tiền từng phần."
+              },
+              {
+                "id": "pending-revenue",
+                "label": "Giá trị đơn chờ thanh toán",
+                "value": "500.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Tổng giá trị đơn COD chưa thu, chờ chuyển khoản hoặc chờ xác minh; loại đơn đã hủy/hết hạn. Không phải dự báo doanh thu."
+              },
+              {
+                "id": "campaign-data",
+                "label": "Dữ liệu hiệu quả chiến dịch",
+                "value": "Chưa được thu thập",
+                "source": "Phạm vi dữ liệu hiện có",
+                "formula": "Chưa có mã chiến dịch gắn với đơn, chi phí quảng cáo hoặc nhóm đối chứng để đo hiệu quả khuyến mãi."
+              }
+            ],
+            "reasoning": "“Shirt” dẫn đầu doanh thu dòng hàng đã thanh toán trong kỳ nên có thể được cân nhắc cho thử nghiệm trưng bày hoặc bán kèm. Doanh số này không chứng minh khách nhạy giá hay chương trình khuyến mãi có hiệu quả.",
+            "actions": [
+              "Gắn mã chiến dịch với đơn hàng và ghi nhận mức giảm giá, chi phí quảng cáo.",
+              "Thử một thay đổi nhỏ với sản phẩm dẫn đầu; so sánh số đơn và lãi gộp với nhóm đối chứng cùng thời gian trước khi mở rộng."
+            ],
+            "limitation": "Chưa thể tính hiệu quả đầu tư hoặc đề xuất một mức giảm giá cụ thể. Sản phẩm bán chạy chưa chắc là sản phẩm lãi cao nhất.",
+            "followUp": "So sánh lãi gộp sau chi phí chiến dịch và số đơn đã thanh toán giữa nhóm thử và nhóm đối chứng."
+          }
+        ]
+      }
+    },
+    {
+      "dashboard": {
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "summary": {
+          "paidOrders": 0,
+          "totalOrders": 5,
+          "averageOrderValue": 300000,
+          "collectedRevenue": 1200000,
+          "projectedRevenue": 500000
+        },
+        "finance": {
+          "eligibleRevenue": 1000000,
+          "marginRate": -0.1,
+          "missingCostItems": 0,
+          "grossProfit": -100000,
+          "knownCost": 1100000
+        },
+        "fitFinder": {
+          "feedback": {
+            "tooSmall": 2,
+            "tooLarge": 0,
+            "total": 5,
+            "trueToSize": 3
+          },
+          "sizeReturnCount": 1,
+          "totalReturns": 2,
+          "applied": 3,
+          "opened": 8
+        },
+        "topProducts": [],
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        }
+      },
+      "expected": {
+        "version": 2,
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "source": "rules",
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        },
+        "headline": "Ưu tiên hành động từ dữ liệu của shop",
+        "summary": "Phân tích 5 đơn hàng, 5 phản hồi size và 2 yêu cầu trả hàng trong kỳ. Mỗi nhận định đi kèm nguồn số liệu và giới hạn kết luận.",
+        "sections": [
+          {
+            "id": "pricing",
+            "category": "Giá & lợi nhuận",
+            "priority": "high",
+            "status": "observed",
+            "title": "Rà soát sản phẩm đang không tạo lãi gộp",
+            "evidence": [
+              {
+                "id": "paid-orders",
+                "label": "Đơn đã thanh toán",
+                "value": "0 / 5 đơn",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Số đơn có trạng thái đã thanh toán / tổng đơn được tạo trong kỳ."
+              },
+              {
+                "id": "aov",
+                "label": "Giá trị đơn đã trả tiền TB",
+                "value": "Chưa có đơn đã trả tiền",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "1.200.000 ₫ doanh thu đã thu ÷ 0 đơn đã thanh toán. Bao gồm phí giao hàng nếu có."
+              },
+              {
+                "id": "margin",
+                "label": "Biên lãi gộp",
+                "value": "-10%",
+                "source": "Đơn đã giao, giá vốn & hoàn tiền",
+                "formula": "(1.000.000 ₫ doanh thu hàng hóa sau hoàn tiền − 1.100.000 ₫ giá vốn đã biết) ÷ doanh thu hàng hóa sau hoàn tiền. Chỉ tính khi đủ giá vốn."
+              }
+            ],
+            "reasoning": "Shop ghi nhận -100.000 ₫ lãi gộp trên 1.000.000 ₫ doanh thu hàng hóa đủ điều kiện. Đây là cơ sở kiểm tra khả năng giảm giá, nhưng chưa chứng minh mức giá hiện tại tối ưu.",
+            "actions": [
+              "Kiểm tra các dòng hàng có giá bán thấp hơn hoặc bằng giá vốn; tạm hoãn giảm giá thêm cho đến khi làm rõ.",
+              "Đối chiếu giá vốn và lãi gộp theo từng sản phẩm trước khi chọn mặt hàng điều chỉnh giá.",
+              "Nếu thử giá mới, theo dõi lãi gộp và số đơn đã trả tiền của nhóm thử so với nhóm giữ giá trong cùng thời gian."
+            ],
+            "limitation": "Lãi gộp chưa trừ quảng cáo, vận hành và các phí khác. Chưa có dữ liệu giá đối thủ hoặc thử nghiệm giá để xác định giá tối ưu.",
+            "followUp": "Theo dõi lãi gộp, biên lãi và giá trị đơn đã thanh toán trong kỳ tiếp theo."
+          },
+          {
+            "id": "sizing",
+            "category": "Bảng size & độ vừa vặn",
+            "priority": "high",
+            "status": "observed",
+            "title": "Ưu tiên kiểm tra các phản hồi lệch size",
+            "evidence": [
+              {
+                "id": "fit-feedback",
+                "label": "Phản hồi chật / rộng",
+                "value": "2 / 5 phản hồi",
+                "source": "Phản hồi size sau giao hàng",
+                "formula": "2 phản hồi chật + 0 phản hồi rộng; 3 phản hồi đúng size. Tỷ trọng lệch size: 40%."
+              },
+              {
+                "id": "size-returns",
+                "label": "Yêu cầu trả do size",
+                "value": "1 / 2 yêu cầu",
+                "source": "Yêu cầu trả hàng tạo trong kỳ",
+                "formula": "Yêu cầu có lý do size/độ vừa vặn ÷ tất cả yêu cầu trả hàng (gồm cả yêu cầu chưa duyệt). Đây không phải tỷ lệ trên đơn đã bán."
+              },
+              {
+                "id": "fit-applied",
+                "label": "Lượt áp dụng / mở Fit Finder",
+                "value": "3 / 8 lượt",
+                "source": "Sự kiện Fit Finder trong kỳ",
+                "formula": "Đếm sự kiện áp dụng size và mở công cụ; chưa ghép theo người dùng hoặc phiên, không coi là tỷ lệ chuyển đổi."
+              }
+            ],
+            "reasoning": "Trong 5 phản hồi tự nguyện, có 2 phản hồi không vừa (40%). Đây là tín hiệu để kiểm tra số đo thực tế và hướng dẫn chọn size ở các dòng hàng bị phản ánh.",
+            "actions": [
+              "Đối chiếu các phản hồi và yêu cầu trả theo sản phẩm, biến thể, lý do cụ thể.",
+              "Đo lại sản phẩm được phản ánh; bổ sung số đo và mô tả độ ôm/rộng trước khi sửa hướng dẫn chọn size."
+            ],
+            "limitation": "Phản hồi tự nguyện có thể thiên lệch; lượt dùng công cụ không chứng minh Fit Finder làm giảm trả hàng. Chưa đủ dữ liệu để kết luận một size cụ thể bị lỗi.",
+            "followUp": "Theo dõi số phản hồi lệch size trên tổng phản hồi và lý do trả hàng sau khi cập nhật."
+          },
+          {
+            "id": "promotion",
+            "category": "Khuyến mãi & bán hàng",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Tạo đường cơ sở trước khi chạy khuyến mãi",
+            "evidence": [
+              {
+                "id": "best-seller",
+                "label": "Sản phẩm dẫn đầu doanh thu",
+                "value": "Chưa có sản phẩm đã bán",
+                "source": "Dòng hàng trong đơn đã thanh toán",
+                "formula": "Loại đơn chưa thanh toán khỏi danh sách bán chạy."
+              },
+              {
+                "id": "pending-revenue",
+                "label": "Giá trị đơn chờ thanh toán",
+                "value": "500.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Tổng giá trị đơn COD chưa thu, chờ chuyển khoản hoặc chờ xác minh; loại đơn đã hủy/hết hạn. Không phải dự báo doanh thu."
+              },
+              {
+                "id": "campaign-data",
+                "label": "Dữ liệu hiệu quả chiến dịch",
+                "value": "Chưa được thu thập",
+                "source": "Phạm vi dữ liệu hiện có",
+                "formula": "Chưa có mã chiến dịch gắn với đơn, chi phí quảng cáo hoặc nhóm đối chứng để đo hiệu quả khuyến mãi."
+              }
+            ],
+            "reasoning": "Chưa có doanh số đã thu theo sản phẩm để chọn mặt hàng thử nghiệm. Tổng đơn và lượt xem riêng lẻ không cho biết khuyến mãi có tạo thêm doanh thu hay không.",
+            "actions": [
+              "Gắn mã chiến dịch với đơn hàng và ghi nhận mức giảm giá, chi phí quảng cáo.",
+              "Thu thập đơn đã thanh toán và giá vốn để thiết lập số liệu trước chiến dịch."
+            ],
+            "limitation": "Chưa thể tính hiệu quả đầu tư hoặc đề xuất một mức giảm giá cụ thể. Sản phẩm bán chạy chưa chắc là sản phẩm lãi cao nhất.",
+            "followUp": "So sánh lãi gộp sau chi phí chiến dịch và số đơn đã thanh toán giữa nhóm thử và nhóm đối chứng."
+          }
+        ]
+      }
+    },
+    {
+      "dashboard": {
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "summary": {
+          "paidOrders": 4,
+          "totalOrders": 5,
+          "averageOrderValue": 300000,
+          "collectedRevenue": 1200000,
+          "projectedRevenue": 500000
+        },
+        "finance": {
+          "eligibleRevenue": 1000000,
+          "marginRate": -0.1,
+          "missingCostItems": 0,
+          "grossProfit": -100000,
+          "knownCost": 1100000
+        },
+        "fitFinder": {
+          "feedback": {
+            "tooSmall": 2,
+            "tooLarge": 0,
+            "total": 5,
+            "trueToSize": 3
+          },
+          "sizeReturnCount": 1,
+          "totalReturns": 2,
+          "applied": 3,
+          "opened": 8
+        },
+        "topProducts": [
+          {
+            "name": "Shirt",
+            "quantity": 7,
+            "orderCount": 4,
+            "collectedRevenue": 1000000
+          }
+        ],
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        }
+      },
+      "expected": {
+        "version": 2,
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "source": "rules",
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        },
+        "headline": "Ưu tiên hành động từ dữ liệu của shop",
+        "summary": "Phân tích 5 đơn hàng, 5 phản hồi size và 2 yêu cầu trả hàng trong kỳ. Mỗi nhận định đi kèm nguồn số liệu và giới hạn kết luận.",
+        "sections": [
+          {
+            "id": "pricing",
+            "category": "Giá & lợi nhuận",
+            "priority": "high",
+            "status": "observed",
+            "title": "Rà soát sản phẩm đang không tạo lãi gộp",
+            "evidence": [
+              {
+                "id": "paid-orders",
+                "label": "Đơn đã thanh toán",
+                "value": "4 / 5 đơn",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Số đơn có trạng thái đã thanh toán / tổng đơn được tạo trong kỳ."
+              },
+              {
+                "id": "aov",
+                "label": "Giá trị đơn đã trả tiền TB",
+                "value": "300.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "1.200.000 ₫ doanh thu đã thu ÷ 4 đơn đã thanh toán. Bao gồm phí giao hàng nếu có."
+              },
+              {
+                "id": "margin",
+                "label": "Biên lãi gộp",
+                "value": "-10%",
+                "source": "Đơn đã giao, giá vốn & hoàn tiền",
+                "formula": "(1.000.000 ₫ doanh thu hàng hóa sau hoàn tiền − 1.100.000 ₫ giá vốn đã biết) ÷ doanh thu hàng hóa sau hoàn tiền. Chỉ tính khi đủ giá vốn."
+              }
+            ],
+            "reasoning": "Shop ghi nhận -100.000 ₫ lãi gộp trên 1.000.000 ₫ doanh thu hàng hóa đủ điều kiện. Đây là cơ sở kiểm tra khả năng giảm giá, nhưng chưa chứng minh mức giá hiện tại tối ưu.",
+            "actions": [
+              "Kiểm tra các dòng hàng có giá bán thấp hơn hoặc bằng giá vốn; tạm hoãn giảm giá thêm cho đến khi làm rõ.",
+              "Đối chiếu giá vốn và lãi gộp theo từng sản phẩm trước khi chọn mặt hàng điều chỉnh giá.",
+              "Nếu thử giá mới, theo dõi lãi gộp và số đơn đã trả tiền của nhóm thử so với nhóm giữ giá trong cùng thời gian."
+            ],
+            "limitation": "Lãi gộp chưa trừ quảng cáo, vận hành và các phí khác. Chưa có dữ liệu giá đối thủ hoặc thử nghiệm giá để xác định giá tối ưu.",
+            "followUp": "Theo dõi lãi gộp, biên lãi và giá trị đơn đã thanh toán trong kỳ tiếp theo."
+          },
+          {
+            "id": "sizing",
+            "category": "Bảng size & độ vừa vặn",
+            "priority": "high",
+            "status": "observed",
+            "title": "Ưu tiên kiểm tra các phản hồi lệch size",
+            "evidence": [
+              {
+                "id": "fit-feedback",
+                "label": "Phản hồi chật / rộng",
+                "value": "2 / 5 phản hồi",
+                "source": "Phản hồi size sau giao hàng",
+                "formula": "2 phản hồi chật + 0 phản hồi rộng; 3 phản hồi đúng size. Tỷ trọng lệch size: 40%."
+              },
+              {
+                "id": "size-returns",
+                "label": "Yêu cầu trả do size",
+                "value": "1 / 2 yêu cầu",
+                "source": "Yêu cầu trả hàng tạo trong kỳ",
+                "formula": "Yêu cầu có lý do size/độ vừa vặn ÷ tất cả yêu cầu trả hàng (gồm cả yêu cầu chưa duyệt). Đây không phải tỷ lệ trên đơn đã bán."
+              },
+              {
+                "id": "fit-applied",
+                "label": "Lượt áp dụng / mở Fit Finder",
+                "value": "3 / 8 lượt",
+                "source": "Sự kiện Fit Finder trong kỳ",
+                "formula": "Đếm sự kiện áp dụng size và mở công cụ; chưa ghép theo người dùng hoặc phiên, không coi là tỷ lệ chuyển đổi."
+              }
+            ],
+            "reasoning": "Trong 5 phản hồi tự nguyện, có 2 phản hồi không vừa (40%). Đây là tín hiệu để kiểm tra số đo thực tế và hướng dẫn chọn size ở các dòng hàng bị phản ánh.",
+            "actions": [
+              "Đối chiếu các phản hồi và yêu cầu trả theo sản phẩm, biến thể, lý do cụ thể.",
+              "Đo lại sản phẩm được phản ánh; bổ sung số đo và mô tả độ ôm/rộng trước khi sửa hướng dẫn chọn size."
+            ],
+            "limitation": "Phản hồi tự nguyện có thể thiên lệch; lượt dùng công cụ không chứng minh Fit Finder làm giảm trả hàng. Chưa đủ dữ liệu để kết luận một size cụ thể bị lỗi.",
+            "followUp": "Theo dõi số phản hồi lệch size trên tổng phản hồi và lý do trả hàng sau khi cập nhật."
+          },
+          {
+            "id": "promotion",
+            "category": "Khuyến mãi & bán hàng",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Chọn sản phẩm thử nghiệm từ doanh số đã thu",
+            "evidence": [
+              {
+                "id": "best-seller",
+                "label": "Sản phẩm dẫn đầu doanh thu",
+                "value": "Shirt",
+                "source": "Dòng hàng trong đơn đã thanh toán",
+                "formula": "7 sản phẩm, 4 đơn, 1.000.000 ₫ doanh thu dòng hàng; chưa trừ hoàn tiền từng phần."
+              },
+              {
+                "id": "pending-revenue",
+                "label": "Giá trị đơn chờ thanh toán",
+                "value": "500.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Tổng giá trị đơn COD chưa thu, chờ chuyển khoản hoặc chờ xác minh; loại đơn đã hủy/hết hạn. Không phải dự báo doanh thu."
+              },
+              {
+                "id": "campaign-data",
+                "label": "Dữ liệu hiệu quả chiến dịch",
+                "value": "Chưa được thu thập",
+                "source": "Phạm vi dữ liệu hiện có",
+                "formula": "Chưa có mã chiến dịch gắn với đơn, chi phí quảng cáo hoặc nhóm đối chứng để đo hiệu quả khuyến mãi."
+              }
+            ],
+            "reasoning": "“Shirt” dẫn đầu doanh thu dòng hàng đã thanh toán trong kỳ nên có thể được cân nhắc cho thử nghiệm trưng bày hoặc bán kèm. Doanh số này không chứng minh khách nhạy giá hay chương trình khuyến mãi có hiệu quả.",
+            "actions": [
+              "Gắn mã chiến dịch với đơn hàng và ghi nhận mức giảm giá, chi phí quảng cáo.",
+              "Thử một thay đổi nhỏ với sản phẩm dẫn đầu; so sánh số đơn và lãi gộp với nhóm đối chứng cùng thời gian trước khi mở rộng."
+            ],
+            "limitation": "Chưa thể tính hiệu quả đầu tư hoặc đề xuất một mức giảm giá cụ thể. Sản phẩm bán chạy chưa chắc là sản phẩm lãi cao nhất.",
+            "followUp": "So sánh lãi gộp sau chi phí chiến dịch và số đơn đã thanh toán giữa nhóm thử và nhóm đối chứng."
+          }
+        ]
+      }
+    },
+    {
+      "dashboard": {
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "summary": {
+          "paidOrders": 0,
+          "totalOrders": 5,
+          "averageOrderValue": 300000,
+          "collectedRevenue": 1200000,
+          "projectedRevenue": 500000
+        },
+        "finance": {
+          "eligibleRevenue": 1000000,
+          "marginRate": 0.25,
+          "missingCostItems": 0,
+          "grossProfit": 250000,
+          "knownCost": 750000
+        },
+        "fitFinder": {
+          "feedback": {
+            "tooSmall": 0,
+            "tooLarge": 0,
+            "total": 0,
+            "trueToSize": 0
+          },
+          "sizeReturnCount": 0,
+          "totalReturns": 2,
+          "applied": 3,
+          "opened": 8
+        },
+        "topProducts": [],
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        }
+      },
+      "expected": {
+        "version": 2,
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "source": "rules",
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        },
+        "headline": "Ưu tiên hành động từ dữ liệu của shop",
+        "summary": "Phân tích 5 đơn hàng, 0 phản hồi size và 2 yêu cầu trả hàng trong kỳ. Mỗi nhận định đi kèm nguồn số liệu và giới hạn kết luận.",
+        "sections": [
+          {
+            "id": "pricing",
+            "category": "Giá & lợi nhuận",
+            "priority": "medium",
+            "status": "observed",
+            "title": "Đánh giá giá bán từ biên lãi gộp",
+            "evidence": [
+              {
+                "id": "paid-orders",
+                "label": "Đơn đã thanh toán",
+                "value": "0 / 5 đơn",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Số đơn có trạng thái đã thanh toán / tổng đơn được tạo trong kỳ."
+              },
+              {
+                "id": "aov",
+                "label": "Giá trị đơn đã trả tiền TB",
+                "value": "Chưa có đơn đã trả tiền",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "1.200.000 ₫ doanh thu đã thu ÷ 0 đơn đã thanh toán. Bao gồm phí giao hàng nếu có."
+              },
+              {
+                "id": "margin",
+                "label": "Biên lãi gộp",
+                "value": "25%",
+                "source": "Đơn đã giao, giá vốn & hoàn tiền",
+                "formula": "(1.000.000 ₫ doanh thu hàng hóa sau hoàn tiền − 750.000 ₫ giá vốn đã biết) ÷ doanh thu hàng hóa sau hoàn tiền. Chỉ tính khi đủ giá vốn."
+              }
+            ],
+            "reasoning": "Shop ghi nhận 250.000 ₫ lãi gộp trên 1.000.000 ₫ doanh thu hàng hóa đủ điều kiện. Đây là cơ sở kiểm tra khả năng giảm giá, nhưng chưa chứng minh mức giá hiện tại tối ưu.",
+            "actions": [
+              "Đối chiếu giá vốn và lãi gộp theo từng sản phẩm trước khi chọn mặt hàng điều chỉnh giá.",
+              "Nếu thử giá mới, theo dõi lãi gộp và số đơn đã trả tiền của nhóm thử so với nhóm giữ giá trong cùng thời gian."
+            ],
+            "limitation": "Lãi gộp chưa trừ quảng cáo, vận hành và các phí khác. Chưa có dữ liệu giá đối thủ hoặc thử nghiệm giá để xác định giá tối ưu.",
+            "followUp": "Theo dõi lãi gộp, biên lãi và giá trị đơn đã thanh toán trong kỳ tiếp theo."
+          },
+          {
+            "id": "sizing",
+            "category": "Bảng size & độ vừa vặn",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Thu thập phản hồi trước khi sửa bảng size",
+            "evidence": [
+              {
+                "id": "fit-feedback",
+                "label": "Phản hồi chật / rộng",
+                "value": "0 / 0 phản hồi",
+                "source": "Phản hồi size sau giao hàng",
+                "formula": "0 phản hồi chật + 0 phản hồi rộng; 0 phản hồi đúng size."
+              },
+              {
+                "id": "size-returns",
+                "label": "Yêu cầu trả do size",
+                "value": "0 / 2 yêu cầu",
+                "source": "Yêu cầu trả hàng tạo trong kỳ",
+                "formula": "Yêu cầu có lý do size/độ vừa vặn ÷ tất cả yêu cầu trả hàng (gồm cả yêu cầu chưa duyệt). Đây không phải tỷ lệ trên đơn đã bán."
+              },
+              {
+                "id": "fit-applied",
+                "label": "Lượt áp dụng / mở Fit Finder",
+                "value": "3 / 8 lượt",
+                "source": "Sự kiện Fit Finder trong kỳ",
+                "formula": "Đếm sự kiện áp dụng size và mở công cụ; chưa ghép theo người dùng hoặc phiên, không coi là tỷ lệ chuyển đổi."
+              }
+            ],
+            "reasoning": "Chưa có phản hồi sau giao hàng. 8 lượt mở công cụ và 0 yêu cầu trả do size chưa đủ để kết luận cần tăng hoặc giảm kích thước bảng size.",
+            "actions": [
+              "Mời khách đã nhận hàng phản hồi đúng size, chật hoặc rộng.",
+              "Bổ sung số đo thực tế cho các biến thể còn thiếu và tiếp tục theo dõi phản hồi."
+            ],
+            "limitation": "Phản hồi tự nguyện có thể thiên lệch; lượt dùng công cụ không chứng minh Fit Finder làm giảm trả hàng. Chưa đủ dữ liệu để kết luận một size cụ thể bị lỗi.",
+            "followUp": "Theo dõi số phản hồi lệch size trên tổng phản hồi và lý do trả hàng sau khi cập nhật."
+          },
+          {
+            "id": "promotion",
+            "category": "Khuyến mãi & bán hàng",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Tạo đường cơ sở trước khi chạy khuyến mãi",
+            "evidence": [
+              {
+                "id": "best-seller",
+                "label": "Sản phẩm dẫn đầu doanh thu",
+                "value": "Chưa có sản phẩm đã bán",
+                "source": "Dòng hàng trong đơn đã thanh toán",
+                "formula": "Loại đơn chưa thanh toán khỏi danh sách bán chạy."
+              },
+              {
+                "id": "pending-revenue",
+                "label": "Giá trị đơn chờ thanh toán",
+                "value": "500.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Tổng giá trị đơn COD chưa thu, chờ chuyển khoản hoặc chờ xác minh; loại đơn đã hủy/hết hạn. Không phải dự báo doanh thu."
+              },
+              {
+                "id": "campaign-data",
+                "label": "Dữ liệu hiệu quả chiến dịch",
+                "value": "Chưa được thu thập",
+                "source": "Phạm vi dữ liệu hiện có",
+                "formula": "Chưa có mã chiến dịch gắn với đơn, chi phí quảng cáo hoặc nhóm đối chứng để đo hiệu quả khuyến mãi."
+              }
+            ],
+            "reasoning": "Chưa có doanh số đã thu theo sản phẩm để chọn mặt hàng thử nghiệm. Tổng đơn và lượt xem riêng lẻ không cho biết khuyến mãi có tạo thêm doanh thu hay không.",
+            "actions": [
+              "Gắn mã chiến dịch với đơn hàng và ghi nhận mức giảm giá, chi phí quảng cáo.",
+              "Thu thập đơn đã thanh toán và giá vốn để thiết lập số liệu trước chiến dịch."
+            ],
+            "limitation": "Chưa thể tính hiệu quả đầu tư hoặc đề xuất một mức giảm giá cụ thể. Sản phẩm bán chạy chưa chắc là sản phẩm lãi cao nhất.",
+            "followUp": "So sánh lãi gộp sau chi phí chiến dịch và số đơn đã thanh toán giữa nhóm thử và nhóm đối chứng."
+          }
+        ]
+      }
+    },
+    {
+      "dashboard": {
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "summary": {
+          "paidOrders": 4,
+          "totalOrders": 5,
+          "averageOrderValue": 300000,
+          "collectedRevenue": 1200000,
+          "projectedRevenue": 500000
+        },
+        "finance": {
+          "eligibleRevenue": 1000000,
+          "marginRate": 0.25,
+          "missingCostItems": 0,
+          "grossProfit": 250000,
+          "knownCost": 750000
+        },
+        "fitFinder": {
+          "feedback": {
+            "tooSmall": 0,
+            "tooLarge": 0,
+            "total": 0,
+            "trueToSize": 0
+          },
+          "sizeReturnCount": 0,
+          "totalReturns": 2,
+          "applied": 3,
+          "opened": 8
+        },
+        "topProducts": [
+          {
+            "name": "Shirt",
+            "quantity": 7,
+            "orderCount": 4,
+            "collectedRevenue": 1000000
+          }
+        ],
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        }
+      },
+      "expected": {
+        "version": 2,
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "source": "rules",
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        },
+        "headline": "Ưu tiên hành động từ dữ liệu của shop",
+        "summary": "Phân tích 5 đơn hàng, 0 phản hồi size và 2 yêu cầu trả hàng trong kỳ. Mỗi nhận định đi kèm nguồn số liệu và giới hạn kết luận.",
+        "sections": [
+          {
+            "id": "pricing",
+            "category": "Giá & lợi nhuận",
+            "priority": "medium",
+            "status": "observed",
+            "title": "Đánh giá giá bán từ biên lãi gộp",
+            "evidence": [
+              {
+                "id": "paid-orders",
+                "label": "Đơn đã thanh toán",
+                "value": "4 / 5 đơn",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Số đơn có trạng thái đã thanh toán / tổng đơn được tạo trong kỳ."
+              },
+              {
+                "id": "aov",
+                "label": "Giá trị đơn đã trả tiền TB",
+                "value": "300.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "1.200.000 ₫ doanh thu đã thu ÷ 4 đơn đã thanh toán. Bao gồm phí giao hàng nếu có."
+              },
+              {
+                "id": "margin",
+                "label": "Biên lãi gộp",
+                "value": "25%",
+                "source": "Đơn đã giao, giá vốn & hoàn tiền",
+                "formula": "(1.000.000 ₫ doanh thu hàng hóa sau hoàn tiền − 750.000 ₫ giá vốn đã biết) ÷ doanh thu hàng hóa sau hoàn tiền. Chỉ tính khi đủ giá vốn."
+              }
+            ],
+            "reasoning": "Shop ghi nhận 250.000 ₫ lãi gộp trên 1.000.000 ₫ doanh thu hàng hóa đủ điều kiện. Đây là cơ sở kiểm tra khả năng giảm giá, nhưng chưa chứng minh mức giá hiện tại tối ưu.",
+            "actions": [
+              "Đối chiếu giá vốn và lãi gộp theo từng sản phẩm trước khi chọn mặt hàng điều chỉnh giá.",
+              "Nếu thử giá mới, theo dõi lãi gộp và số đơn đã trả tiền của nhóm thử so với nhóm giữ giá trong cùng thời gian."
+            ],
+            "limitation": "Lãi gộp chưa trừ quảng cáo, vận hành và các phí khác. Chưa có dữ liệu giá đối thủ hoặc thử nghiệm giá để xác định giá tối ưu.",
+            "followUp": "Theo dõi lãi gộp, biên lãi và giá trị đơn đã thanh toán trong kỳ tiếp theo."
+          },
+          {
+            "id": "sizing",
+            "category": "Bảng size & độ vừa vặn",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Thu thập phản hồi trước khi sửa bảng size",
+            "evidence": [
+              {
+                "id": "fit-feedback",
+                "label": "Phản hồi chật / rộng",
+                "value": "0 / 0 phản hồi",
+                "source": "Phản hồi size sau giao hàng",
+                "formula": "0 phản hồi chật + 0 phản hồi rộng; 0 phản hồi đúng size."
+              },
+              {
+                "id": "size-returns",
+                "label": "Yêu cầu trả do size",
+                "value": "0 / 2 yêu cầu",
+                "source": "Yêu cầu trả hàng tạo trong kỳ",
+                "formula": "Yêu cầu có lý do size/độ vừa vặn ÷ tất cả yêu cầu trả hàng (gồm cả yêu cầu chưa duyệt). Đây không phải tỷ lệ trên đơn đã bán."
+              },
+              {
+                "id": "fit-applied",
+                "label": "Lượt áp dụng / mở Fit Finder",
+                "value": "3 / 8 lượt",
+                "source": "Sự kiện Fit Finder trong kỳ",
+                "formula": "Đếm sự kiện áp dụng size và mở công cụ; chưa ghép theo người dùng hoặc phiên, không coi là tỷ lệ chuyển đổi."
+              }
+            ],
+            "reasoning": "Chưa có phản hồi sau giao hàng. 8 lượt mở công cụ và 0 yêu cầu trả do size chưa đủ để kết luận cần tăng hoặc giảm kích thước bảng size.",
+            "actions": [
+              "Mời khách đã nhận hàng phản hồi đúng size, chật hoặc rộng.",
+              "Bổ sung số đo thực tế cho các biến thể còn thiếu và tiếp tục theo dõi phản hồi."
+            ],
+            "limitation": "Phản hồi tự nguyện có thể thiên lệch; lượt dùng công cụ không chứng minh Fit Finder làm giảm trả hàng. Chưa đủ dữ liệu để kết luận một size cụ thể bị lỗi.",
+            "followUp": "Theo dõi số phản hồi lệch size trên tổng phản hồi và lý do trả hàng sau khi cập nhật."
+          },
+          {
+            "id": "promotion",
+            "category": "Khuyến mãi & bán hàng",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Chọn sản phẩm thử nghiệm từ doanh số đã thu",
+            "evidence": [
+              {
+                "id": "best-seller",
+                "label": "Sản phẩm dẫn đầu doanh thu",
+                "value": "Shirt",
+                "source": "Dòng hàng trong đơn đã thanh toán",
+                "formula": "7 sản phẩm, 4 đơn, 1.000.000 ₫ doanh thu dòng hàng; chưa trừ hoàn tiền từng phần."
+              },
+              {
+                "id": "pending-revenue",
+                "label": "Giá trị đơn chờ thanh toán",
+                "value": "500.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Tổng giá trị đơn COD chưa thu, chờ chuyển khoản hoặc chờ xác minh; loại đơn đã hủy/hết hạn. Không phải dự báo doanh thu."
+              },
+              {
+                "id": "campaign-data",
+                "label": "Dữ liệu hiệu quả chiến dịch",
+                "value": "Chưa được thu thập",
+                "source": "Phạm vi dữ liệu hiện có",
+                "formula": "Chưa có mã chiến dịch gắn với đơn, chi phí quảng cáo hoặc nhóm đối chứng để đo hiệu quả khuyến mãi."
+              }
+            ],
+            "reasoning": "“Shirt” dẫn đầu doanh thu dòng hàng đã thanh toán trong kỳ nên có thể được cân nhắc cho thử nghiệm trưng bày hoặc bán kèm. Doanh số này không chứng minh khách nhạy giá hay chương trình khuyến mãi có hiệu quả.",
+            "actions": [
+              "Gắn mã chiến dịch với đơn hàng và ghi nhận mức giảm giá, chi phí quảng cáo.",
+              "Thử một thay đổi nhỏ với sản phẩm dẫn đầu; so sánh số đơn và lãi gộp với nhóm đối chứng cùng thời gian trước khi mở rộng."
+            ],
+            "limitation": "Chưa thể tính hiệu quả đầu tư hoặc đề xuất một mức giảm giá cụ thể. Sản phẩm bán chạy chưa chắc là sản phẩm lãi cao nhất.",
+            "followUp": "So sánh lãi gộp sau chi phí chiến dịch và số đơn đã thanh toán giữa nhóm thử và nhóm đối chứng."
+          }
+        ]
+      }
+    },
+    {
+      "dashboard": {
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "summary": {
+          "paidOrders": 0,
+          "totalOrders": 5,
+          "averageOrderValue": 300000,
+          "collectedRevenue": 1200000,
+          "projectedRevenue": 500000
+        },
+        "finance": {
+          "eligibleRevenue": 1000000,
+          "marginRate": 0.25,
+          "missingCostItems": 0,
+          "grossProfit": 250000,
+          "knownCost": 750000
+        },
+        "fitFinder": {
+          "feedback": {
+            "tooSmall": 2,
+            "tooLarge": 0,
+            "total": 5,
+            "trueToSize": 3
+          },
+          "sizeReturnCount": 1,
+          "totalReturns": 2,
+          "applied": 3,
+          "opened": 8
+        },
+        "topProducts": [],
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        }
+      },
+      "expected": {
+        "version": 2,
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "source": "rules",
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        },
+        "headline": "Ưu tiên hành động từ dữ liệu của shop",
+        "summary": "Phân tích 5 đơn hàng, 5 phản hồi size và 2 yêu cầu trả hàng trong kỳ. Mỗi nhận định đi kèm nguồn số liệu và giới hạn kết luận.",
+        "sections": [
+          {
+            "id": "sizing",
+            "category": "Bảng size & độ vừa vặn",
+            "priority": "high",
+            "status": "observed",
+            "title": "Ưu tiên kiểm tra các phản hồi lệch size",
+            "evidence": [
+              {
+                "id": "fit-feedback",
+                "label": "Phản hồi chật / rộng",
+                "value": "2 / 5 phản hồi",
+                "source": "Phản hồi size sau giao hàng",
+                "formula": "2 phản hồi chật + 0 phản hồi rộng; 3 phản hồi đúng size. Tỷ trọng lệch size: 40%."
+              },
+              {
+                "id": "size-returns",
+                "label": "Yêu cầu trả do size",
+                "value": "1 / 2 yêu cầu",
+                "source": "Yêu cầu trả hàng tạo trong kỳ",
+                "formula": "Yêu cầu có lý do size/độ vừa vặn ÷ tất cả yêu cầu trả hàng (gồm cả yêu cầu chưa duyệt). Đây không phải tỷ lệ trên đơn đã bán."
+              },
+              {
+                "id": "fit-applied",
+                "label": "Lượt áp dụng / mở Fit Finder",
+                "value": "3 / 8 lượt",
+                "source": "Sự kiện Fit Finder trong kỳ",
+                "formula": "Đếm sự kiện áp dụng size và mở công cụ; chưa ghép theo người dùng hoặc phiên, không coi là tỷ lệ chuyển đổi."
+              }
+            ],
+            "reasoning": "Trong 5 phản hồi tự nguyện, có 2 phản hồi không vừa (40%). Đây là tín hiệu để kiểm tra số đo thực tế và hướng dẫn chọn size ở các dòng hàng bị phản ánh.",
+            "actions": [
+              "Đối chiếu các phản hồi và yêu cầu trả theo sản phẩm, biến thể, lý do cụ thể.",
+              "Đo lại sản phẩm được phản ánh; bổ sung số đo và mô tả độ ôm/rộng trước khi sửa hướng dẫn chọn size."
+            ],
+            "limitation": "Phản hồi tự nguyện có thể thiên lệch; lượt dùng công cụ không chứng minh Fit Finder làm giảm trả hàng. Chưa đủ dữ liệu để kết luận một size cụ thể bị lỗi.",
+            "followUp": "Theo dõi số phản hồi lệch size trên tổng phản hồi và lý do trả hàng sau khi cập nhật."
+          },
+          {
+            "id": "pricing",
+            "category": "Giá & lợi nhuận",
+            "priority": "medium",
+            "status": "observed",
+            "title": "Đánh giá giá bán từ biên lãi gộp",
+            "evidence": [
+              {
+                "id": "paid-orders",
+                "label": "Đơn đã thanh toán",
+                "value": "0 / 5 đơn",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Số đơn có trạng thái đã thanh toán / tổng đơn được tạo trong kỳ."
+              },
+              {
+                "id": "aov",
+                "label": "Giá trị đơn đã trả tiền TB",
+                "value": "Chưa có đơn đã trả tiền",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "1.200.000 ₫ doanh thu đã thu ÷ 0 đơn đã thanh toán. Bao gồm phí giao hàng nếu có."
+              },
+              {
+                "id": "margin",
+                "label": "Biên lãi gộp",
+                "value": "25%",
+                "source": "Đơn đã giao, giá vốn & hoàn tiền",
+                "formula": "(1.000.000 ₫ doanh thu hàng hóa sau hoàn tiền − 750.000 ₫ giá vốn đã biết) ÷ doanh thu hàng hóa sau hoàn tiền. Chỉ tính khi đủ giá vốn."
+              }
+            ],
+            "reasoning": "Shop ghi nhận 250.000 ₫ lãi gộp trên 1.000.000 ₫ doanh thu hàng hóa đủ điều kiện. Đây là cơ sở kiểm tra khả năng giảm giá, nhưng chưa chứng minh mức giá hiện tại tối ưu.",
+            "actions": [
+              "Đối chiếu giá vốn và lãi gộp theo từng sản phẩm trước khi chọn mặt hàng điều chỉnh giá.",
+              "Nếu thử giá mới, theo dõi lãi gộp và số đơn đã trả tiền của nhóm thử so với nhóm giữ giá trong cùng thời gian."
+            ],
+            "limitation": "Lãi gộp chưa trừ quảng cáo, vận hành và các phí khác. Chưa có dữ liệu giá đối thủ hoặc thử nghiệm giá để xác định giá tối ưu.",
+            "followUp": "Theo dõi lãi gộp, biên lãi và giá trị đơn đã thanh toán trong kỳ tiếp theo."
+          },
+          {
+            "id": "promotion",
+            "category": "Khuyến mãi & bán hàng",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Tạo đường cơ sở trước khi chạy khuyến mãi",
+            "evidence": [
+              {
+                "id": "best-seller",
+                "label": "Sản phẩm dẫn đầu doanh thu",
+                "value": "Chưa có sản phẩm đã bán",
+                "source": "Dòng hàng trong đơn đã thanh toán",
+                "formula": "Loại đơn chưa thanh toán khỏi danh sách bán chạy."
+              },
+              {
+                "id": "pending-revenue",
+                "label": "Giá trị đơn chờ thanh toán",
+                "value": "500.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Tổng giá trị đơn COD chưa thu, chờ chuyển khoản hoặc chờ xác minh; loại đơn đã hủy/hết hạn. Không phải dự báo doanh thu."
+              },
+              {
+                "id": "campaign-data",
+                "label": "Dữ liệu hiệu quả chiến dịch",
+                "value": "Chưa được thu thập",
+                "source": "Phạm vi dữ liệu hiện có",
+                "formula": "Chưa có mã chiến dịch gắn với đơn, chi phí quảng cáo hoặc nhóm đối chứng để đo hiệu quả khuyến mãi."
+              }
+            ],
+            "reasoning": "Chưa có doanh số đã thu theo sản phẩm để chọn mặt hàng thử nghiệm. Tổng đơn và lượt xem riêng lẻ không cho biết khuyến mãi có tạo thêm doanh thu hay không.",
+            "actions": [
+              "Gắn mã chiến dịch với đơn hàng và ghi nhận mức giảm giá, chi phí quảng cáo.",
+              "Thu thập đơn đã thanh toán và giá vốn để thiết lập số liệu trước chiến dịch."
+            ],
+            "limitation": "Chưa thể tính hiệu quả đầu tư hoặc đề xuất một mức giảm giá cụ thể. Sản phẩm bán chạy chưa chắc là sản phẩm lãi cao nhất.",
+            "followUp": "So sánh lãi gộp sau chi phí chiến dịch và số đơn đã thanh toán giữa nhóm thử và nhóm đối chứng."
+          }
+        ]
+      }
+    },
+    {
+      "dashboard": {
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "summary": {
+          "paidOrders": 4,
+          "totalOrders": 5,
+          "averageOrderValue": 300000,
+          "collectedRevenue": 1200000,
+          "projectedRevenue": 500000
+        },
+        "finance": {
+          "eligibleRevenue": 1000000,
+          "marginRate": 0.25,
+          "missingCostItems": 0,
+          "grossProfit": 250000,
+          "knownCost": 750000
+        },
+        "fitFinder": {
+          "feedback": {
+            "tooSmall": 2,
+            "tooLarge": 0,
+            "total": 5,
+            "trueToSize": 3
+          },
+          "sizeReturnCount": 1,
+          "totalReturns": 2,
+          "applied": 3,
+          "opened": 8
+        },
+        "topProducts": [
+          {
+            "name": "Shirt",
+            "quantity": 7,
+            "orderCount": 4,
+            "collectedRevenue": 1000000
+          }
+        ],
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        }
+      },
+      "expected": {
+        "version": 2,
+        "range": "30d",
+        "shop": {
+          "id": "s",
+          "name": "Shop"
+        },
+        "source": "rules",
+        "dataQuality": {
+          "containsMockData": false,
+          "mockOrderCount": 0,
+          "realOrderCount": 5,
+          "scenarios": []
+        },
+        "headline": "Ưu tiên hành động từ dữ liệu của shop",
+        "summary": "Phân tích 5 đơn hàng, 5 phản hồi size và 2 yêu cầu trả hàng trong kỳ. Mỗi nhận định đi kèm nguồn số liệu và giới hạn kết luận.",
+        "sections": [
+          {
+            "id": "sizing",
+            "category": "Bảng size & độ vừa vặn",
+            "priority": "high",
+            "status": "observed",
+            "title": "Ưu tiên kiểm tra các phản hồi lệch size",
+            "evidence": [
+              {
+                "id": "fit-feedback",
+                "label": "Phản hồi chật / rộng",
+                "value": "2 / 5 phản hồi",
+                "source": "Phản hồi size sau giao hàng",
+                "formula": "2 phản hồi chật + 0 phản hồi rộng; 3 phản hồi đúng size. Tỷ trọng lệch size: 40%."
+              },
+              {
+                "id": "size-returns",
+                "label": "Yêu cầu trả do size",
+                "value": "1 / 2 yêu cầu",
+                "source": "Yêu cầu trả hàng tạo trong kỳ",
+                "formula": "Yêu cầu có lý do size/độ vừa vặn ÷ tất cả yêu cầu trả hàng (gồm cả yêu cầu chưa duyệt). Đây không phải tỷ lệ trên đơn đã bán."
+              },
+              {
+                "id": "fit-applied",
+                "label": "Lượt áp dụng / mở Fit Finder",
+                "value": "3 / 8 lượt",
+                "source": "Sự kiện Fit Finder trong kỳ",
+                "formula": "Đếm sự kiện áp dụng size và mở công cụ; chưa ghép theo người dùng hoặc phiên, không coi là tỷ lệ chuyển đổi."
+              }
+            ],
+            "reasoning": "Trong 5 phản hồi tự nguyện, có 2 phản hồi không vừa (40%). Đây là tín hiệu để kiểm tra số đo thực tế và hướng dẫn chọn size ở các dòng hàng bị phản ánh.",
+            "actions": [
+              "Đối chiếu các phản hồi và yêu cầu trả theo sản phẩm, biến thể, lý do cụ thể.",
+              "Đo lại sản phẩm được phản ánh; bổ sung số đo và mô tả độ ôm/rộng trước khi sửa hướng dẫn chọn size."
+            ],
+            "limitation": "Phản hồi tự nguyện có thể thiên lệch; lượt dùng công cụ không chứng minh Fit Finder làm giảm trả hàng. Chưa đủ dữ liệu để kết luận một size cụ thể bị lỗi.",
+            "followUp": "Theo dõi số phản hồi lệch size trên tổng phản hồi và lý do trả hàng sau khi cập nhật."
+          },
+          {
+            "id": "pricing",
+            "category": "Giá & lợi nhuận",
+            "priority": "medium",
+            "status": "observed",
+            "title": "Đánh giá giá bán từ biên lãi gộp",
+            "evidence": [
+              {
+                "id": "paid-orders",
+                "label": "Đơn đã thanh toán",
+                "value": "4 / 5 đơn",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Số đơn có trạng thái đã thanh toán / tổng đơn được tạo trong kỳ."
+              },
+              {
+                "id": "aov",
+                "label": "Giá trị đơn đã trả tiền TB",
+                "value": "300.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "1.200.000 ₫ doanh thu đã thu ÷ 4 đơn đã thanh toán. Bao gồm phí giao hàng nếu có."
+              },
+              {
+                "id": "margin",
+                "label": "Biên lãi gộp",
+                "value": "25%",
+                "source": "Đơn đã giao, giá vốn & hoàn tiền",
+                "formula": "(1.000.000 ₫ doanh thu hàng hóa sau hoàn tiền − 750.000 ₫ giá vốn đã biết) ÷ doanh thu hàng hóa sau hoàn tiền. Chỉ tính khi đủ giá vốn."
+              }
+            ],
+            "reasoning": "Shop ghi nhận 250.000 ₫ lãi gộp trên 1.000.000 ₫ doanh thu hàng hóa đủ điều kiện. Đây là cơ sở kiểm tra khả năng giảm giá, nhưng chưa chứng minh mức giá hiện tại tối ưu.",
+            "actions": [
+              "Đối chiếu giá vốn và lãi gộp theo từng sản phẩm trước khi chọn mặt hàng điều chỉnh giá.",
+              "Nếu thử giá mới, theo dõi lãi gộp và số đơn đã trả tiền của nhóm thử so với nhóm giữ giá trong cùng thời gian."
+            ],
+            "limitation": "Lãi gộp chưa trừ quảng cáo, vận hành và các phí khác. Chưa có dữ liệu giá đối thủ hoặc thử nghiệm giá để xác định giá tối ưu.",
+            "followUp": "Theo dõi lãi gộp, biên lãi và giá trị đơn đã thanh toán trong kỳ tiếp theo."
+          },
+          {
+            "id": "promotion",
+            "category": "Khuyến mãi & bán hàng",
+            "priority": "medium",
+            "status": "insufficient",
+            "title": "Chọn sản phẩm thử nghiệm từ doanh số đã thu",
+            "evidence": [
+              {
+                "id": "best-seller",
+                "label": "Sản phẩm dẫn đầu doanh thu",
+                "value": "Shirt",
+                "source": "Dòng hàng trong đơn đã thanh toán",
+                "formula": "7 sản phẩm, 4 đơn, 1.000.000 ₫ doanh thu dòng hàng; chưa trừ hoàn tiền từng phần."
+              },
+              {
+                "id": "pending-revenue",
+                "label": "Giá trị đơn chờ thanh toán",
+                "value": "500.000 ₫",
+                "source": "Đơn hàng trong kỳ",
+                "formula": "Tổng giá trị đơn COD chưa thu, chờ chuyển khoản hoặc chờ xác minh; loại đơn đã hủy/hết hạn. Không phải dự báo doanh thu."
+              },
+              {
+                "id": "campaign-data",
+                "label": "Dữ liệu hiệu quả chiến dịch",
+                "value": "Chưa được thu thập",
+                "source": "Phạm vi dữ liệu hiện có",
+                "formula": "Chưa có mã chiến dịch gắn với đơn, chi phí quảng cáo hoặc nhóm đối chứng để đo hiệu quả khuyến mãi."
+              }
+            ],
+            "reasoning": "“Shirt” dẫn đầu doanh thu dòng hàng đã thanh toán trong kỳ nên có thể được cân nhắc cho thử nghiệm trưng bày hoặc bán kèm. Doanh số này không chứng minh khách nhạy giá hay chương trình khuyến mãi có hiệu quả.",
+            "actions": [
+              "Gắn mã chiến dịch với đơn hàng và ghi nhận mức giảm giá, chi phí quảng cáo.",
+              "Thử một thay đổi nhỏ với sản phẩm dẫn đầu; so sánh số đơn và lãi gộp với nhóm đối chứng cùng thời gian trước khi mở rộng."
+            ],
+            "limitation": "Chưa thể tính hiệu quả đầu tư hoặc đề xuất một mức giảm giá cụ thể. Sản phẩm bán chạy chưa chắc là sản phẩm lãi cao nhất.",
+            "followUp": "So sánh lãi gộp sau chi phí chiến dịch và số đơn đã thanh toán giữa nhóm thử và nhóm đối chứng."
+          }
+        ]
+      }
+    }
+  ],
+  "revenue": [
+    {
+      "input": {
+        "orders": [],
+        "owners": [
+          {
+            "id": "owner",
+            "name": "Owner",
+            "email": "owner@test.invalid",
+            "subscription": {
+              "planCode": "GROWTH",
+              "status": "active",
+              "expiresAt": "2030-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "shops": [
+          {
+            "id": "s",
+            "name": "Shop",
+            "ownerId": "owner"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "ownerId": "owner",
+            "amount": 10000,
+            "status": "unpaid",
+            "issuedAt": "2026-12-01T00:00:00.000Z",
+            "dueAt": "2026-12-08T00:00:00.000Z",
+            "entries": [
+              {
+                "type": "tryon_overage",
+                "amount": 7000
+              },
+              {
+                "type": "commission",
+                "amount": 2000
+              },
+              {
+                "type": "other",
+                "amount": 1000
+              }
+            ]
+          }
+        ],
+        "plans": [
+          {
+            "code": "STARTER_A",
+            "name": "Starter A"
+          },
+          {
+            "code": "GROWTH",
+            "name": "Growth"
+          }
+        ]
+      },
+      "expected": {
+        "summary": {
+          "grossCollected": 0,
+          "planRevenue": 0,
+          "overageRevenue": 0,
+          "commissionRevenue": 0,
+          "otherRevenue": 0,
+          "paidTransactions": 0,
+          "payingShops": 0,
+          "averageRevenuePerPayingShop": 0,
+          "outstandingAmount": 10000,
+          "overdueAmount": 0
+        },
+        "plans": [
+          {
+            "planCode": "STARTER_A",
+            "planName": "Starter A",
+            "revenue": 0,
+            "transactions": 0,
+            "payingShops": 0,
+            "newSubscriptions": 0,
+            "renewals": 0,
+            "changes": 0,
+            "grantedSubscriptions": 0,
+            "activeShops": 0,
+            "share": 0
+          },
+          {
+            "planCode": "GROWTH",
+            "planName": "Growth",
+            "revenue": 0,
+            "transactions": 0,
+            "payingShops": 0,
+            "newSubscriptions": 0,
+            "renewals": 0,
+            "changes": 0,
+            "grantedSubscriptions": 0,
+            "activeShops": 1,
+            "share": 0
+          }
+        ],
+        "shops": [],
+        "transactions": [],
+        "timeSeries": [],
+        "outstanding": [
+          {
+            "id": "i",
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopName": "Shop",
+            "amount": 10000,
+            "status": "unpaid",
+            "issuedAt": "2026-12-01T00:00:00.000Z",
+            "dueAt": "2026-12-08T00:00:00.000Z",
+            "breakdown": {
+              "tryon_overage": 7000,
+              "commission": 2000,
+              "other": 1000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "orders": [
+          {
+            "id": "paid",
+            "orderCode": 1,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "STARTER_A",
+            "planSnapshot": {
+              "name": "Starter A"
+            },
+            "amount": 99000,
+            "paidAt": "2026-12-01T18:00:00.000Z",
+            "createdAt": "2026-12-01T00:00:00.000Z"
+          }
+        ],
+        "owners": [
+          {
+            "id": "owner",
+            "name": "Owner",
+            "email": "owner@test.invalid",
+            "subscription": {
+              "planCode": "GROWTH",
+              "status": "active",
+              "expiresAt": "2030-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "shops": [
+          {
+            "id": "s",
+            "name": "Shop",
+            "ownerId": "owner"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "ownerId": "owner",
+            "amount": 10000,
+            "status": "unpaid",
+            "issuedAt": "2026-12-01T00:00:00.000Z",
+            "dueAt": "2026-12-08T00:00:00.000Z",
+            "entries": [
+              {
+                "type": "tryon_overage",
+                "amount": 7000
+              },
+              {
+                "type": "commission",
+                "amount": 2000
+              },
+              {
+                "type": "other",
+                "amount": 1000
+              }
+            ]
+          }
+        ],
+        "plans": [
+          {
+            "code": "STARTER_A",
+            "name": "Starter A"
+          },
+          {
+            "code": "GROWTH",
+            "name": "Growth"
+          }
+        ]
+      },
+      "expected": {
+        "summary": {
+          "grossCollected": 99000,
+          "planRevenue": 99000,
+          "overageRevenue": 0,
+          "commissionRevenue": 0,
+          "otherRevenue": 0,
+          "paidTransactions": 1,
+          "payingShops": 1,
+          "averageRevenuePerPayingShop": 99000,
+          "outstandingAmount": 10000,
+          "overdueAmount": 0
+        },
+        "plans": [
+          {
+            "planCode": "STARTER_A",
+            "planName": "Starter A",
+            "revenue": 99000,
+            "transactions": 1,
+            "payingShops": 1,
+            "newSubscriptions": 1,
+            "renewals": 0,
+            "changes": 0,
+            "grantedSubscriptions": 0,
+            "activeShops": 0,
+            "share": 1
+          },
+          {
+            "planCode": "GROWTH",
+            "planName": "Growth",
+            "revenue": 0,
+            "transactions": 0,
+            "payingShops": 0,
+            "newSubscriptions": 0,
+            "renewals": 0,
+            "changes": 0,
+            "grantedSubscriptions": 0,
+            "activeShops": 1,
+            "share": 0
+          }
+        ],
+        "shops": [
+          {
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "currentPlanCode": "GROWTH",
+            "planRevenue": 99000,
+            "overageRevenue": 0,
+            "commissionRevenue": 0,
+            "otherRevenue": 0,
+            "total": 99000,
+            "transactions": 1,
+            "lastPaidAt": "2026-12-01T18:00:00.000Z"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "paid",
+            "orderCode": 1,
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "paidAt": "2026-12-01T18:00:00.000Z",
+            "amount": 99000,
+            "type": "plan",
+            "planCode": "STARTER_A",
+            "planName": "Starter A",
+            "invoiceId": null,
+            "breakdown": {
+              "tryonOverage": 0,
+              "commission": 0,
+              "other": 0
+            },
+            "purchaseKind": "new",
+            "cycleId": null
+          }
+        ],
+        "timeSeries": [
+          {
+            "date": "2026-12-02",
+            "planRevenue": 99000,
+            "overageRevenue": 0,
+            "commissionRevenue": 0,
+            "otherRevenue": 0,
+            "total": 99000,
+            "transactions": 1
+          }
+        ],
+        "outstanding": [
+          {
+            "id": "i",
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopName": "Shop",
+            "amount": 10000,
+            "status": "unpaid",
+            "issuedAt": "2026-12-01T00:00:00.000Z",
+            "dueAt": "2026-12-08T00:00:00.000Z",
+            "breakdown": {
+              "tryon_overage": 7000,
+              "commission": 2000,
+              "other": 1000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "orders": [
+          {
+            "id": "paid",
+            "orderCode": 1,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "STARTER_A",
+            "planSnapshot": {
+              "name": "Starter A"
+            },
+            "amount": 99000,
+            "paidAt": "2026-12-01T18:00:00.000Z",
+            "createdAt": "2026-12-01T00:00:00.000Z"
+          },
+          {
+            "id": "renewal",
+            "orderCode": 2,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "GROWTH",
+            "amount": 349000,
+            "renewalScheduled": true,
+            "paidAt": "2026-12-02T06:00:00.000Z",
+            "createdAt": "2026-12-02T00:00:00.000Z"
+          }
+        ],
+        "owners": [
+          {
+            "id": "owner",
+            "name": "Owner",
+            "email": "owner@test.invalid",
+            "subscription": {
+              "planCode": "GROWTH",
+              "status": "active",
+              "expiresAt": "2030-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "shops": [
+          {
+            "id": "s",
+            "name": "Shop",
+            "ownerId": "owner"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "ownerId": "owner",
+            "amount": 10000,
+            "status": "unpaid",
+            "issuedAt": "2026-12-01T00:00:00.000Z",
+            "dueAt": "2026-12-08T00:00:00.000Z",
+            "entries": [
+              {
+                "type": "tryon_overage",
+                "amount": 7000
+              },
+              {
+                "type": "commission",
+                "amount": 2000
+              },
+              {
+                "type": "other",
+                "amount": 1000
+              }
+            ]
+          }
+        ],
+        "plans": [
+          {
+            "code": "STARTER_A",
+            "name": "Starter A"
+          },
+          {
+            "code": "GROWTH",
+            "name": "Growth"
+          }
+        ]
+      },
+      "expected": {
+        "summary": {
+          "grossCollected": 448000,
+          "planRevenue": 448000,
+          "overageRevenue": 0,
+          "commissionRevenue": 0,
+          "otherRevenue": 0,
+          "paidTransactions": 2,
+          "payingShops": 1,
+          "averageRevenuePerPayingShop": 448000,
+          "outstandingAmount": 10000,
+          "overdueAmount": 0
+        },
+        "plans": [
+          {
+            "planCode": "GROWTH",
+            "planName": "Growth",
+            "revenue": 349000,
+            "transactions": 1,
+            "payingShops": 1,
+            "newSubscriptions": 0,
+            "renewals": 1,
+            "changes": 0,
+            "grantedSubscriptions": 0,
+            "activeShops": 1,
+            "share": 0.7790178571428571
+          },
+          {
+            "planCode": "STARTER_A",
+            "planName": "Starter A",
+            "revenue": 99000,
+            "transactions": 1,
+            "payingShops": 1,
+            "newSubscriptions": 1,
+            "renewals": 0,
+            "changes": 0,
+            "grantedSubscriptions": 0,
+            "activeShops": 0,
+            "share": 0.22098214285714285
+          }
+        ],
+        "shops": [
+          {
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "currentPlanCode": "GROWTH",
+            "planRevenue": 448000,
+            "overageRevenue": 0,
+            "commissionRevenue": 0,
+            "otherRevenue": 0,
+            "total": 448000,
+            "transactions": 2,
+            "lastPaidAt": "2026-12-02T06:00:00.000Z"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "renewal",
+            "orderCode": 2,
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "paidAt": "2026-12-02T06:00:00.000Z",
+            "amount": 349000,
+            "type": "plan",
+            "planCode": "GROWTH",
+            "planName": "Growth",
+            "invoiceId": null,
+            "breakdown": {
+              "tryonOverage": 0,
+              "commission": 0,
+              "other": 0
+            },
+            "purchaseKind": "renewal",
+            "cycleId": null
+          },
+          {
+            "id": "paid",
+            "orderCode": 1,
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "paidAt": "2026-12-01T18:00:00.000Z",
+            "amount": 99000,
+            "type": "plan",
+            "planCode": "STARTER_A",
+            "planName": "Starter A",
+            "invoiceId": null,
+            "breakdown": {
+              "tryonOverage": 0,
+              "commission": 0,
+              "other": 0
+            },
+            "purchaseKind": "new",
+            "cycleId": null
+          }
+        ],
+        "timeSeries": [
+          {
+            "date": "2026-12-02",
+            "planRevenue": 448000,
+            "overageRevenue": 0,
+            "commissionRevenue": 0,
+            "otherRevenue": 0,
+            "total": 448000,
+            "transactions": 2
+          }
+        ],
+        "outstanding": [
+          {
+            "id": "i",
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopName": "Shop",
+            "amount": 10000,
+            "status": "unpaid",
+            "issuedAt": "2026-12-01T00:00:00.000Z",
+            "dueAt": "2026-12-08T00:00:00.000Z",
+            "breakdown": {
+              "tryon_overage": 7000,
+              "commission": 2000,
+              "other": 1000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "orders": [
+          {
+            "id": "paid",
+            "orderCode": 1,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "STARTER_A",
+            "planSnapshot": {
+              "name": "Starter A"
+            },
+            "amount": 99000,
+            "paidAt": "2026-12-01T18:00:00.000Z",
+            "createdAt": "2026-12-01T00:00:00.000Z"
+          },
+          {
+            "id": "renewal",
+            "orderCode": 2,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "GROWTH",
+            "amount": 349000,
+            "renewalScheduled": true,
+            "paidAt": "2026-12-02T06:00:00.000Z",
+            "createdAt": "2026-12-02T00:00:00.000Z"
+          },
+          {
+            "id": "grant",
+            "orderCode": 3,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "GROWTH",
+            "amount": 0,
+            "grantType": "admin_grant",
+            "createdAt": "2026-12-02T00:00:00.000Z"
+          }
+        ],
+        "owners": [
+          {
+            "id": "owner",
+            "name": "Owner",
+            "email": "owner@test.invalid",
+            "subscription": {
+              "planCode": "GROWTH",
+              "status": "active",
+              "expiresAt": "2030-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "shops": [
+          {
+            "id": "s",
+            "name": "Shop",
+            "ownerId": "owner"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "ownerId": "owner",
+            "amount": 10000,
+            "status": "unpaid",
+            "issuedAt": "2026-12-01T00:00:00.000Z",
+            "dueAt": "2026-12-08T00:00:00.000Z",
+            "entries": [
+              {
+                "type": "tryon_overage",
+                "amount": 7000
+              },
+              {
+                "type": "commission",
+                "amount": 2000
+              },
+              {
+                "type": "other",
+                "amount": 1000
+              }
+            ]
+          }
+        ],
+        "plans": [
+          {
+            "code": "STARTER_A",
+            "name": "Starter A"
+          },
+          {
+            "code": "GROWTH",
+            "name": "Growth"
+          }
+        ]
+      },
+      "expected": {
+        "summary": {
+          "grossCollected": 448000,
+          "planRevenue": 448000,
+          "overageRevenue": 0,
+          "commissionRevenue": 0,
+          "otherRevenue": 0,
+          "paidTransactions": 2,
+          "payingShops": 1,
+          "averageRevenuePerPayingShop": 448000,
+          "outstandingAmount": 10000,
+          "overdueAmount": 0
+        },
+        "plans": [
+          {
+            "planCode": "GROWTH",
+            "planName": "Growth",
+            "revenue": 349000,
+            "transactions": 1,
+            "payingShops": 1,
+            "newSubscriptions": 0,
+            "renewals": 1,
+            "changes": 0,
+            "grantedSubscriptions": 1,
+            "activeShops": 1,
+            "share": 0.7790178571428571
+          },
+          {
+            "planCode": "STARTER_A",
+            "planName": "Starter A",
+            "revenue": 99000,
+            "transactions": 1,
+            "payingShops": 1,
+            "newSubscriptions": 1,
+            "renewals": 0,
+            "changes": 0,
+            "grantedSubscriptions": 0,
+            "activeShops": 0,
+            "share": 0.22098214285714285
+          }
+        ],
+        "shops": [
+          {
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "currentPlanCode": "GROWTH",
+            "planRevenue": 448000,
+            "overageRevenue": 0,
+            "commissionRevenue": 0,
+            "otherRevenue": 0,
+            "total": 448000,
+            "transactions": 2,
+            "lastPaidAt": "2026-12-02T06:00:00.000Z"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "renewal",
+            "orderCode": 2,
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "paidAt": "2026-12-02T06:00:00.000Z",
+            "amount": 349000,
+            "type": "plan",
+            "planCode": "GROWTH",
+            "planName": "Growth",
+            "invoiceId": null,
+            "breakdown": {
+              "tryonOverage": 0,
+              "commission": 0,
+              "other": 0
+            },
+            "purchaseKind": "renewal",
+            "cycleId": null
+          },
+          {
+            "id": "paid",
+            "orderCode": 1,
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "paidAt": "2026-12-01T18:00:00.000Z",
+            "amount": 99000,
+            "type": "plan",
+            "planCode": "STARTER_A",
+            "planName": "Starter A",
+            "invoiceId": null,
+            "breakdown": {
+              "tryonOverage": 0,
+              "commission": 0,
+              "other": 0
+            },
+            "purchaseKind": "new",
+            "cycleId": null
+          }
+        ],
+        "timeSeries": [
+          {
+            "date": "2026-12-02",
+            "planRevenue": 448000,
+            "overageRevenue": 0,
+            "commissionRevenue": 0,
+            "otherRevenue": 0,
+            "total": 448000,
+            "transactions": 2
+          }
+        ],
+        "outstanding": [
+          {
+            "id": "i",
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopName": "Shop",
+            "amount": 10000,
+            "status": "unpaid",
+            "issuedAt": "2026-12-01T00:00:00.000Z",
+            "dueAt": "2026-12-08T00:00:00.000Z",
+            "breakdown": {
+              "tryon_overage": 7000,
+              "commission": 2000,
+              "other": 1000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "orders": [
+          {
+            "id": "paid",
+            "orderCode": 1,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "STARTER_A",
+            "planSnapshot": {
+              "name": "Starter A"
+            },
+            "amount": 99000,
+            "paidAt": "2026-12-01T18:00:00.000Z",
+            "createdAt": "2026-12-01T00:00:00.000Z"
+          },
+          {
+            "id": "renewal",
+            "orderCode": 2,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "GROWTH",
+            "amount": 349000,
+            "renewalScheduled": true,
+            "paidAt": "2026-12-02T06:00:00.000Z",
+            "createdAt": "2026-12-02T00:00:00.000Z"
+          },
+          {
+            "id": "grant",
+            "orderCode": 3,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "GROWTH",
+            "amount": 0,
+            "grantType": "admin_grant",
+            "createdAt": "2026-12-02T00:00:00.000Z"
+          },
+          {
+            "id": "invoice",
+            "orderCode": 4,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "INVOICE",
+            "invoiceId": "i",
+            "amount": 10000,
+            "paidAt": "2026-12-02T06:05:00.000Z",
+            "createdAt": "2026-12-02T00:00:00.000Z"
+          }
+        ],
+        "owners": [
+          {
+            "id": "owner",
+            "name": "Owner",
+            "email": "owner@test.invalid",
+            "subscription": {
+              "planCode": "GROWTH",
+              "status": "active",
+              "expiresAt": "2030-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "shops": [
+          {
+            "id": "s",
+            "name": "Shop",
+            "ownerId": "owner"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "ownerId": "owner",
+            "amount": 10000,
+            "status": "unpaid",
+            "issuedAt": "2026-12-01T00:00:00.000Z",
+            "dueAt": "2026-12-08T00:00:00.000Z",
+            "entries": [
+              {
+                "type": "tryon_overage",
+                "amount": 7000
+              },
+              {
+                "type": "commission",
+                "amount": 2000
+              },
+              {
+                "type": "other",
+                "amount": 1000
+              }
+            ]
+          }
+        ],
+        "plans": [
+          {
+            "code": "STARTER_A",
+            "name": "Starter A"
+          },
+          {
+            "code": "GROWTH",
+            "name": "Growth"
+          }
+        ]
+      },
+      "expected": {
+        "summary": {
+          "grossCollected": 458000,
+          "planRevenue": 448000,
+          "overageRevenue": 7000,
+          "commissionRevenue": 2000,
+          "otherRevenue": 1000,
+          "paidTransactions": 3,
+          "payingShops": 1,
+          "averageRevenuePerPayingShop": 458000,
+          "outstandingAmount": 10000,
+          "overdueAmount": 0
+        },
+        "plans": [
+          {
+            "planCode": "GROWTH",
+            "planName": "Growth",
+            "revenue": 349000,
+            "transactions": 1,
+            "payingShops": 1,
+            "newSubscriptions": 0,
+            "renewals": 1,
+            "changes": 0,
+            "grantedSubscriptions": 1,
+            "activeShops": 1,
+            "share": 0.7790178571428571
+          },
+          {
+            "planCode": "STARTER_A",
+            "planName": "Starter A",
+            "revenue": 99000,
+            "transactions": 1,
+            "payingShops": 1,
+            "newSubscriptions": 1,
+            "renewals": 0,
+            "changes": 0,
+            "grantedSubscriptions": 0,
+            "activeShops": 0,
+            "share": 0.22098214285714285
+          }
+        ],
+        "shops": [
+          {
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "currentPlanCode": "GROWTH",
+            "planRevenue": 448000,
+            "overageRevenue": 7000,
+            "commissionRevenue": 2000,
+            "otherRevenue": 1000,
+            "total": 458000,
+            "transactions": 3,
+            "lastPaidAt": "2026-12-02T06:05:00.000Z"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "invoice",
+            "orderCode": 4,
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "paidAt": "2026-12-02T06:05:00.000Z",
+            "amount": 10000,
+            "type": "invoice",
+            "planCode": null,
+            "planName": null,
+            "invoiceId": "i",
+            "breakdown": {
+              "tryonOverage": 7000,
+              "commission": 2000,
+              "other": 1000
+            },
+            "purchaseKind": "new",
+            "cycleId": null
+          },
+          {
+            "id": "renewal",
+            "orderCode": 2,
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "paidAt": "2026-12-02T06:00:00.000Z",
+            "amount": 349000,
+            "type": "plan",
+            "planCode": "GROWTH",
+            "planName": "Growth",
+            "invoiceId": null,
+            "breakdown": {
+              "tryonOverage": 0,
+              "commission": 0,
+              "other": 0
+            },
+            "purchaseKind": "renewal",
+            "cycleId": null
+          },
+          {
+            "id": "paid",
+            "orderCode": 1,
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "paidAt": "2026-12-01T18:00:00.000Z",
+            "amount": 99000,
+            "type": "plan",
+            "planCode": "STARTER_A",
+            "planName": "Starter A",
+            "invoiceId": null,
+            "breakdown": {
+              "tryonOverage": 0,
+              "commission": 0,
+              "other": 0
+            },
+            "purchaseKind": "new",
+            "cycleId": null
+          }
+        ],
+        "timeSeries": [
+          {
+            "date": "2026-12-02",
+            "planRevenue": 448000,
+            "overageRevenue": 7000,
+            "commissionRevenue": 2000,
+            "otherRevenue": 1000,
+            "total": 458000,
+            "transactions": 3
+          }
+        ],
+        "outstanding": [
+          {
+            "id": "i",
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopName": "Shop",
+            "amount": 10000,
+            "status": "unpaid",
+            "issuedAt": "2026-12-01T00:00:00.000Z",
+            "dueAt": "2026-12-08T00:00:00.000Z",
+            "breakdown": {
+              "tryon_overage": 7000,
+              "commission": 2000,
+              "other": 1000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "orders": [
+          {
+            "id": "paid",
+            "orderCode": 1,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "STARTER_A",
+            "planSnapshot": {
+              "name": "Starter A"
+            },
+            "amount": 99000,
+            "paidAt": "2026-12-01T18:00:00.000Z",
+            "createdAt": "2026-12-01T00:00:00.000Z"
+          },
+          {
+            "id": "renewal",
+            "orderCode": 2,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "GROWTH",
+            "amount": 349000,
+            "renewalScheduled": true,
+            "paidAt": "2026-12-02T06:00:00.000Z",
+            "createdAt": "2026-12-02T00:00:00.000Z"
+          },
+          {
+            "id": "grant",
+            "orderCode": 3,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "GROWTH",
+            "amount": 0,
+            "grantType": "admin_grant",
+            "createdAt": "2026-12-02T00:00:00.000Z"
+          },
+          {
+            "id": "invoice",
+            "orderCode": 4,
+            "accountId": "owner",
+            "status": "paid",
+            "planCode": "INVOICE",
+            "invoiceId": "i",
+            "amount": 10000,
+            "paidAt": "2026-12-02T06:05:00.000Z",
+            "createdAt": "2026-12-02T00:00:00.000Z"
+          },
+          {
+            "id": "deleted-owner",
+            "accountId": "deleted",
+            "status": "paid",
+            "amount": 100000,
+            "planCode": "GROWTH"
+          }
+        ],
+        "owners": [
+          {
+            "id": "owner",
+            "name": "Owner",
+            "email": "owner@test.invalid",
+            "subscription": {
+              "planCode": "GROWTH",
+              "status": "active",
+              "expiresAt": "2030-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "shops": [
+          {
+            "id": "s",
+            "name": "Shop",
+            "ownerId": "owner"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "ownerId": "owner",
+            "amount": 10000,
+            "status": "unpaid",
+            "issuedAt": "2026-12-01T00:00:00.000Z",
+            "dueAt": "2026-12-08T00:00:00.000Z",
+            "entries": [
+              {
+                "type": "tryon_overage",
+                "amount": 7000
+              },
+              {
+                "type": "commission",
+                "amount": 2000
+              },
+              {
+                "type": "other",
+                "amount": 1000
+              }
+            ]
+          }
+        ],
+        "plans": [
+          {
+            "code": "STARTER_A",
+            "name": "Starter A"
+          },
+          {
+            "code": "GROWTH",
+            "name": "Growth"
+          }
+        ]
+      },
+      "expected": {
+        "summary": {
+          "grossCollected": 458000,
+          "planRevenue": 448000,
+          "overageRevenue": 7000,
+          "commissionRevenue": 2000,
+          "otherRevenue": 1000,
+          "paidTransactions": 3,
+          "payingShops": 1,
+          "averageRevenuePerPayingShop": 458000,
+          "outstandingAmount": 10000,
+          "overdueAmount": 0
+        },
+        "plans": [
+          {
+            "planCode": "GROWTH",
+            "planName": "Growth",
+            "revenue": 349000,
+            "transactions": 1,
+            "payingShops": 1,
+            "newSubscriptions": 0,
+            "renewals": 1,
+            "changes": 0,
+            "grantedSubscriptions": 1,
+            "activeShops": 1,
+            "share": 0.7790178571428571
+          },
+          {
+            "planCode": "STARTER_A",
+            "planName": "Starter A",
+            "revenue": 99000,
+            "transactions": 1,
+            "payingShops": 1,
+            "newSubscriptions": 1,
+            "renewals": 0,
+            "changes": 0,
+            "grantedSubscriptions": 0,
+            "activeShops": 0,
+            "share": 0.22098214285714285
+          }
+        ],
+        "shops": [
+          {
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "currentPlanCode": "GROWTH",
+            "planRevenue": 448000,
+            "overageRevenue": 7000,
+            "commissionRevenue": 2000,
+            "otherRevenue": 1000,
+            "total": 458000,
+            "transactions": 3,
+            "lastPaidAt": "2026-12-02T06:05:00.000Z"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "invoice",
+            "orderCode": 4,
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "paidAt": "2026-12-02T06:05:00.000Z",
+            "amount": 10000,
+            "type": "invoice",
+            "planCode": null,
+            "planName": null,
+            "invoiceId": "i",
+            "breakdown": {
+              "tryonOverage": 7000,
+              "commission": 2000,
+              "other": 1000
+            },
+            "purchaseKind": "new",
+            "cycleId": null
+          },
+          {
+            "id": "renewal",
+            "orderCode": 2,
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "paidAt": "2026-12-02T06:00:00.000Z",
+            "amount": 349000,
+            "type": "plan",
+            "planCode": "GROWTH",
+            "planName": "Growth",
+            "invoiceId": null,
+            "breakdown": {
+              "tryonOverage": 0,
+              "commission": 0,
+              "other": 0
+            },
+            "purchaseKind": "renewal",
+            "cycleId": null
+          },
+          {
+            "id": "paid",
+            "orderCode": 1,
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopId": "s",
+            "shopName": "Shop",
+            "paidAt": "2026-12-01T18:00:00.000Z",
+            "amount": 99000,
+            "type": "plan",
+            "planCode": "STARTER_A",
+            "planName": "Starter A",
+            "invoiceId": null,
+            "breakdown": {
+              "tryonOverage": 0,
+              "commission": 0,
+              "other": 0
+            },
+            "purchaseKind": "new",
+            "cycleId": null
+          }
+        ],
+        "timeSeries": [
+          {
+            "date": "2026-12-02",
+            "planRevenue": 448000,
+            "overageRevenue": 7000,
+            "commissionRevenue": 2000,
+            "otherRevenue": 1000,
+            "total": 458000,
+            "transactions": 3
+          }
+        ],
+        "outstanding": [
+          {
+            "id": "i",
+            "ownerId": "owner",
+            "ownerName": "Owner",
+            "ownerEmail": "owner@test.invalid",
+            "shopName": "Shop",
+            "amount": 10000,
+            "status": "unpaid",
+            "issuedAt": "2026-12-01T00:00:00.000Z",
+            "dueAt": "2026-12-08T00:00:00.000Z",
+            "breakdown": {
+              "tryon_overage": 7000,
+              "commission": 2000,
+              "other": 1000
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

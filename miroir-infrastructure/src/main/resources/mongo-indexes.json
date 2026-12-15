@@ -1,0 +1,451 @@
+{
+  "legacyIndexToRemove": {
+    "collection": "order_disputes",
+    "name": "orderId_1_type_1"
+  },
+  "indexes": [
+    {
+      "collection": "users",
+      "keys": {
+        "id": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "users",
+      "keys": {
+        "createdAt": -1,
+        "id": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "shop_events",
+      "keys": {
+        "createdAt": -1,
+        "eventType": 1,
+        "userId": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "orders",
+      "keys": {
+        "createdAt": -1,
+        "userId": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "user_addresses",
+      "keys": {
+        "id": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "user_addresses",
+      "keys": {
+        "userId": 1,
+        "isDefault": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "user_addresses",
+      "keys": {
+        "userId": 1
+      },
+      "options": {
+        "unique": true,
+        "partialFilterExpression": {
+          "isDefault": true
+        }
+      }
+    },
+    {
+      "collection": "carts",
+      "keys": {
+        "userId": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "orders",
+      "keys": {
+        "id": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "orders",
+      "keys": {
+        "orderCode": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "orders",
+      "keys": {
+        "userId": 1,
+        "checkoutIdempotencyKey": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "checkout_batches",
+      "keys": {
+        "userId": 1,
+        "idempotencyKey": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "orders",
+      "keys": {
+        "shopId": 1,
+        "createdAt": -1
+      },
+      "options": {}
+    },
+    {
+      "collection": "orders",
+      "keys": {
+        "expiresAt": 1,
+        "orderStatus": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "notifications",
+      "keys": {
+        "audienceType": 1,
+        "audienceId": 1,
+        "createdAt": -1
+      },
+      "options": {}
+    },
+    {
+      "collection": "chat_conversations",
+      "keys": {
+        "userId": 1,
+        "shopId": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "chat_conversations",
+      "keys": {
+        "userId": 1,
+        "lastMessageAt": -1,
+        "id": -1
+      },
+      "options": {}
+    },
+    {
+      "collection": "chat_conversations",
+      "keys": {
+        "shopId": 1,
+        "lastMessageAt": -1,
+        "id": -1
+      },
+      "options": {}
+    },
+    {
+      "collection": "chat_messages",
+      "keys": {
+        "conversationId": 1,
+        "createdAt": -1,
+        "id": -1
+      },
+      "options": {}
+    },
+    {
+      "collection": "chat_messages",
+      "keys": {
+        "conversationId": 1,
+        "senderType": 1,
+        "clientMessageId": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "order_disputes",
+      "keys": {
+        "id": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "payment_orders",
+      "keys": {
+        "orderCode": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "payment_orders",
+      "keys": {
+        "status": 1,
+        "paidAt": -1
+      },
+      "options": {}
+    },
+    {
+      "collection": "payment_orders",
+      "keys": {
+        "accountId": 1,
+        "status": 1,
+        "paidAt": -1
+      },
+      "options": {}
+    },
+    {
+      "collection": "payment_orders",
+      "keys": {
+        "checkoutKey": 1
+      },
+      "options": {
+        "unique": true,
+        "partialFilterExpression": {
+          "status": "pending",
+          "checkoutKey": {
+            "$type": "string"
+          }
+        }
+      }
+    },
+    {
+      "collection": "billing_cycles",
+      "keys": {
+        "id": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "billing_cycles",
+      "keys": {
+        "status": 1,
+        "expiresAt": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "billing_entries",
+      "keys": {
+        "id": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "billing_entries",
+      "keys": {
+        "ownerId": 1,
+        "invoiceId": 1,
+        "createdAt": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "billing_invoices",
+      "keys": {
+        "id": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "billing_invoices",
+      "keys": {
+        "status": 1,
+        "dueAt": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "billing_tryon_tasks",
+      "keys": {
+        "taskId": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "order_cost_snapshots",
+      "keys": {
+        "orderId": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "shop_advice",
+      "keys": {
+        "key": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "shop_strategy_reports",
+      "keys": {
+        "ownerId": 1,
+        "cycleId": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "order_returns",
+      "keys": {
+        "id": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "order_returns",
+      "keys": {
+        "userId": 1,
+        "updatedAt": -1
+      },
+      "options": {}
+    },
+    {
+      "collection": "order_returns",
+      "keys": {
+        "shopId": 1,
+        "updatedAt": -1
+      },
+      "options": {}
+    },
+    {
+      "collection": "order_returns",
+      "keys": {
+        "orderId": 1,
+        "status": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "fit_events",
+      "keys": {
+        "shopId": 1,
+        "createdAt": -1
+      },
+      "options": {}
+    },
+    {
+      "collection": "fit_feedback",
+      "keys": {
+        "shopId": 1,
+        "createdAt": -1
+      },
+      "options": {}
+    },
+    {
+      "collection": "order_disputes",
+      "keys": {
+        "orderId": 1,
+        "type": 1,
+        "status": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "products",
+      "keys": {
+        "shopId": 1,
+        "variants.sku": 1
+      },
+      "options": {
+        "unique": true,
+        "partialFilterExpression": {
+          "variants.0": {
+            "$exists": true
+          }
+        }
+      }
+    },
+    {
+      "collection": "shop_shipping_configs",
+      "keys": {
+        "shopId": 1,
+        "provider": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "catalog_cache_outbox",
+      "keys": {
+        "id": 1
+      },
+      "options": {
+        "unique": true
+      }
+    },
+    {
+      "collection": "catalog_cache_outbox",
+      "keys": {
+        "status": 1,
+        "nextAttemptAt": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "catalog_cache_outbox",
+      "keys": {
+        "status": 1,
+        "workerLeaseUntil": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "catalog_cache_outbox",
+      "keys": {
+        "workerToken": 1,
+        "status": 1
+      },
+      "options": {}
+    },
+    {
+      "collection": "catalog_cache_outbox",
+      "keys": {
+        "completedAt": 1
+      },
+      "options": {
+        "expireAfterSeconds": 604800
+      }
+    }
+  ]
+}

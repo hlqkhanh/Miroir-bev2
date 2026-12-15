@@ -1,0 +1,61 @@
+groups:
+  - name: miroir-availability
+    rules:
+      - alert: MiroirApiDown
+        expr: up{job="miroir-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Miroir API metrics cannot be scraped
+          description: Check the backend process, metrics token and scrape target.
+
+      - alert: MiroirApiHighErrorRate
+        expr: sum(rate(http_server_requests_seconds_count{job="miroir-api",uri=~"/api/.*",status=~"5.."}[5m])) / clamp_min(sum(rate(http_server_requests_seconds_count{job="miroir-api",uri=~"/api/.*"}[5m])), 0.001) > 0.05 and sum(increase(http_server_requests_seconds_count{job="miroir-api",uri=~"/api/.*"}[5m])) > 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Over 5% API requests failed with HTTP 5xx
+
+      - alert: MiroirApiHighLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="miroir-api",uri=~"/api/.*"}[5m]))) > 1 and sum(increase(http_server_requests_seconds_count{job="miroir-api",uri=~"/api/.*"}[5m])) > 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: API p95 latency is over one second
+
+      - alert: MiroirJvmHeapPressure
+        expr: sum(jvm_memory_used_bytes{job="miroir-api",area="heap"}) / sum(jvm_memory_max_bytes{job="miroir-api",area="heap"}) > 0.85
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: JVM heap usage is above 85%
+
+  - name: miroir-mongodb
+    rules:
+      - alert: MiroirMongoCommandFailures
+        expr: sum(increase(mongodb_driver_commands_seconds_count{job="miroir-api",status="FAILED"}[5m])) > 5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: MongoDB commands are failing from the Java application
+
+      - alert: MiroirMongoPoolWaiting
+        expr: sum(mongodb_driver_pool_waitqueuesize{job="miroir-api"}) > 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Application threads are waiting for a MongoDB connection
+
+      - alert: MiroirMongoServerDown
+        expr: up{job="miroir-mongodb"} == 0 or mongodb_up{job="miroir-mongodb"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Configured MongoDB exporter or database is unavailable

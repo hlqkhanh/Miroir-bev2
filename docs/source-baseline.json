@@ -1,0 +1,2403 @@
+{
+  "generatedAt": "2026-12-02T06:31:02.749Z",
+  "sourceRoot": "D:\\FPT_PROCESS\\semeters\\S7_SU26\\EXE101\\miroir",
+  "targetRoot": "D:\\FPT_PROCESS\\semeters\\S7_SU26\\EXE101\\miroir-java",
+  "gitRevision": "e700920b4240301618e66033029984d808b318f1",
+  "workingTreeFingerprint": "5fe874d6330906243e5ca10c59012538757ee098d3cabf7f269179318a101db6",
+  "files": [
+    {
+      "file": "backend/app.js",
+      "sha256": "8f863afb4b24638e44cd4f83c05a0830f0f61de33c7750ca551acec345e98f47"
+    },
+    {
+      "file": "backend/package-lock.json",
+      "sha256": "b33a0f90e0144d69ca850eb8b000af55cd07c06beda2d66ab40b489633a26abe"
+    },
+    {
+      "file": "backend/package.json",
+      "sha256": "bdea1d34d81c50c54c8aa0a555dfc8e97306e629244459ed24700371bac7475d"
+    },
+    {
+      "file": "backend/server.js",
+      "sha256": "27ae95c4a6dac83c3a053ef7ac10a2c1319889f2d201d109a5c0554fac532520"
+    },
+    {
+      "file": "backend/bootstrap/mongo.js",
+      "sha256": "68e09a335ed1476df2be5ef7de9548dad7096e4f7140eec6c31d4eec05c0c73e"
+    },
+    {
+      "file": "backend/infrastructure/mongo/connection.js",
+      "sha256": "80476f640c5e5cb9e39ca85c83d5e9862774723ee100ff8495b859890a443319"
+    },
+    {
+      "file": "backend/infrastructure/mongo/indexes.js",
+      "sha256": "e1d29c54fe58cac201ff3cc763e1cf9948b9b54e85a7442f3427d4748317c89d"
+    },
+    {
+      "file": "backend/middlewares/accountDeletionRateLimit.middleware.js",
+      "sha256": "f19b64156c50ce042e5019c58f138a5f5cf916059b96f4ceb09b41094d4c883e"
+    },
+    {
+      "file": "backend/middlewares/adminAuth.middleware.js",
+      "sha256": "4ef656ccb66e2a8ff43ce82e147b05da009007614db2138fbec7ca68972a59da"
+    },
+    {
+      "file": "backend/middlewares/chatRateLimit.middleware.js",
+      "sha256": "167253bf4c01a2f2befec7ea08cb9fb2cc756d7fabcd2beec04f03960d645d80"
+    },
+    {
+      "file": "backend/middlewares/paymentAuth.middleware.js",
+      "sha256": "6febd83cbd3ce13da13e211a9ddafe6ef512fc90cc5d5a79bc119bc495ff5806"
+    },
+    {
+      "file": "backend/middlewares/shopAuth.middleware.js",
+      "sha256": "26c30d43d8c1d3b3a01f0314a3cab2d6df93fc2b6ff2687695515ba0b925cfb8"
+    },
+    {
+      "file": "backend/middlewares/subscription.middleware.js",
+      "sha256": "7ef190fc8d5868a878bc12c77b7608e76433ec37d7eda2ea147f3bd82dff14ae"
+    },
+    {
+      "file": "backend/middlewares/upload.middleware.js",
+      "sha256": "be9f5c1207d4029977e60836d403e7f288407808ae56b8e8ec7e7958370b72d7"
+    },
+    {
+      "file": "backend/middlewares/userAuth.middleware.js",
+      "sha256": "acfdfbb4cb02a4e7fbdd8318d95f36afcb848b00580a65d9213b5fc6e9e8e79a"
+    },
+    {
+      "file": "backend/modules/application-manifest.json",
+      "sha256": "d00c04a7b00065b575fabf9891f4db490432555d43c006a616318eb85ce9d78f"
+    },
+    {
+      "file": "backend/modules/billing/application/billing.js",
+      "sha256": "db15f1040930d4d07387cd851659b0c856b4231a282c92701e96253ffa8da851"
+    },
+    {
+      "file": "backend/modules/billing/application/internal/billingSupport.js",
+      "sha256": "9eeb1e492454ea68b301107f651a83288065d65e6a07f9bbeea43ec8b3dcefce"
+    },
+    {
+      "file": "backend/modules/billing/application/internal/paymentSupport.js",
+      "sha256": "f205a59d71a8a006e776c9e78c5547319b90888994d2fd197c80120a0df9c4f0"
+    },
+    {
+      "file": "backend/modules/billing/application/internal/planGrantSupport.js",
+      "sha256": "8404e27607d7ed9aca1ad955d5a94d8e79bc7ba0a826e85e32897e54b3a1ea13"
+    },
+    {
+      "file": "backend/modules/billing/application/payment.js",
+      "sha256": "fd9385ab745a670a9a932ba7d4a6744019632ec9cf040c30d85b516c3efe06bf"
+    },
+    {
+      "file": "backend/modules/billing/application/planGrant.js",
+      "sha256": "8557e6ed5141e78b7d14aa105ef5123ef165ac973d0abe19bdab03c69995531c"
+    },
+    {
+      "file": "backend/modules/billing/application/ports/billingPersistence.js",
+      "sha256": "d93f0d6178936776bdb615fcddbd50cd22d5c68496dbcc85ef879cdae0f3eb48"
+    },
+    {
+      "file": "backend/modules/billing/application/ports/paymentClients.js",
+      "sha256": "81e15ae915f84178eb4057ec6a99625be316ecd60383190fb1611838b8eb86dc"
+    },
+    {
+      "file": "backend/modules/billing/application/ports/paymentPersistence.js",
+      "sha256": "9f169a217b9a09b3c1c51a1ea654c9ff21b66cdbb447a429ca71ff04918d6bf1"
+    },
+    {
+      "file": "backend/modules/billing/application/ports/planGrantPersistence.js",
+      "sha256": "a4713100799b9562abdb4eeed7f39a922e9e92e88f7b380b6303a45fca403a41"
+    },
+    {
+      "file": "backend/modules/billing/application/ports/subscriptionPersistence.js",
+      "sha256": "3659324127d92e7d6e925327f8b3ed0d6c702d3dd60cd4c5b5d04626c40302fe"
+    },
+    {
+      "file": "backend/modules/billing/application/subscription.js",
+      "sha256": "749693be6bae85e29bbcad645dbe35c2e966f9252d60d07ae2faaa0d2438594b"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/ActivatePlanOrder.js",
+      "sha256": "6963852c2edb23fc1242c1f05b210d34585961fa6b67dc3e19627b104e3acc95"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/AssertShopTryOnAvailable.js",
+      "sha256": "ca65a3d51cba355267cec1b7634ddc8153b34198d2b2a85ac388020c37d3ed97"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/CreatePaymentLink.js",
+      "sha256": "4796b5d98cac3b9c9de15f5692018f4ae4816f41d7d90a87bb99e880638fd558"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/EnsureLegacyCycle.js",
+      "sha256": "650a801eafbf2f8bf179b02d113b9131a5ff3973696c7cc2e1fb632efd435072"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/GetCheckoutPlanForAccountType.js",
+      "sha256": "0e06bda81fbd8e0c4fca259c0595dabd59b8b25d2a721dc5aabe7194389c39b2"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/GetOwnerBillingSummary.js",
+      "sha256": "02f26ed7c0aee7fcbb5608a78232d2889eaac98620eb9c2c588f313df509036f"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/GetPaymentPlan.js",
+      "sha256": "a2a41d3bfeccde925358957ba898c14dc88ec229a6198a9966b6f459c944bacc"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/GetPaymentProfile.js",
+      "sha256": "0c4f9bd336d7e13cda55551260854f305003ff2923789d37ba36b5fbcf52e1b5"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/GetPaymentStatus.js",
+      "sha256": "2ff2599c550bcc1dc334b55a116da3613466e0e5c6cc22c7f9de2ac511b438d2"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/GetPlanForAccount.js",
+      "sha256": "c4316ba8fe0084759bfdb2dfae024d5d8c4dfab019edbac8c9f75fe07b0b87de"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/GetPremiumShopIds.js",
+      "sha256": "474d484a9db7a6f58371c89cf620a533cb2fb121535d129096b12fbbee9fbb6c"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/GrantShopPlan.js",
+      "sha256": "3558b28a79309a61fb8e3f52ffe63a1b23a72570e3df6e7c8e24e29eeee5e392"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/HandlePayOsWebhook.js",
+      "sha256": "beeb294c0a3d95edc9c6f265804e6c756f3ae9473bea456cfa2f099027ec26ab"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/ListAdminInvoices.js",
+      "sha256": "f48c3d90e94bd0914b5219f8f4aee8c2e278473fb22f17ff16cfcda28da243eb"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/ListOwnerInvoices.js",
+      "sha256": "2f1a846897b19d0e3ccb3e05e9aa3d5979f39bca6e9ed9ee0ede15b20cfb8441"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/ListPaymentPlans.js",
+      "sha256": "28b9a7b7f8d88b106a1c96c7c956570927dc38ac37919b8a957261cc56e76c07"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/MarkInvoicePaid.js",
+      "sha256": "1bae7da8916eef80183e8e6dcd85e536c68f514f157fe58433c106f8bbfd1810"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/ReconcileTryOnTask.js",
+      "sha256": "5aa5a3aad399b61b33eddceb7e95c2ea8fc28e044ca27d72d856b5c250341259"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/RegisterTryOnTask.js",
+      "sha256": "5b1154f2578fdde907aa14a2ec7f754a42e43d6ac519ac81af175a428399e575"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/RunBillingWorker.js",
+      "sha256": "9dddf7866a670c824c770555a019364437123ff42664996095c4de48a89cb138"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/SettleTryOnTask.js",
+      "sha256": "5f1a78be870c8574265a6acc32e57737b082d243d5ca693b8afdada91a8ce062"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/SyncOrderCommission.js",
+      "sha256": "10155eb0a51562560fbedd8aca7509946be45dfd5e6939b96c264298aabb7d1d"
+    },
+    {
+      "file": "backend/modules/billing/application/use-cases/UpdatePaymentPlan.js",
+      "sha256": "99886d6fc9e882097a4e729cc8639c4e7d941f30b194e79a17d7f435c5336603"
+    },
+    {
+      "file": "backend/modules/billing/domain/billing.js",
+      "sha256": "307f70766fee9cd4519239c24f6571c9dcf726328ab82a54935e6cfb2a5de854"
+    },
+    {
+      "file": "backend/modules/billing/domain/planGrant.js",
+      "sha256": "15e8122bcbfbabd738f6ddaff2708cee1c7d3bcd52fb604c500398f881ff0abf"
+    },
+    {
+      "file": "backend/modules/billing/domain/subscription.js",
+      "sha256": "0f6855d52b176b73216003c3fadf706755bcfe26ff7730d644f507729da10ce1"
+    },
+    {
+      "file": "backend/modules/billing/infrastructure/paymentClients.js",
+      "sha256": "7257ff8da10b6e83a38e16dc237ad214811946354f72fe46db0defb1d148a7f1"
+    },
+    {
+      "file": "backend/modules/billing/infrastructure/persistence/billingRepository.js",
+      "sha256": "dbc890bdfd8a2c4e27efd5ebc4f12b2182f649f5b2945683fc70cbc76206cf34"
+    },
+    {
+      "file": "backend/modules/billing/infrastructure/persistence/paymentRepository.js",
+      "sha256": "112c2258647d36ba5e5f365131c6f35d0d8df702bf36b6607a496bd43be9e9ef"
+    },
+    {
+      "file": "backend/modules/billing/infrastructure/persistence/planGrantRepository.js",
+      "sha256": "24f1d07dd0614e79fc23552f4d344cc17fe05f777826e6dce6a71d89c168519b"
+    },
+    {
+      "file": "backend/modules/billing/infrastructure/persistence/subscriptionRepository.js",
+      "sha256": "a2fc2e373e65f1b2cfa9a08eb7dbe01cffea05679f31c45ccaa0ccb5415f472e"
+    },
+    {
+      "file": "backend/modules/billing/interfaces/http/controllers/payment.controller.js",
+      "sha256": "896095d90ace3e7c5d88d74624d22a3dcc9df1ce3561b07c27eedb0e78486708"
+    },
+    {
+      "file": "backend/modules/billing/interfaces/http/routes/payment.routes.js",
+      "sha256": "bd360d71f4b96b33918a337c30288ffda119c58bf06bf7d5f1b538fc4aee5adb"
+    },
+    {
+      "file": "backend/modules/billing/public/billing.js",
+      "sha256": "c211a36cc9f6758e5c441906726c827f07576c8fa1852bf7c070a7bd18117f30"
+    },
+    {
+      "file": "backend/modules/billing/public/payment.js",
+      "sha256": "253da6b4eecc5d19c387c7af5459f51285b756b728a20f13d2a8d1bb5b69274a"
+    },
+    {
+      "file": "backend/modules/billing/public/planGrant.js",
+      "sha256": "017403146d108986725c3979e59f698ca7bc6d3cc111b2d73804cb3fff8fd0fe"
+    },
+    {
+      "file": "backend/modules/billing/public/subscription.js",
+      "sha256": "f6dd4b2513fc632117ca00b10564e6d1b70cfe08cb7935a2ef3c3c06c53d342c"
+    },
+    {
+      "file": "backend/modules/catalog/application/aiUpdate.js",
+      "sha256": "74318c7ea11cab4e57a7c03dbe4ca9acdc8fea816a4af935284f275eafd046f8"
+    },
+    {
+      "file": "backend/modules/catalog/application/catalog.js",
+      "sha256": "616d42b62deb72a1cb7e773733a1584ff7a764dc0dbc7985b2940b8203001679"
+    },
+    {
+      "file": "backend/modules/catalog/application/helpers/NormalizeProductPayload.js",
+      "sha256": "f36922092d76d57482f942691a46c106eb3f38dd7b1c848b1474e70bda4643e4"
+    },
+    {
+      "file": "backend/modules/catalog/application/internal/catalogSupport.js",
+      "sha256": "3cc31efe42daea8f8152c68c310d54a89b6ac85a27c838b017c82fe5b9f02e8e"
+    },
+    {
+      "file": "backend/modules/catalog/application/internal/productFeedbackSupport.js",
+      "sha256": "6e3f83d2bd0afcf94b5ba7ed6a82b139b90a05ae75af95b0ae610b91e39edbb1"
+    },
+    {
+      "file": "backend/modules/catalog/application/internal/productImportSupport.js",
+      "sha256": "4c372a5cf78b2ccb862d1cf1695147f7d1da66a617a6fd7ce6e737237bc870b8"
+    },
+    {
+      "file": "backend/modules/catalog/application/internal/productSupport.js",
+      "sha256": "256cb1d021f6942b0e37ab80487858590c1565eea16801b438d623775d2bbfd5"
+    },
+    {
+      "file": "backend/modules/catalog/application/mappers/ToPublicProduct.js",
+      "sha256": "929a9aeaa5dffa702c340bf616a4853de4ba0b22dfc7d43af8dc4c587d393648"
+    },
+    {
+      "file": "backend/modules/catalog/application/ports/aiUpdatePersistence.js",
+      "sha256": "56be2388f14304425d4db179e653b193e22b4df68d20361f5cf625c8ace252c8"
+    },
+    {
+      "file": "backend/modules/catalog/application/ports/catalogPersistence.js",
+      "sha256": "674e0f1a46e14a7f197f3473b9c2dba949842b5e2ec7b68388031b229b228877"
+    },
+    {
+      "file": "backend/modules/catalog/application/ports/productFeedbackPersistence.js",
+      "sha256": "27efbd9734db80a952156fbbcce301b83f4d3fac016a22274e29f6ef31a5a36b"
+    },
+    {
+      "file": "backend/modules/catalog/application/ports/productImportClients.js",
+      "sha256": "44bfb9416e5c9cb6dd66bcf6e54633ce694b88f945b4753052c594b1f4d9c56a"
+    },
+    {
+      "file": "backend/modules/catalog/application/ports/productImportPersistence.js",
+      "sha256": "bce5fa70a5d34fd7d4d0eab92bc8d9e1455184e2a628b0e0cdf18cc3db68aa23"
+    },
+    {
+      "file": "backend/modules/catalog/application/ports/productPersistence.js",
+      "sha256": "4916dd3080663be41377be15caf6d073f138176402a4902c9a18d834a3e11ced"
+    },
+    {
+      "file": "backend/modules/catalog/application/ports/productSalesPersistence.js",
+      "sha256": "2b3fc279d2704b1a82747e65ab2d4ff24b60727ee0e01b18e1de7c6513e63396"
+    },
+    {
+      "file": "backend/modules/catalog/application/ports/reviewSummaryPersistence.js",
+      "sha256": "aeb93bbf938cb73ddca6fbbe3798b3e1b04b17366406345b1291540d10287b58"
+    },
+    {
+      "file": "backend/modules/catalog/application/product.js",
+      "sha256": "88de4cd7ba0f720b66500c6b9387eaf2c3bb31beef2ac1f8fec98fbff2b95093"
+    },
+    {
+      "file": "backend/modules/catalog/application/productFeedback.js",
+      "sha256": "1b6e32e165803e6974484d16713a75718e8ba7ededd1030def4816d5f8110029"
+    },
+    {
+      "file": "backend/modules/catalog/application/productImport.js",
+      "sha256": "bbe30dd592bf5b6fd4fd437aa10c13999c445b7690e8098f47ff71290b199304"
+    },
+    {
+      "file": "backend/modules/catalog/application/productSales.js",
+      "sha256": "f95a3708f1f89b6a15eb5a8f63e7eb813150e00e3487bd804cfa0153de643fa3"
+    },
+    {
+      "file": "backend/modules/catalog/application/reviewSummary.js",
+      "sha256": "0d2c09678b26b6a837900ae7b2b0e481cea53327747674cee418171419a113a2"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/ArchiveProduct.js",
+      "sha256": "54313ba53a4684e5d0b8fa27d2bb735170a5b3bfe165db3eef17c9384f115970"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/CreateAiUpdateJob.js",
+      "sha256": "85b632fb6e4d121586cd1aef32851d62a6ebf0d409dba51ded24fb32a95ad044"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/CreateProduct.js",
+      "sha256": "f73562cd7d56e5b48d6e9ddefe65a98b74ce125b618c000dd9bddf02ddfd6669"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/GenerateProductImportTemplate.js",
+      "sha256": "a9434e6f53d4755f075bdf3a5f89f8c2af6cbd9c05fa73870a2ef362707bf999"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/GetAiUpdateJob.js",
+      "sha256": "a89d0dc9e41b20210660adca58e924b5547653281b31834cce915b05e6c50ff9"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/GetCatalogProduct.js",
+      "sha256": "242b0eb22de894c473ced46d26f1d18273182ef1745f4fd3be98c456ae2716e6"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/GetCatalogShop.js",
+      "sha256": "ca0964f5ac8f5175e88da41079a5a7764797fd8d966c9321a9ee36bfab56fca6"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/GetImportJob.js",
+      "sha256": "461a0a1ddad99e52ef46ebef61c34b854a74ef816a9641701f1c98eacb3805ea"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/GetOwnerProduct.js",
+      "sha256": "35dab056dc95e5b60c64c2be1c31b642f1b3ad190312971fec40dad340d05ee5"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/GetReviewSummariesByProductIds.js",
+      "sha256": "be8a1297843a3c594d83d0b66d411383e78520ba0a1e13f7ddfa61d672ff5653"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/HardDeleteProduct.js",
+      "sha256": "3b9ea930b6ac186227fd3f145fd0920ab7220704408a4c34fd51557b38d82693"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/ImportProductsFromWorkbook.js",
+      "sha256": "3b8c3b755c5ff4b41ef1f678674a5c6bbc48f6ab4b8bd128b45b69d207eae821"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/ListCatalogOutfits.js",
+      "sha256": "5ae6cfb0239e873bc2c6f3330d0a452624f7c0d7b4553b8bb1f137c815628616"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/ListCatalogProducts.js",
+      "sha256": "abee724832624ed9ac12682b3c0f42df25ac0deaca4c54d0bfca6196965b6d27"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/ListOwnerProducts.js",
+      "sha256": "a995f7c773f1f2aaeabe7ae77ba332b8c79d2deafc8f6405ac86e711e1bfb307"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/RestoreProduct.js",
+      "sha256": "44395d0b99e77fe3bcc7df32f9ee22d71a21940a68b61aeaa500b3d6ad704678"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/RunAiUpdateJob.js",
+      "sha256": "ca9612eb9bd810cf1e6957f1ce9395bc6b8289bad8a313b579e91c658212ec4e"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/SubmitProductFeedback.js",
+      "sha256": "f3264261caf60c13a88efc08875a6e37685fcbe411512bc1768af0da323bd384"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/TrashProduct.js",
+      "sha256": "7d77d5a65938c793065d099a233941e1876322f783bcb20d7547a2558137ce1a"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/UpdateProduct.js",
+      "sha256": "577dcfbba7e8aefad5c52952b26a14a67df9dc403e9f79d88c355f7c8a389122"
+    },
+    {
+      "file": "backend/modules/catalog/application/use-cases/WithProductSoldCounts.js",
+      "sha256": "be956229b0a21487591c54ec1e23f546ccb0dd46715c74aae5475db71d703446"
+    },
+    {
+      "file": "backend/modules/catalog/domain/product.js",
+      "sha256": "d08c28876f2937417479a2868893f1092c84a8700791650dc33bcfc9321c6671"
+    },
+    {
+      "file": "backend/modules/catalog/infrastructure/embeddingText.js",
+      "sha256": "1f8a980a5306f17d8724e6017d7bf1f28268c47f02faad4d24a5887774ddd7de"
+    },
+    {
+      "file": "backend/modules/catalog/infrastructure/persistence/aiUpdateRepository.js",
+      "sha256": "64ec8688201663b32cf772873a34365aa9f2c35135d5cd9d1c3b0c2268e9af1b"
+    },
+    {
+      "file": "backend/modules/catalog/infrastructure/persistence/catalogRepository.js",
+      "sha256": "fe65c0b83e043bd9144e7e0902b7cff52de9ed6c5254ec7beac4e060f7cfff57"
+    },
+    {
+      "file": "backend/modules/catalog/infrastructure/persistence/productFeedbackRepository.js",
+      "sha256": "6ac1722c86eee41c0f259cf46b7245c878129d44b2ba2ebcf6ffb2bb23972293"
+    },
+    {
+      "file": "backend/modules/catalog/infrastructure/persistence/productImportRepository.js",
+      "sha256": "c216bf4d5b2a56667e35514b7a3a67bd3f2df8d3b033f36e8e3405613a2d7e4b"
+    },
+    {
+      "file": "backend/modules/catalog/infrastructure/persistence/productRepository.js",
+      "sha256": "4ed849db0f624550b7584034cd38a60f26154fc635629f9e0e34ec76cd6cec52"
+    },
+    {
+      "file": "backend/modules/catalog/infrastructure/persistence/productSalesRepository.js",
+      "sha256": "7a81195b2bbd548438c17d425d627d43283c2d3358ea8c88b70f6467738ef96f"
+    },
+    {
+      "file": "backend/modules/catalog/infrastructure/persistence/reviewSummaryRepository.js",
+      "sha256": "7c26b443035218354cfc36cf36a77f294ee1e651ab9940d1b6ed1c4d9c811403"
+    },
+    {
+      "file": "backend/modules/catalog/infrastructure/productImportClients.js",
+      "sha256": "d06b0be49f42998eeaeaa06f27cc35f409fe8881e3c5b49b8ff0a03e97fe8b2d"
+    },
+    {
+      "file": "backend/modules/catalog/infrastructure/xlsxImage.js",
+      "sha256": "8e554a22af41449d40fe5ac56e806176fd14ad71d0885dfe7f16d4453ced1cb8"
+    },
+    {
+      "file": "backend/modules/catalog/interfaces/http/controllers/catalog.controller.js",
+      "sha256": "56fd4f8f9599d11b25723dd1c672bd833a91ce5d09982d4bcd9794799637d381"
+    },
+    {
+      "file": "backend/modules/catalog/interfaces/http/controllers/shopProduct.controller.js",
+      "sha256": "f73e1451a18ac6c4f0d58b6142924a2d4cc1a63f20c9bfe7fd0d4c4ec05941e7"
+    },
+    {
+      "file": "backend/modules/catalog/interfaces/http/routes/catalog.routes.js",
+      "sha256": "77d4aeaf848fa001f18e5afa18f7a2a2fa4fd712f47921462d3e948a14e327f6"
+    },
+    {
+      "file": "backend/modules/catalog/interfaces/http/routes/shopProduct.routes.js",
+      "sha256": "86939f9a2d9e5f2f638e8c6201517e3cf6c77d944e874ef45cd639ec385142a0"
+    },
+    {
+      "file": "backend/modules/catalog/public/aiUpdate.js",
+      "sha256": "67f3a8c9ee1580f2b3fd13c9267397170bfe358ce6cebba58406a315544a6233"
+    },
+    {
+      "file": "backend/modules/catalog/public/catalog.js",
+      "sha256": "4d128802e9975d6ddf89e21a35b25503f049c4849f4b6d0c19fc62ad0c8f47ea"
+    },
+    {
+      "file": "backend/modules/catalog/public/embeddingText.js",
+      "sha256": "276ac1b2ebacc84957bf36b2282db23e4c678fa1742e6880d3ffc7830e417fb9"
+    },
+    {
+      "file": "backend/modules/catalog/public/product.js",
+      "sha256": "f3d3f13547bbb6647614fddb22757c6c670db6093222ff07f7072af651fdb82f"
+    },
+    {
+      "file": "backend/modules/catalog/public/productFeedback.js",
+      "sha256": "e2dcf2526bb2a15ae286f10e2dfd8d4ab55de1c4f63f140a71c5407173e0381d"
+    },
+    {
+      "file": "backend/modules/catalog/public/productImport.js",
+      "sha256": "fc12ce795c5b4def44dce74b53091c67a14a534628f2f8e2dd9d19ce44f3fbe0"
+    },
+    {
+      "file": "backend/modules/catalog/public/productSales.js",
+      "sha256": "4f401540fe2640def0e70ff1c77414fe4b22ad45125a52614fd18fca016e7b81"
+    },
+    {
+      "file": "backend/modules/catalog/public/reviewSummary.js",
+      "sha256": "bc2cc8046dbcc69149c47d49b903d9a149ecab70b75198883eb4f621091aa2da"
+    },
+    {
+      "file": "backend/modules/catalog/public/xlsxImage.js",
+      "sha256": "7e01bb554c50f178235443b65d9e815c674c5febc3b0025fd55048d59d5e1c4f"
+    },
+    {
+      "file": "backend/modules/commerce/application/commerce.js",
+      "sha256": "5aaf45bd32020b1fbd8d34337de0b286cde30978a882e518f32dfdbd8f98235e"
+    },
+    {
+      "file": "backend/modules/commerce/application/helpers/GenerateOrderCode.js",
+      "sha256": "601eb67dbd9094c9dd823382ed6981aeff2f415b08c6fff1a6d9aa7958d0f2b5"
+    },
+    {
+      "file": "backend/modules/commerce/application/internal/commerceSupport.js",
+      "sha256": "010a5b962ce4b11fb41371f52844c8693e3351cae72cf9d2b691b487d1a16310"
+    },
+    {
+      "file": "backend/modules/commerce/application/ports/commercePersistence.js",
+      "sha256": "bb9ce835876cdbf2524705e023fef0d01beef15becbd85a316a8bf75afb98510"
+    },
+    {
+      "file": "backend/modules/commerce/application/ports/welcomeOfferPersistence.js",
+      "sha256": "4869254537f46193fbbeb1a980aca7cf1e63dfb76b31a031551b93a7f2f816dc"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/AddCartItem.js",
+      "sha256": "1cee25ca90224b943d4eb15a139e4804a2f198af1e83184f31d13be70c0b5ec6"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/CancelCustomerOrder.js",
+      "sha256": "7f5444390c32055d322ebc682bccd8bffe0fce911a71304b44987991cf746958"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/CheckoutCart.js",
+      "sha256": "12d38dbbef508e84e00a5b71955c9db02c877d6d1ef4b2a4e7eafa9dae48cc80"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/ClaimWelcomeOffer.js",
+      "sha256": "a2c90e106feb6047b15c4afd6a2b3edcc30b73a3c60bff7276bf4f96a48b234c"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/DecideCancellation.js",
+      "sha256": "827bd8e78eb5b7e13b26700b3fa8151b8b286ff6c87b35be428055361e945fdb"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/ExpireOrders.js",
+      "sha256": "a10c71256cfba921e207bb856522a5827c51f06f525bc2df68a3d4a236596438"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/GetCart.js",
+      "sha256": "3c1ab44144c5a23112427910ea00e684c9988c81067deac779309bdd5f40418e"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/GetCustomerOrder.js",
+      "sha256": "2e14f9f1aa7f534a5bd87159c56f4794c512980bf6226650d6546c788290620e"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/GetShopOrder.js",
+      "sha256": "c889f929be9f021f322416491a25b38d105a38270576d5e3570cd00353abdab8"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/ListCustomerOrders.js",
+      "sha256": "b2260fbbd0a09bf7f40e6e51afcf7524806dcb58db2f92bee331bb550cf29ac0"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/ListShopOrders.js",
+      "sha256": "cacbce7ba78f1ce5502a48f82047e5243e86ba377105d0e416b40e285496c8b3"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/PreviewBuyNow.js",
+      "sha256": "6f5af5260ad17cc19f8244b810de83d7959043f23f96963ecb99d824285bab24"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/RemoveCartItem.js",
+      "sha256": "8ef5b5c4e934df9a6c2f45c0dcafc04b6344fb6d130cdaebec2f5c8ac8b53277"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/ReportTransfer.js",
+      "sha256": "78df6090803bfeb3bd786d14540a265a1d67919a9f8541bf207cf91e97a7a157"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/RestoreWelcomeOffer.js",
+      "sha256": "c4dbdf7cd900f1bfc04d6c92ecff0c6d6e6344ec8bdd1bc9743522994382a1a4"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/SelectCartAddress.js",
+      "sha256": "a48a960962434d59cd7912de5c9424a229bf895389000b473cf9d153b8af0e48"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/UpdateCartItem.js",
+      "sha256": "e6c2306336522df21d159429c03d2d606cc8a3a49e8b0675d0c7ef5131e00f1d"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/UpdateShopOrderStatus.js",
+      "sha256": "d779204fcbde28f9ed02eb2dfb7da78df4515e84878937a6c7e1bd3a57ae9034"
+    },
+    {
+      "file": "backend/modules/commerce/application/use-cases/UpdateShopPayment.js",
+      "sha256": "2579c730ea001e2b085d4fe51637fad57c5fb74897b0bad325ce837625554491"
+    },
+    {
+      "file": "backend/modules/commerce/application/welcomeOffer.js",
+      "sha256": "fa06a9a4232594f6687f30901e3e858a420025bcdad643e2b54acbccf7feb658"
+    },
+    {
+      "file": "backend/modules/commerce/domain/CartPolicy.js",
+      "sha256": "7324dbc5707ce1bdeb4b6ea55b623a7c477456b7d5bf1d8bd66fc97f4fe7c2b6"
+    },
+    {
+      "file": "backend/modules/commerce/domain/Order.js",
+      "sha256": "feb20a3c9c18374497c2ada13cc48443457acea17d35f5f9648f7bd78c2fb54b"
+    },
+    {
+      "file": "backend/modules/commerce/domain/commerce.js",
+      "sha256": "a641800f93dff3773acf762b34ff2155f682468a44c6a527906d97bccd9ce991"
+    },
+    {
+      "file": "backend/modules/commerce/domain/welcomeOffer.js",
+      "sha256": "d0d5d08a856253fac13d1d006df4cfa717b3e20d416f52eceb5a7516f8810b80"
+    },
+    {
+      "file": "backend/modules/commerce/infrastructure/persistence/commerceRepository.js",
+      "sha256": "a6f2a196f1dd19ffd77b8b1f9c647b57ca2b3441bd96fcb7805ca4292b63bfd0"
+    },
+    {
+      "file": "backend/modules/commerce/infrastructure/persistence/welcomeOfferRepository.js",
+      "sha256": "86d830c9bd68fee3845d654309683ea8eab699cbfe4a029909c891b5e3292d65"
+    },
+    {
+      "file": "backend/modules/commerce/interfaces/http/controllers/commerce.controller.js",
+      "sha256": "9c31c6e43a238d78465cdc18e76e64c92b4982291a72caeec5d60a0978035f7f"
+    },
+    {
+      "file": "backend/modules/commerce/interfaces/http/routes/order.routes.js",
+      "sha256": "ca26f081379190b55eb1febd97b2a4d88874b97792e12ef8f40e2d197a804034"
+    },
+    {
+      "file": "backend/modules/commerce/interfaces/http/routes/shopOrder.routes.js",
+      "sha256": "c3a43aff359c00bc6c32a66936876be3d0e92b10afc95bc9e86a5fcb18f0b016"
+    },
+    {
+      "file": "backend/modules/commerce/public/commerce.js",
+      "sha256": "e6961318ba25e585182a3c8dac992c62c58c6f66d40711e50eefd6565db555e6"
+    },
+    {
+      "file": "backend/modules/commerce/public/welcomeOffer.js",
+      "sha256": "eff1407a2df280a1e2383e9edb42b9b096a67823de32da13dbaba20945b22dbe"
+    },
+    {
+      "file": "backend/modules/conversation/application/chat.js",
+      "sha256": "fd358de2ced75307e0b8643c3e49a4f15913a68799530a224d54ffae4bdc90a3"
+    },
+    {
+      "file": "backend/modules/conversation/application/internal/chatSupport.js",
+      "sha256": "99c00a859b0464da91d36cd5b06902e2de3873895048001cecab0c6f293f1f00"
+    },
+    {
+      "file": "backend/modules/conversation/application/mappers/ToConversationDto.js",
+      "sha256": "d32db483ca165a5d26e233267d9e69e239fb5bfdc56d1722208ddf8c6ea18b45"
+    },
+    {
+      "file": "backend/modules/conversation/application/ports/chatActorPersistence.js",
+      "sha256": "e5925fb5945437f844d6855d62950ac0b078ae45fbc33af9755b6884e4284f8a"
+    },
+    {
+      "file": "backend/modules/conversation/application/ports/chatPersistence.js",
+      "sha256": "9297dcbba49e2c71e77490c07a6df1490a733a651dcf2692de39b044cf65cf43"
+    },
+    {
+      "file": "backend/modules/conversation/application/ports/chatSocketPersistence.js",
+      "sha256": "2d56922c0f8bf783646e01d5bb295e38b2666f5202cd49791b3553afa7084189"
+    },
+    {
+      "file": "backend/modules/conversation/application/use-cases/ListConversations.js",
+      "sha256": "d72b9a0cac5ac08d8f0273bd041faabcaa351066a294194c11653b2a80722635"
+    },
+    {
+      "file": "backend/modules/conversation/application/use-cases/ListMessages.js",
+      "sha256": "1817ee6e726e6440120c316c4036eb21f690d63de17cb50f6935f16ea4a34c17"
+    },
+    {
+      "file": "backend/modules/conversation/application/use-cases/MarkConversationRead.js",
+      "sha256": "67c0160618c874d31ca400224c93a7730d6f116fd1df9bdad005691acfe32f05"
+    },
+    {
+      "file": "backend/modules/conversation/application/use-cases/OpenConversation.js",
+      "sha256": "147a888f112b9c9ce22a3f8bbffca5d6e23c98c4a9b3478109c8e625c9a929ca"
+    },
+    {
+      "file": "backend/modules/conversation/application/use-cases/ResolveChatActor.js",
+      "sha256": "15b0076dabc2fd41d228817633fe77e38b0dfc54d7ca308441441c0c79ea7562"
+    },
+    {
+      "file": "backend/modules/conversation/application/use-cases/SendMessage.js",
+      "sha256": "195a9687073b80f915d9b726511591ecb6b71d0ddceaf42bf5eab050e57c02f3"
+    },
+    {
+      "file": "backend/modules/conversation/domain/chat.js",
+      "sha256": "61c67f593eee799027224e5c7c18731b32d0b316815018b22cd5066117723559"
+    },
+    {
+      "file": "backend/modules/conversation/infrastructure/chatRealtime.js",
+      "sha256": "9a906232a487a74b10ae15ec2ca8fcc3b60c2a859225da1fb2d3a720e5c973c6"
+    },
+    {
+      "file": "backend/modules/conversation/infrastructure/chatSocket.js",
+      "sha256": "03e7cbbb396f3a00093fc9bb11fea80ac3500cddab6bcbd7bd2ecadc86fa4580"
+    },
+    {
+      "file": "backend/modules/conversation/infrastructure/persistence/chatActorRepository.js",
+      "sha256": "daf8b0af4091f2af6a83205dce688f0d95ad7f101491e9bb4c70f5fdbe129c99"
+    },
+    {
+      "file": "backend/modules/conversation/infrastructure/persistence/chatRepository.js",
+      "sha256": "91dfc8c29ae77846162e30237894ab37f3343356cd0c2148a8a21311aac79fbd"
+    },
+    {
+      "file": "backend/modules/conversation/infrastructure/persistence/chatSocketRepository.js",
+      "sha256": "bd919a7e46e2d0fafdd0cd855b20a673c0526cc4343116b64277782abba616ca"
+    },
+    {
+      "file": "backend/modules/conversation/interfaces/http/controllers/chat.controller.js",
+      "sha256": "1e71827a21cca94f41820c9e35beb60b771c6106fe4eff9c318928e27a8b1eba"
+    },
+    {
+      "file": "backend/modules/conversation/interfaces/http/routes/chat.routes.js",
+      "sha256": "547ec923eae213a0528ab2377509b04c4616fa3597d7329e826c8be3a3bd4c9f"
+    },
+    {
+      "file": "backend/modules/conversation/interfaces/http/routes/shopChat.routes.js",
+      "sha256": "fce41a0f6e4f205e2e02e5cc32d2cc9374adbd8ad5155c12997a2dfc91b6966e"
+    },
+    {
+      "file": "backend/modules/conversation/public/chat.js",
+      "sha256": "fb1f329a6c68c6c94f633a7c2446bbf04df68ac5895d128cd2d9e7d78cb83a2a"
+    },
+    {
+      "file": "backend/modules/conversation/public/chatActor.js",
+      "sha256": "1d8b6e42a0bbc151cde972983a38a8c39ee35479bc7cc384f977dd434f7c40dd"
+    },
+    {
+      "file": "backend/modules/conversation/public/chatRealtime.js",
+      "sha256": "bd91f86ded7bc4cb76e04c52d6fe2d1729c3dd736b5035f38acf643efc14d888"
+    },
+    {
+      "file": "backend/modules/conversation/public/chatSocket.js",
+      "sha256": "d13ecc40b558e70e56ac0fb772d44f5d08981dec8cda90eaff2f9481f65674bf"
+    },
+    {
+      "file": "backend/modules/diagnostics/interfaces/http/routes/debug.routes.js",
+      "sha256": "42de19775fbcbef29d322e1eeef59f3ecc52b026728a2f430f26a6b52c936e0a"
+    },
+    {
+      "file": "backend/modules/diagnostics/interfaces/http/routes/testGhn.routes.js",
+      "sha256": "8841915e985f9c9bca0eabb3c74f16512f42b7c01f6e0f10a8c50a5c89bab57b"
+    },
+    {
+      "file": "backend/modules/http-manifest.json",
+      "sha256": "a3e13c888086630fc8f6e6dedc147686781bb000e49d2293ea33344f427c8614"
+    },
+    {
+      "file": "backend/modules/identity/application/accountMediaDeletion.js",
+      "sha256": "85751b7cbf7d0f3b64da888ecbe2f45ccad24d1e335e2d823d63e4eccdf910e7"
+    },
+    {
+      "file": "backend/modules/identity/application/adminAuth.js",
+      "sha256": "2a5247b8d4059f16a172e1d8bc5190915954ef9f0ab48965f4ca454eba2eb8ed"
+    },
+    {
+      "file": "backend/modules/identity/application/helpers/CreateOwnerAccountDeletion.js",
+      "sha256": "60a73d2f64127dd76caddb688c623eca67d6990c65d98861008a1eb05815fed1"
+    },
+    {
+      "file": "backend/modules/identity/application/internal/adminAuthSupport.js",
+      "sha256": "ed156e32d2660c9936f0a5f23b19e43b762325de0a17dcff519db20237594276"
+    },
+    {
+      "file": "backend/modules/identity/application/internal/ownerDeletionSupport.js",
+      "sha256": "b80b29cc7c8885b4a51bf831e8e17de47056a666bea27fb43945bcc87d07121a"
+    },
+    {
+      "file": "backend/modules/identity/application/internal/passwordResetSupport.js",
+      "sha256": "371a1665bb170218a48db5adffb8e1aa620420da60f94641637c86738b5f04c5"
+    },
+    {
+      "file": "backend/modules/identity/application/internal/shopAuthSupport.js",
+      "sha256": "67d42978b5fd53323a7fa3b8e206c9a8e21e2097f0e02c073ee96ad03f22c9ba"
+    },
+    {
+      "file": "backend/modules/identity/application/internal/shopSupport.js",
+      "sha256": "3891f7905fe84feeddeda1aab75f3688fdbe69932341aefcb9ba7ad5932bf17f"
+    },
+    {
+      "file": "backend/modules/identity/application/internal/userAuthSupport.js",
+      "sha256": "4b8e65f33a9b2bc31f4bca21e3d6eff4dca23d87b56174cc7f7dd2780a5cb878"
+    },
+    {
+      "file": "backend/modules/identity/application/mappers/ToPublicUser.js",
+      "sha256": "88f915d0a6ae5a1ac7cb0a862e77664cf531eefc70c60362511af17c40796f55"
+    },
+    {
+      "file": "backend/modules/identity/application/ownerDeletion.js",
+      "sha256": "061c9b207352cb2b64158369eabcdd9c69fd284b2f861235f8c00d96c52a4df2"
+    },
+    {
+      "file": "backend/modules/identity/application/passwordReset.js",
+      "sha256": "846c04e2ece4a5ca1db09fcdf8f221f8dbceec08f42e87b3539117efd87f9d35"
+    },
+    {
+      "file": "backend/modules/identity/application/ports/accountMediaDeletionPersistence.js",
+      "sha256": "4067160cf3140c184aed62ff7dcaa4c05f82be6ecbcda7a5d8fa6375981e8dcd"
+    },
+    {
+      "file": "backend/modules/identity/application/ports/adminAuthClients.js",
+      "sha256": "003899bb8aad3e094e281022537d698a3d46301598eea7cd12246b15baaaa969"
+    },
+    {
+      "file": "backend/modules/identity/application/ports/adminAuthPersistence.js",
+      "sha256": "fc7c166dca2898ab5dd9993cbf7ef7328b33dba20306e847c2079597f5820538"
+    },
+    {
+      "file": "backend/modules/identity/application/ports/ownerDeletionClients.js",
+      "sha256": "b0802578a155b9bf3136382cc8ee7a2d934cb6a750e2ce7fc7cbf1f7b90debe6"
+    },
+    {
+      "file": "backend/modules/identity/application/ports/ownerDeletionPersistence.js",
+      "sha256": "0806f03915e0ec4cefc17895b7c2bd5ab1c40e6c8737bdb06e5f3a68ed9c26f4"
+    },
+    {
+      "file": "backend/modules/identity/application/ports/passwordResetClients.js",
+      "sha256": "f7c127da680f259e45da55ec4da743a4e49c671e3c5c392a74b4edc83fbb9617"
+    },
+    {
+      "file": "backend/modules/identity/application/ports/passwordResetPersistence.js",
+      "sha256": "9a50a7220ff88e8fcd9a91ea06fd58fc7d57cc89675b5a13dfe118ac0b7760a8"
+    },
+    {
+      "file": "backend/modules/identity/application/ports/shopAuthClients.js",
+      "sha256": "e0bb556fea5416e07fc3c4cb6b381d8efa102bbf187efd8abb8b7d0577d9f96c"
+    },
+    {
+      "file": "backend/modules/identity/application/ports/shopAuthPersistence.js",
+      "sha256": "994f2a1a485bdf435237a045e9e2ce5b812d4aeccd93f29ade81f2f4629561f9"
+    },
+    {
+      "file": "backend/modules/identity/application/ports/shopPersistence.js",
+      "sha256": "faa217222235501f33445e4cc116d789830c3db7ed09ad4f06b12f65b9908cb8"
+    },
+    {
+      "file": "backend/modules/identity/application/ports/userAuthClients.js",
+      "sha256": "87576ae4300c65fda7061262b5e7f23c6d4222294a2a642b24b92eb398791e3b"
+    },
+    {
+      "file": "backend/modules/identity/application/ports/userAuthPersistence.js",
+      "sha256": "4216a2c9a8494fccbf2c62dfdafa5fc45de230b3e0b7df99afb7dcfc4b3ff17c"
+    },
+    {
+      "file": "backend/modules/identity/application/shop.js",
+      "sha256": "ae2b83eab81f64842a92a0814e8b58c137fdaf55e2d9e585ec5bbef602f10ede"
+    },
+    {
+      "file": "backend/modules/identity/application/shopAuth.js",
+      "sha256": "f54a86e1e0b403eaaa855728fc87db2c3ebb614895bd5b592cdb80bb2c44d348"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/ConfirmPasswordReset.js",
+      "sha256": "4bcc7d89fc4f4fe8018e3903bd1a23b6719e2d15fb6b191adb5e76851b8ab342"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/CreateShop.js",
+      "sha256": "e21ea1e267b58c7044220a88e9c83ae1aaeb9d50ab31061a25ebb966be63fa2a"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/DeactivateShop.js",
+      "sha256": "7bff2c04688a8986eeb0d6d46186412dea1f1f659bdf77ce4c8eb7963e9cd603"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/DeleteShopOwnerAccount.js",
+      "sha256": "3fb31b8a3291468ce10f7e38277ba57bcbb771e096a6c23510217d958ad7c18e"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/DeleteUserAccount.js",
+      "sha256": "20e7cafc32d6ab69a6f8e80eac8d69417a69845343dd9809631f7b8ffbf6e241"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/GetActiveShopsByIds.js",
+      "sha256": "c7d5b77f1996d2000778edd80a28d467e74383d838460c023f80b642fcd97977"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/GetAdminById.js",
+      "sha256": "f5042406a0e4decbe25b7e80405a138fa2b47d64011b76e2222759674eba8241"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/GetOwnerShop.js",
+      "sha256": "e2a3ff4076e7d0afa28d0da3844e7ed60e3fed548715d50dbad3d8e16348d9ab"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/GetRawShopOwnerById.js",
+      "sha256": "1f7e9a5c96a6374d2a3c3467218a00ca911242a2029ea6567d87909a5097add1"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/GetRawUserById.js",
+      "sha256": "79e348fd2401a1293d78a0d0a4abbbb4becec10dd2767883c53d78b4afa27ff3"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/GetShopOwnerById.js",
+      "sha256": "1dba8fc4f4d9c1d895d8904bc66d39eeaceb10290fd021addc1eafc330de86b9"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/GetSingleOwnerShop.js",
+      "sha256": "cd47c8578ecf5916ebbae9eafdcb8e423ab56f5cc48df0e0cc9e666604aa9013"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/GetUserById.js",
+      "sha256": "2d6c981219133d2276fdd1fcfe66d88a459a12aefb8f6bd6831f4dd93f3a054d"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/GetUserFavoriteProducts.js",
+      "sha256": "274d1b8c7bc2390aa7ef8f3e97dd5dd3ac06d554c6d9a1065429fc086c0309a7"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/HasRetainedMediaReference.js",
+      "sha256": "7fa65624eae8fc97921bfee80779c0f5ccf0228493762b6d6193aab1dc392ccc"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/ListOwnerShops.js",
+      "sha256": "c07b391e6107e08de2a6038ef90b7dad6388e8927579718be4be70211b3e758e"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/LoginAdmin.js",
+      "sha256": "c662541c51b1fe089439f909352b80dfb955caeb062f5dab6a2354922b60fab1"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/LoginShopOwner.js",
+      "sha256": "ad904038dc38641dbe5544fcae8cc451afdc05909c8b780274a7cdaa2f7c14ee"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/LoginUser.js",
+      "sha256": "1440358ef9e194af0476241486abfbd733e5e19bd297ccd4b9b13f26323705ab"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/ProcessAccountMediaDeletionJobs.js",
+      "sha256": "abd10d0af63f6399bda8bc6f5cf6039e7763d02837c4c75c6c209e004f757b3d"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/RegisterShopOwner.js",
+      "sha256": "e82e05dfb4f79aea9e83e7cc1d94bc9cb0fe9c66c62d735c1f21a0690e70a0c0"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/RegisterUser.js",
+      "sha256": "078f265dc82220eb2701bbf89d00bd4f06c0cb269a4befcd2f565aff85475131"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/RequestPasswordReset.js",
+      "sha256": "b26920758e398b3c637df5d33c8e9fb460ac36e8007dc69228d460be8330f7a9"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/SeedAdminUser.js",
+      "sha256": "d50bc8b615ced6948dc68d514f184874c33f6e68f278f3430599abb7e094465b"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/SignAdminToken.js",
+      "sha256": "16ed66f1494e7a0e4b92e6d445fb45b67ed19dd45abebf0a7bdd2d32ef22edb2"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/SignOwnerToken.js",
+      "sha256": "c5e3b11f51604192dba322c4ea3347d73192a6011ff2541ec8ec9e6a1fc79522"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/SignUserToken.js",
+      "sha256": "a8aff9c368371aee828ac1c389ac06edad982411300c33aa3950bb0190ae918e"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/SkipUserProfile.js",
+      "sha256": "198ccc84b0d407a8d48ab1124e94c346dcdd786b2c65be17a2952f147d13bd9b"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/ToggleUserFavoriteProduct.js",
+      "sha256": "c4d526a7b974a2a53ad2ba50cfb6f07d04bd404a9f1d1edbd1ab943cd4f07458"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/UpdateShop.js",
+      "sha256": "8e473c90e920c7c1a87811f4d6813168ab2fbbac4a3ff462f79fd96af585e598"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/UpdateUserProfile.js",
+      "sha256": "a269db537210616ec327668e10fdf45547310bf2d08421ca11582752f6c02f2a"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/VerifyAdminToken.js",
+      "sha256": "5efc003734048791a5392ffc1bcfb972511111a2a25d1d312811eaaecf010abd"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/VerifyOwnerToken.js",
+      "sha256": "fc004dbb9d2e6d1bed02ea15a0d28c2217dca67cb6c4d1b1eabf738565c36785"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/VerifyPasswordResetOtp.js",
+      "sha256": "b2f156810967cc4ecf6e5f09a7e90b39814ace661e1acab78ce98bcf28ec443d"
+    },
+    {
+      "file": "backend/modules/identity/application/use-cases/VerifyUserToken.js",
+      "sha256": "fa0506182abbedded566497ab4f69919804978e452d4d77be36a4c1894b538b5"
+    },
+    {
+      "file": "backend/modules/identity/application/userAuth.js",
+      "sha256": "80acda73a0e3ec51b1ebc117bbf99fae1d54ed8e04b20b357fb6f59fd4901ea3"
+    },
+    {
+      "file": "backend/modules/identity/infrastructure/adminAuthClients.js",
+      "sha256": "ae29dea7b28c81e56db7157c9325f8db88ee5034c20e732905aad8cd0954200a"
+    },
+    {
+      "file": "backend/modules/identity/infrastructure/ownerDeletionClients.js",
+      "sha256": "f5789a2800ed0efcebb4c93eaf2737035c6c6d38c10d929f16017a01ae894f0e"
+    },
+    {
+      "file": "backend/modules/identity/infrastructure/passwordResetClients.js",
+      "sha256": "d950c7b9956456ef2aefea984de8373df82b7ccdcf2e50299d57d8c9bd129d0c"
+    },
+    {
+      "file": "backend/modules/identity/infrastructure/persistence/accountMediaDeletionRepository.js",
+      "sha256": "0a090dfeb5dce7c3f633d42d4971dc071675c4a4f7f51cb0cf7572f379566ff3"
+    },
+    {
+      "file": "backend/modules/identity/infrastructure/persistence/adminAuthRepository.js",
+      "sha256": "7fbf5634765d42be8b72047983d17208d7352e3b6b44bb6e58004194c1c5dbfb"
+    },
+    {
+      "file": "backend/modules/identity/infrastructure/persistence/ownerDeletionRepository.js",
+      "sha256": "e5727538e3460f59b013354abc02edda27ca8a3ce4332c4f9b72198108b22b67"
+    },
+    {
+      "file": "backend/modules/identity/infrastructure/persistence/passwordResetRepository.js",
+      "sha256": "1afeddfcc04a8412dd183d46cb96442e0395e6318d5b41ca8410cac82729b396"
+    },
+    {
+      "file": "backend/modules/identity/infrastructure/persistence/shopAuthRepository.js",
+      "sha256": "aaec6b7c2bd947b39c409f386646e39f955b2f358054e69339fc86b19f722013"
+    },
+    {
+      "file": "backend/modules/identity/infrastructure/persistence/shopRepository.js",
+      "sha256": "330b68e4ccb543b46006ee43cfc89d2221465517752085efbda79a1babef4643"
+    },
+    {
+      "file": "backend/modules/identity/infrastructure/persistence/userAuthRepository.js",
+      "sha256": "b724f4b27921bfff9c4c093178d3698764e38df91e9e97e2b1d5e4b9ad99bd6c"
+    },
+    {
+      "file": "backend/modules/identity/infrastructure/shopAuthClients.js",
+      "sha256": "ae29dea7b28c81e56db7157c9325f8db88ee5034c20e732905aad8cd0954200a"
+    },
+    {
+      "file": "backend/modules/identity/infrastructure/userAuthClients.js",
+      "sha256": "ae29dea7b28c81e56db7157c9325f8db88ee5034c20e732905aad8cd0954200a"
+    },
+    {
+      "file": "backend/modules/identity/interfaces/http/controllers/adminAuth.controller.js",
+      "sha256": "c4960cfba193ef59804d0ba339e2905024c8a767db3775c18713048dc446785c"
+    },
+    {
+      "file": "backend/modules/identity/interfaces/http/controllers/passwordReset.controller.js",
+      "sha256": "fbebfcb682c2185a0c4bf6307ad200d2843741dd0cd02b6396904c319b9164db"
+    },
+    {
+      "file": "backend/modules/identity/interfaces/http/controllers/shop.controller.js",
+      "sha256": "d7bace16ab084204da3c8a71d77c54fa4dc07470d9d4013849b5c74298eab71c"
+    },
+    {
+      "file": "backend/modules/identity/interfaces/http/controllers/shopAuth.controller.js",
+      "sha256": "c0b374f5375f8439efaf59fdda7931d5199de8241662192c6fbbb6156109eec9"
+    },
+    {
+      "file": "backend/modules/identity/interfaces/http/controllers/user.controller.js",
+      "sha256": "f5c89499383619d067037f34d1aa30e2fdf2f4f72312b47e2ecae71ac2a29b3a"
+    },
+    {
+      "file": "backend/modules/identity/interfaces/http/controllers/userAuth.controller.js",
+      "sha256": "1739d1b1fe5d10eb322788c22fee473106a41e1816ef7b90de07140d53afbe3a"
+    },
+    {
+      "file": "backend/modules/identity/interfaces/http/routes/adminAuth.routes.js",
+      "sha256": "f0fa6a21f82abc066732097324e56edc1ec755a8942321e9a1b1701b687e7c31"
+    },
+    {
+      "file": "backend/modules/identity/interfaces/http/routes/passwordReset.routes.js",
+      "sha256": "f5195ffa500ced021ebd9c12625bf61e4d0ce876297262cf7e529de8bd10626f"
+    },
+    {
+      "file": "backend/modules/identity/interfaces/http/routes/shop.routes.js",
+      "sha256": "c86abb3cafadb5103712a4bebd4438f963450a254f12e5a2e1580a7f12717299"
+    },
+    {
+      "file": "backend/modules/identity/interfaces/http/routes/shopAuth.routes.js",
+      "sha256": "24247f8cb4b5d2d21ee97e3719d48fc048ee67154ea92a2029c7886e16250558"
+    },
+    {
+      "file": "backend/modules/identity/interfaces/http/routes/user.routes.js",
+      "sha256": "84e6456b4d4114f20bd2cbf4ad2f7fe7b5d35118db5cb6e471bfa4e3768bfe36"
+    },
+    {
+      "file": "backend/modules/identity/interfaces/http/routes/userAuth.routes.js",
+      "sha256": "004ebb84c40649e70c1ad2eec6e100bfc62a79d7a8a2dbf35d610b4807959ff1"
+    },
+    {
+      "file": "backend/modules/identity/public/accountMediaDeletion.js",
+      "sha256": "f4bda5febdbac39760412fa591df1a609170f62db239215407168687a138aa02"
+    },
+    {
+      "file": "backend/modules/identity/public/adminAuth.js",
+      "sha256": "4841db4c1978e618d4f0db35675392f2b99f1a563e840ca4c9d691d9dd6a0210"
+    },
+    {
+      "file": "backend/modules/identity/public/ownerDeletion.js",
+      "sha256": "a530ecef1d9cdfd7a7b022de18cfccf02f8652535d6663b7abc5faad3ef2430b"
+    },
+    {
+      "file": "backend/modules/identity/public/passwordReset.js",
+      "sha256": "c307b1c5d9ceafb1925532b5c379d0dc78e16cee113f7906697681649d55903d"
+    },
+    {
+      "file": "backend/modules/identity/public/shop.js",
+      "sha256": "4496c8ded4eeb4f9e814c4e5dbc0c8509aadbe9b4ca7d6c3624d6cba5e5fef57"
+    },
+    {
+      "file": "backend/modules/identity/public/shopAuth.js",
+      "sha256": "78a1ba2f71c819766538b947b5a27aed591ab2162d0b9cf708287d077e5d5095"
+    },
+    {
+      "file": "backend/modules/identity/public/userAuth.js",
+      "sha256": "acf0ac347c5b15a6a5514b03574c93f0154b5a2fc072710fdd22d6ed6c798722"
+    },
+    {
+      "file": "backend/modules/manifest.json",
+      "sha256": "ab13608a1825f1db2f41eb07ffc52b584b3c461ef593b25b1bb7a7257a2966b4"
+    },
+    {
+      "file": "backend/modules/media/infrastructure/cloudinary.js",
+      "sha256": "671d252554ea63044c5caad11c4fd5f10ad8765bcb262998f5fe0f8010dc1fb1"
+    },
+    {
+      "file": "backend/modules/media/public/cloudinary.js",
+      "sha256": "8ad04a4d59086ce2777e6325df3c2a1816c8a9f1bc126769d8887e1fd7e9f111"
+    },
+    {
+      "file": "backend/modules/notification/application/notification.js",
+      "sha256": "fa262624139bdb099894ff56cef65951006f963e57492a9da43aae61ded468be"
+    },
+    {
+      "file": "backend/modules/notification/application/ports/notificationPersistence.js",
+      "sha256": "fdbd97caa19c73e9814ee04ec029b7202c47437399869fecba52fa4f3824b75a"
+    },
+    {
+      "file": "backend/modules/notification/application/use-cases/CreateNotification.js",
+      "sha256": "a586bb2ac91872a8a819a3fc9b3b94e082a4c7212bfaa8e7b34f88c0130065b6"
+    },
+    {
+      "file": "backend/modules/notification/application/use-cases/ListNotifications.js",
+      "sha256": "64c878e2223df9bfd29ef4810e24cd3d408f7ff8819de1b60f34a262594d7f7c"
+    },
+    {
+      "file": "backend/modules/notification/application/use-cases/MarkNotificationRead.js",
+      "sha256": "89cea3269133a410366f7bdcec30a49495122a58d6140c2fbd914749525c425b"
+    },
+    {
+      "file": "backend/modules/notification/infrastructure/persistence/notificationRepository.js",
+      "sha256": "6d9e91fa22d27d0dff5ec22b955fafa59250e5b679b2e79b55406b713ffe8f77"
+    },
+    {
+      "file": "backend/modules/notification/interfaces/http/controllers/notification.controller.js",
+      "sha256": "d44c6e78dd00cb8ef28faa2fab1a55c480cdf98cc910ebe890863ab020f34afd"
+    },
+    {
+      "file": "backend/modules/notification/interfaces/http/routes/notification.routes.js",
+      "sha256": "267304dff3b2a7a53dbf83dd5244102df39227439e7ad93ad4d047099408171e"
+    },
+    {
+      "file": "backend/modules/notification/interfaces/http/routes/shopNotification.routes.js",
+      "sha256": "49bf1ac7bed915edf0f77edb7959bde0afa1830ffb7d2e8eead5963732f54639"
+    },
+    {
+      "file": "backend/modules/notification/public/notification.js",
+      "sha256": "88b7aea8d6775a9c48158e16d594ccab242a549d640edf82f9b8a2fd3cfb3ec6"
+    },
+    {
+      "file": "backend/modules/reporting/application/admin.js",
+      "sha256": "39e4df1c46572943fd62f75cab616fce23bc895e381c92ca505afbe5a90a1e8f"
+    },
+    {
+      "file": "backend/modules/reporting/application/adminRevenue.js",
+      "sha256": "c48bf01c808f5dcba706c9858b4edce855d17b9124a20462c5b4159dbcafee1d"
+    },
+    {
+      "file": "backend/modules/reporting/application/customerAnalytics.js",
+      "sha256": "917de93fc37576982725d90adf4b2387ae0b0d44088600ea58ad30b390a7bfa6"
+    },
+    {
+      "file": "backend/modules/reporting/application/customerInsights.js",
+      "sha256": "9d4f1a3c5a22f08f627e372071ee0d329b8b4c672f417fe1948136513dd64d4f"
+    },
+    {
+      "file": "backend/modules/reporting/application/customerSimulation.js",
+      "sha256": "e78f3678fe99128a03c8f813375851125c95254cfbca3a21fb2f197122f2e89c"
+    },
+    {
+      "file": "backend/modules/reporting/application/helpers/GenerateShopReportWithRetry.js",
+      "sha256": "9fb566b84e01066c4a2713f95a05aeb02c080a1aa0b43f9802d37e1434a149c7"
+    },
+    {
+      "file": "backend/modules/reporting/application/helpers/ParseRevenueRange.js",
+      "sha256": "6fe635243d740f4fb22e3dc3945ce9f98c4392c4abcbdd5f53ec1703c857953b"
+    },
+    {
+      "file": "backend/modules/reporting/application/internal/adminRevenueSupport.js",
+      "sha256": "a856ffda5c27c9ce090c4e68ac296fb952031915dc93142ac8ebec2ea9be2952"
+    },
+    {
+      "file": "backend/modules/reporting/application/internal/adminSupport.js",
+      "sha256": "936ded3a5eb4fc6bf7053730c03588867d1fc849cace8800fc996f9ef1bcd009"
+    },
+    {
+      "file": "backend/modules/reporting/application/internal/customerAnalyticsSupport.js",
+      "sha256": "71b92d7321be3c1dff737216d478ea66e83852b9fc568530b87eea74efa11f19"
+    },
+    {
+      "file": "backend/modules/reporting/application/internal/customerSimulationSupport.js",
+      "sha256": "9295d2e0ee2dc81812f80b8314ce54b172f08d73c61e9a2b67739344739590d1"
+    },
+    {
+      "file": "backend/modules/reporting/application/internal/shopAdviceSupport.js",
+      "sha256": "1ca3b61abae2f4048fcf71b02bcc4a45ee4931d2445c07f83e4ad1c430a7277e"
+    },
+    {
+      "file": "backend/modules/reporting/application/internal/shopAnalyticsSupport.js",
+      "sha256": "25b8e60b208a9bbd6b1be05568750c3011a1da08644a7e2cbc4c4eb1f2ae9df8"
+    },
+    {
+      "file": "backend/modules/reporting/application/ports/adminClients.js",
+      "sha256": "f34a3c05ba3438d57533809a62075abf8c1616fbe1bf4c187115284ba3ecce6a"
+    },
+    {
+      "file": "backend/modules/reporting/application/ports/adminPersistence.js",
+      "sha256": "f000b11979b944637d2218ec996c2962b2a362e1b915265a6b1eb5066c4825d7"
+    },
+    {
+      "file": "backend/modules/reporting/application/ports/adminRevenuePersistence.js",
+      "sha256": "56a9fe590e187b7ba455c9c2df3cfd4ee5cf7e08299d4518c943516960e6b304"
+    },
+    {
+      "file": "backend/modules/reporting/application/ports/customerAdministrationPersistence.js",
+      "sha256": "7073110764229a00d26916605f893205eee7c5d4d955bb2cee6576b1be1df3d9"
+    },
+    {
+      "file": "backend/modules/reporting/application/ports/customerAnalyticsPersistence.js",
+      "sha256": "f5a529ad7e4fe28421e796b14e95f4f5ff6ee0723e1865a9e346d03c5757ee12"
+    },
+    {
+      "file": "backend/modules/reporting/application/ports/customerInsightsPersistence.js",
+      "sha256": "b4bf9b0a98ae9358324b818113a0f81ab655cba6ebb4599796626b4ccacb90d2"
+    },
+    {
+      "file": "backend/modules/reporting/application/ports/customerSimulationPersistence.js",
+      "sha256": "d0b9f71841dc38a1308f761d328111dcd2b46b92dbaea0a202f164300c2e9dba"
+    },
+    {
+      "file": "backend/modules/reporting/application/ports/shopAdviceClients.js",
+      "sha256": "5371d5702119a4524609fd8e048cd9c2d867b0a39bb471188ebe31fe23d2b6b6"
+    },
+    {
+      "file": "backend/modules/reporting/application/ports/shopAdvicePersistence.js",
+      "sha256": "99206e27bc84b96353604edf5e13feeed0d0a478887abe239e604d747def83f5"
+    },
+    {
+      "file": "backend/modules/reporting/application/ports/shopAnalyticsPersistence.js",
+      "sha256": "407feecc4a5d920ae7f1423d209348de1fb4ca7184e6186ac4156756fa76a1ec"
+    },
+    {
+      "file": "backend/modules/reporting/application/shopAdvice.js",
+      "sha256": "4eb31090dde0f4ccd27179bf78589efd39588571e25be8e8283a48f73c369299"
+    },
+    {
+      "file": "backend/modules/reporting/application/shopAnalytics.js",
+      "sha256": "d5ffcef9008f5788a73f4fd90cf3f85da66b18a8152bac6b94ec38ea18531103"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/BuildShopDashboard.js",
+      "sha256": "2c16c92d678b15669a15b278da70e6e5e85cf1285253e5f53a4dd42150f47ba1"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/CreateAdminProduct.js",
+      "sha256": "218f1549c4aa2f911f513bf8106fed7fb5b29ba43d20e0e8f09378a1629a2f2e"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/CreateAdminShop.js",
+      "sha256": "3b80d5ed81e62cd9d6fc2a1334501daa30198f62e273cd175d0b8fed16d62554"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/DeactivateAdminShop.js",
+      "sha256": "1132c636220996ba6c444808db018986bccb17f3146c5096f796ab08cd986ca0"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/DeleteCustomers.js",
+      "sha256": "a4bde4d64a3a0b7f6a1659c8a2a7ebfbeaa486ffc9d9bf07a195b9528a3c6a24"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/ExportAdminProductsWorkbook.js",
+      "sha256": "7fb7550878dc65e1c97a5ad1415b4b64d1be841433707e72dce60c0428c3e4bd"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/GetAdminRevenueReport.js",
+      "sha256": "dd0cae7d7c67b260dc7a223cc3d1c2176fbd5ed0ffa63ae382bf91e89a9aba91"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/GetCustomerAnalytics.js",
+      "sha256": "4288b35d8cdbb62fdacd3f0e340f2d89e24b3ff02ce072063e71f06a3e1dca3c"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/GetCustomerInsights.js",
+      "sha256": "a29611e1c799abf3837d398de7a96f807e34709396bb2c9798107fd398d43522"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/GetGrowthAdvice.js",
+      "sha256": "2c88841abf07bdf647f6366c47fa729c5c2e31f3bde4ca7788d4627cddb9ee06"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/GetProStrategyReport.js",
+      "sha256": "e6718bbb6777b5cc961cd624f5c370dbb53752ed75cc3f23d1c9ca0637a6cdd5"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/GetShopAnalytics.js",
+      "sha256": "59e962eb8a44f0a2fbb0ff6bfada542ed2ec4df5050a7002c0d97d6b0684a540"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/GetShopDashboard.js",
+      "sha256": "ba1a5c9592893c35337d377f73991c6488e27037696ce3503eccd04203a10b11"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/GetShopInsights.js",
+      "sha256": "fdf6c09905baff83b07c9b812600ba7dcee080e3c5bb5cb573265048b3cf1f46"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/ImportAdminProductsWorkbook.js",
+      "sha256": "2dd0973e20c2573bdb1f425e5ceb101f99772b3499c25084ca1c3272f765dc57"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/ListAdminPaymentPlans.js",
+      "sha256": "944b7a41b778a1c3228622d9af996730b53300f9d07a4c0126dec71b226f37db"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/ListAdminProducts.js",
+      "sha256": "2c4ac2cd4189c0fcd6e591124b2e63bc9d0c7747f46661354676282b2daaaf1f"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/ListAdminShopOwners.js",
+      "sha256": "1a2f3621e6edef418c41869d81be9405a0d829482fc9d0ca3b068b2becd6d4be"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/ListAdminShops.js",
+      "sha256": "946b5f7e216296ea9ebb67fb9dbd1a97ed66dc62f2a3cbf77fce0b5811f5e9d3"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/RevertActiveCustomerSimulation.js",
+      "sha256": "1581e64ea86ecc01b35528112babd031d10ac1a18b4e0d39cccf4f4c6e6230d5"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/RunStrategyReportWorker.js",
+      "sha256": "7930723b45cb43c3410398fa57fd1c3e35bee47fa5ab49292ed590e35d25b615"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/SetAdminProductStatus.js",
+      "sha256": "931fb7ca6d6d317e0abbb59685e66ff03dc65121b3c00b3dba7a08df43cdcd90"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/SetShopOwnerStatus.js",
+      "sha256": "1983d6cbb48a10708b5eb3b08c09d74a6c69fc3ebc5c8eb5b93785651744e9a3"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/SimulateActiveCustomers.js",
+      "sha256": "c9c53b21edbf6fc49fb4063edc9756aff593cf64d5fc8a0e421300212e3612dc"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/SimulateProductViews.js",
+      "sha256": "e1f9c772ca18d4227efdced03db190d08d1cf87fa31fc16cd5437019eb8936b2"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/SummarizeRevenueData.js",
+      "sha256": "d6b9906136bf7cc2dbd72452fb2ac9c9c53eea759fa90de58920ecbebcd0928b"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/TrackShopEvent.js",
+      "sha256": "8ad4eede9d3a771ac7375c784098754f80fa945d0ba376b16284984c75cd179e"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/TrackShopEvents.js",
+      "sha256": "064d08d0c136f02181d5b8f308172813ac42af13681d8983a90e6ca87dcc5ce1"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/UpdateAdminPaymentPlan.js",
+      "sha256": "e0fb5bec34d4a5a48586f05d4efb176e9de3b736ab02057abb475a5969651ded"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/UpdateAdminProduct.js",
+      "sha256": "efd26e4188345e4edc9bf09da77b94b92e696db13387cfda9e8debee1457d50c"
+    },
+    {
+      "file": "backend/modules/reporting/application/use-cases/UpdateAdminShop.js",
+      "sha256": "2d6055d0d20d81f2341173ac5454bdff039c30a3625577d40b3ab431bafa4b8b"
+    },
+    {
+      "file": "backend/modules/reporting/domain/customerAnalytics.js",
+      "sha256": "4b2d7ce31ae53c358eef1d698fa30189eadb135fd94dd03c211f472c5d638c55"
+    },
+    {
+      "file": "backend/modules/reporting/domain/customerInsights.js",
+      "sha256": "745d210df8ca1841d129a6ba25f1f14bf20f9dca2e69d8f78adf4b0b90c14e10"
+    },
+    {
+      "file": "backend/modules/reporting/domain/shopAdviceReport.js",
+      "sha256": "ce21a2af43478f257ee42d3cedf63318b625d27e3bfcae1aba56c85797348c97"
+    },
+    {
+      "file": "backend/modules/reporting/infrastructure/adminClients.js",
+      "sha256": "d06b0be49f42998eeaeaa06f27cc35f409fe8881e3c5b49b8ff0a03e97fe8b2d"
+    },
+    {
+      "file": "backend/modules/reporting/infrastructure/persistence/adminRepository.js",
+      "sha256": "f5299b605758c72078150b9013690263ddb6c437794687c510167666a3fd0eef"
+    },
+    {
+      "file": "backend/modules/reporting/infrastructure/persistence/adminRevenueRepository.js",
+      "sha256": "014107801a9bfbaf89463deb40301dedefb3231963a0f6bce56b4d4a25b06e4b"
+    },
+    {
+      "file": "backend/modules/reporting/infrastructure/persistence/customerAdministrationRepository.js",
+      "sha256": "0069a7940489e791e0e9f6e699b9da67a2adf649ceb49e8af2ab9800f5ce1ba1"
+    },
+    {
+      "file": "backend/modules/reporting/infrastructure/persistence/customerAnalyticsRepository.js",
+      "sha256": "5aa06ed0f3c34bb92c8d8c5ee988e76c5dedc2d51f9165ac39387e8e7750dcc9"
+    },
+    {
+      "file": "backend/modules/reporting/infrastructure/persistence/customerInsightsRepository.js",
+      "sha256": "2ffe55ae22bb25561c1564ff4454a187268e98682d43db1cdd0a2e3bd7225b4d"
+    },
+    {
+      "file": "backend/modules/reporting/infrastructure/persistence/customerSimulationRepository.js",
+      "sha256": "4ee8570ce0b3b708bae9e1e234e5179cc7316f94a1cce6cd2e024366ae71c354"
+    },
+    {
+      "file": "backend/modules/reporting/infrastructure/persistence/shopAdviceRepository.js",
+      "sha256": "6a8330bd89ea713bd140558ad5399fb74558f28fcecc45e9ef6b97e2f9e16de9"
+    },
+    {
+      "file": "backend/modules/reporting/infrastructure/persistence/shopAnalyticsRepository.js",
+      "sha256": "b901c014bc6cf1d5c140c07c7d60c9e63c2f772cc1fe55315257632d409f6f6e"
+    },
+    {
+      "file": "backend/modules/reporting/infrastructure/shopAdviceClients.js",
+      "sha256": "918d68201abe0c343ac43c5c07bc5c4b1433260834cf0ec4f1d5e0b146e4baa0"
+    },
+    {
+      "file": "backend/modules/reporting/interfaces/http/controllers/admin.controller.js",
+      "sha256": "516a2c68358ace1b766a48e7761061210d9e66b3e7504b3104d83dd637cfbc19"
+    },
+    {
+      "file": "backend/modules/reporting/interfaces/http/routes/admin.routes.js",
+      "sha256": "6fe26c206d7c32ba188b4d1f84a63f4b29fc14de5ee00748f523bcec75d5b967"
+    },
+    {
+      "file": "backend/modules/reporting/public/admin.js",
+      "sha256": "eed19971479a666a6cab744174033e9915d8b510809dc26ea3dc1f1bd326f7eb"
+    },
+    {
+      "file": "backend/modules/reporting/public/adminRevenue.js",
+      "sha256": "837971ad7d4bfea58a75e951742279b95f833d511b1e6e7065987637fcb8980a"
+    },
+    {
+      "file": "backend/modules/reporting/public/customerAdministration.js",
+      "sha256": "f17eb500b40ba340a19313565035fd05f0bc7c895f688a836f842df1930fcff8"
+    },
+    {
+      "file": "backend/modules/reporting/public/customerAnalytics.js",
+      "sha256": "0bcd9c0b84c41fe6770391fbe38f46dd68aa21221c69a10579da4b38505b8056"
+    },
+    {
+      "file": "backend/modules/reporting/public/customerInsights.js",
+      "sha256": "15a9464c10da25d26d5b8510cdb6377408b526e61c62bd171600c9f6b389bce1"
+    },
+    {
+      "file": "backend/modules/reporting/public/customerSimulation.js",
+      "sha256": "f17012b8519cd6313aae2579cd372654c1e8cc279c698d4fde8e2f95096a1032"
+    },
+    {
+      "file": "backend/modules/reporting/public/shopAdvice.js",
+      "sha256": "8b54a199e26b096bed115cb2c6508eb8be13650120df6a0942a646e0ad6bb678"
+    },
+    {
+      "file": "backend/modules/reporting/public/shopAdviceReport.js",
+      "sha256": "9126a5bc36ee14500b617d40c0d35adcc810561f08a4a3b7931e92214af52679"
+    },
+    {
+      "file": "backend/modules/reporting/public/shopAnalytics.js",
+      "sha256": "699781d4be1b7e71fad70e183a66ea3a4d8763c528db85f6d818f8d594cdc07b"
+    },
+    {
+      "file": "backend/modules/returns/application/dispute.js",
+      "sha256": "e4b96290db8eb88cb3baa1281d8f6acac55c95604f4a6ecd865f80e04e757923"
+    },
+    {
+      "file": "backend/modules/returns/application/internal/disputeSupport.js",
+      "sha256": "f7a79338ab5f8a60abbada2f0fd1a89ec04d42cb0ed0f0d24c1e7b8016dc8b93"
+    },
+    {
+      "file": "backend/modules/returns/application/internal/returnSupport.js",
+      "sha256": "d1e9df9cc85b5a1831b5cb8335cc408cd9c0c6d30b2618b939c9bc85b00a2950"
+    },
+    {
+      "file": "backend/modules/returns/application/ports/disputePersistence.js",
+      "sha256": "9b46176205add3d66109767d6511996032d62b7db9e27bdbdbf8a6a0c55cf62c"
+    },
+    {
+      "file": "backend/modules/returns/application/ports/returnPersistence.js",
+      "sha256": "54468f468a8d0ccc09d67a2147ee7d5397a29fb4b6fb21dd57e7e03f2e84e909"
+    },
+    {
+      "file": "backend/modules/returns/application/return.js",
+      "sha256": "02fdedce54af7fab5979c624fbd54362b072068a90880e89ebf3b018e0118596"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/AdminDecideReturn.js",
+      "sha256": "3af181a24e1692ae6924ae6ef0d4083d80b81581cbb6093139715ecc4db94038"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/AdminUpdateDispute.js",
+      "sha256": "1c6af5375e80e7bf67e0085939706c4e22eab2807f4926390dc5a70d6878a0e8"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/CreateRefundDispute.js",
+      "sha256": "79f351234060c47fb2c745f828942313993f399a150e0c340379d792b54dfc17"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/CreateReturnRequest.js",
+      "sha256": "9128b53f03d92da94feed72d36abe30bf149a41a16e5f12a3f0b53f5f72e29c3"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/DecideReturn.js",
+      "sha256": "fdb28a10cf257903d7777f30f87fd959d48fe0e43db62752f8ad7bd42973f9ac"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/EscalateReturn.js",
+      "sha256": "fe9c080ee980a834fbf12f4a446ecb5ad508fecccbb66b2b7ded0b3e4de06298"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/GetCustomerReturn.js",
+      "sha256": "570548e239b7884d33e308ff03af368aa36bf3e41153ae50d2c07e2c81ec11f1"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/GetDispute.js",
+      "sha256": "0a06a7eb5d23c633c2e3c9fe0022ad72fd20bca01980606192b52a46d0da1ae2"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/GetShopReturn.js",
+      "sha256": "ca30b7ee7ac30d31a90d0c981f374f1868a405a890dc526c6b4d13d259f2e8c6"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/ListAdminDisputes.js",
+      "sha256": "97c4a56cd8982b88a96be427dbae8f807de531f7ffae561cfbdad092cf0cc2fb"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/ListCustomerDisputes.js",
+      "sha256": "843d91eb15015c846d6c3d2532959b07a3ef8b718a1c7521945665bff6ebc99f"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/ListCustomerReturns.js",
+      "sha256": "30db5510d916e4f723dfe9ef38f8db434b29f2c1b6a2698d617f36159110ad66"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/ListOwnerDisputes.js",
+      "sha256": "d471d850e931367fd2fc3a7e77fa3ea2361350ba9e878b09ba99b1ac86d6a5a7"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/ListShopReturns.js",
+      "sha256": "f4881c4b8803e8df7bf12931af9108ba7443ee93e1a7d1313eb2a73d2a4de608"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/ReceiveReturn.js",
+      "sha256": "abbd1637afeab5cb78a7956373097ada9ed8c134d55b853feb9eba1b1c1bbcae"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/RefundReturn.js",
+      "sha256": "7ad5d6c69408d5689619a2c3aee0c30c38793542bf5d9efcb82b23a913b38d8a"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/ReplyDispute.js",
+      "sha256": "a5e81bb2b515e20f31b4f8a7d4080228cafd00de8c9982a1928025ab28d69c30"
+    },
+    {
+      "file": "backend/modules/returns/application/use-cases/SubmitReturnShipment.js",
+      "sha256": "39847d71b1e7f61a34920157d09a3a789ea2ab9b47b707b28690700959514f69"
+    },
+    {
+      "file": "backend/modules/returns/domain/ReturnRequest.js",
+      "sha256": "ce93e427f0022579a9a220f1891b9424a119a28b2be772cfa8b846b876c2d006"
+    },
+    {
+      "file": "backend/modules/returns/domain/return.js",
+      "sha256": "f70551ca2ba1f4bfa4a4df03ac03ccbd9e5c32214e46a0b36f367978249c806d"
+    },
+    {
+      "file": "backend/modules/returns/infrastructure/persistence/disputeRepository.js",
+      "sha256": "636a6e323ffe4f25ecd764d2bcd59e9f3bed965ade2a5915b4e7438a42ad1d7f"
+    },
+    {
+      "file": "backend/modules/returns/infrastructure/persistence/returnRepository.js",
+      "sha256": "b7a93211708a2d08d817763019a82d2acec5020d15c4d52a06ccbdc02e5dbff1"
+    },
+    {
+      "file": "backend/modules/returns/interfaces/http/controllers/dispute.controller.js",
+      "sha256": "7e76602262ea9bb157441f6c2decb632482f045dc853d0b6b411293b32900f7f"
+    },
+    {
+      "file": "backend/modules/returns/interfaces/http/controllers/return.controller.js",
+      "sha256": "92751a699e4088c0d87b3b70e848117d89c2251cd9ad6121f3d5d17ab13d602a"
+    },
+    {
+      "file": "backend/modules/returns/interfaces/http/routes/return.routes.js",
+      "sha256": "f93983bf97adfd91f507daec30829310024694e1adfdb897d68d87eaaf4e9711"
+    },
+    {
+      "file": "backend/modules/returns/interfaces/http/routes/shopReturn.routes.js",
+      "sha256": "373c1b74ad3bce8795fadc4db6d6576478905db4a4f4e15b5a928f96408b7f39"
+    },
+    {
+      "file": "backend/modules/returns/public/dispute.js",
+      "sha256": "e3f5ef97049b780e48332149e2693773a30b0faf599161c996465c19a0332c5f"
+    },
+    {
+      "file": "backend/modules/returns/public/return.js",
+      "sha256": "daa8985412853bc04f0286a6cb447346376538284e12af69d4b3ac14e4abe1ce"
+    },
+    {
+      "file": "backend/modules/shipping/application/address.js",
+      "sha256": "9506af3978cd96105bfaed69ce58695c605495d398aa37ce74c3874c2eaf4ffc"
+    },
+    {
+      "file": "backend/modules/shipping/application/defaultShipping.js",
+      "sha256": "f1cbfbcfccaf9faf362a061f4a25896a548a9f0d4020d70dfbdb3020709c81d3"
+    },
+    {
+      "file": "backend/modules/shipping/application/helpers/NormalizeRecipient.js",
+      "sha256": "820552b17e455a4f2f700856413224cb366bb6f3e888afbc51acb868116ffb18"
+    },
+    {
+      "file": "backend/modules/shipping/application/internal/addressSupport.js",
+      "sha256": "2275c63c2111af59cd649ae3453164d2e080e5ce919d8929e376357c989c9762"
+    },
+    {
+      "file": "backend/modules/shipping/application/ports/addressPersistence.js",
+      "sha256": "51298480d510746935fcefd126329d16dd6f799d5ff5bc7f83a6033decdb421e"
+    },
+    {
+      "file": "backend/modules/shipping/application/ports/defaultShippingPersistence.js",
+      "sha256": "c151575d9c8d2fbdd72e6d35bbc50c52a10b7b8dc4cf470ea56f804d5fcdaa87"
+    },
+    {
+      "file": "backend/modules/shipping/application/ports/shipping.servicePersistence.js",
+      "sha256": "172f8ac39ac738895b8acb64a002ab0b4234e345746a3e4561cb6bd7a844de82"
+    },
+    {
+      "file": "backend/modules/shipping/application/shipping.service.js",
+      "sha256": "8646ee41e137b19c7f130b9bd8187e832cea30b02b492eda17a8ddefb18ace22"
+    },
+    {
+      "file": "backend/modules/shipping/application/use-cases/CalculateShippingRates.js",
+      "sha256": "8d5f8857b2e08f442b7896b7d520a22c6253d0df8064b48477849941ae36e611"
+    },
+    {
+      "file": "backend/modules/shipping/application/use-cases/CreateAddress.js",
+      "sha256": "d1ccdeaa6e384fed22ed2e6e45700ee00b1c231b666be60c7b9e383496f62e23"
+    },
+    {
+      "file": "backend/modules/shipping/application/use-cases/CreateShippingOrder.js",
+      "sha256": "cbb7ad55a80bf8828330a23b63ee0c742bb97a6e22dfe1c4391c725a66aa4cc1"
+    },
+    {
+      "file": "backend/modules/shipping/application/use-cases/DeleteAddress.js",
+      "sha256": "c28e37a550a866b5a4666e447d868827fdf5bb8648922df8c03dccf3b8644c40"
+    },
+    {
+      "file": "backend/modules/shipping/application/use-cases/GetShopShippingConfig.js",
+      "sha256": "430a6188076cba795cec13c1995981051783eacf26987aa32973f65c0911f00b"
+    },
+    {
+      "file": "backend/modules/shipping/application/use-cases/ListAddresses.js",
+      "sha256": "fc7ebfa14508d3135da962e9a966edc300542e94654bf4defd06b669e9b16666"
+    },
+    {
+      "file": "backend/modules/shipping/application/use-cases/ResolveCheckoutRecipient.js",
+      "sha256": "a7149c5f5f7cf2b8fe83463912f3b71704ff30650bc415f238a9f867d70d4a0e"
+    },
+    {
+      "file": "backend/modules/shipping/application/use-cases/ResolveCheckoutShipping.js",
+      "sha256": "cdd8353e4be06a53179d57a728694e3f3adc7781db58a2bcc55c5e4aa9a79afa"
+    },
+    {
+      "file": "backend/modules/shipping/application/use-cases/SetDefaultAddress.js",
+      "sha256": "db645bb51bd9eb843eb9c4ccc1e97db62bb2a3e23f9ae4bf51ffb4de00d3034a"
+    },
+    {
+      "file": "backend/modules/shipping/application/use-cases/UpdateAddress.js",
+      "sha256": "c3ebe58d5c056401f11baee8bc12b3516a10a66621e5e009b8e1af6cf16701c4"
+    },
+    {
+      "file": "backend/modules/shipping/application/use-cases/UpdateShopShippingConfig.js",
+      "sha256": "d02346844ed96b5bc8b48ef75eb5c808a417b3cc94b2e194decdf2957d567991"
+    },
+    {
+      "file": "backend/modules/shipping/domain/ShippingPolicy.js",
+      "sha256": "c1930b5060ad7e7efa657d2a8dc499e3b384e2edbc1235c62db36fc02bffeacd"
+    },
+    {
+      "file": "backend/modules/shipping/infrastructure/ShippingProviderFactory.js",
+      "sha256": "da5e5dcc017bfcc98dddc15ea1a5fdb46ce9468865ebaf21807bf877a0df13e7"
+    },
+    {
+      "file": "backend/modules/shipping/infrastructure/location.js",
+      "sha256": "dbcacfd8ae052396ca6b2020734e7048f80663f1272f7277d7765efb9004ef8e"
+    },
+    {
+      "file": "backend/modules/shipping/infrastructure/locationV2.js",
+      "sha256": "e5a6e183e4eca7b585ef43315773d156fc485f4833cc4489838f2a571d36e5bd"
+    },
+    {
+      "file": "backend/modules/shipping/infrastructure/persistence/addressRepository.js",
+      "sha256": "1df9ce5973c5aeefbc64dd62c8e9c384756f8b926582cf6e289385af0875dcf6"
+    },
+    {
+      "file": "backend/modules/shipping/infrastructure/persistence/defaultShippingRepository.js",
+      "sha256": "653f919ff510c0466408d0b26cc7846c33983486f0d7c86c56ec77f2ea1108d0"
+    },
+    {
+      "file": "backend/modules/shipping/infrastructure/persistence/shipping.serviceRepository.js",
+      "sha256": "120583e78871aaaa44f06e03c985b1eceda5ca4b9c3515d9155727e314d3f59c"
+    },
+    {
+      "file": "backend/modules/shipping/infrastructure/providers/IShippingProvider.js",
+      "sha256": "bdcd86ea4ebcfbc58950c4100ea278a02329e57d2eef813b469918b25915ceb6"
+    },
+    {
+      "file": "backend/modules/shipping/infrastructure/providers/ghn/GHNAdapter.js",
+      "sha256": "bacfab1585d9ffcee7127ed939eb69f7282ea43e1583d44564c754147d9408e2"
+    },
+    {
+      "file": "backend/modules/shipping/infrastructure/providers/ghtk/GHTKAdapter.js",
+      "sha256": "9fb8557dc061d21dcde2cd59061e0326c6c480a8389cbc4f20f6907ce7b2b3eb"
+    },
+    {
+      "file": "backend/modules/shipping/interfaces/http/controllers/address.controller.js",
+      "sha256": "23f727c543ab8fbb05403a69811534374efa39225eda618b727ee26fc81ebde0"
+    },
+    {
+      "file": "backend/modules/shipping/interfaces/http/controllers/location.controller.js",
+      "sha256": "190c15983f480494cd2f0a7c31497c72a73496373659e45df9f8a741139fc017"
+    },
+    {
+      "file": "backend/modules/shipping/interfaces/http/controllers/shipping.controller.js",
+      "sha256": "3c0ac27d6b5eefe85761f033a51ed524cf0d92535e8eb5f0e9ba7600df3f3ad3"
+    },
+    {
+      "file": "backend/modules/shipping/interfaces/http/routes/location.routes.js",
+      "sha256": "1909ac5fb68944623e861b9d9c5a1ad4ec35dd0c9d2a1cc6a5d627842781a994"
+    },
+    {
+      "file": "backend/modules/shipping/interfaces/http/routes/shipping.routes.js",
+      "sha256": "74140120d324c3bc12a882f1e5982a6dbe57c429ae0bcab295b5a541e54ca8d9"
+    },
+    {
+      "file": "backend/modules/shipping/public/ShippingProviderFactory.js",
+      "sha256": "2142ab48ecfaac2732c3bb599d315a8b98e9e950601f6c5d32d7b0449bee92f1"
+    },
+    {
+      "file": "backend/modules/shipping/public/address.js",
+      "sha256": "724d9d5a0cf04bbcb788ff28bcb42a841e9047a13c48287e8fb58cff1415c98e"
+    },
+    {
+      "file": "backend/modules/shipping/public/defaultShipping.js",
+      "sha256": "f1fb89695814d6d019ffe7aa424d2d300a46383f42e2e37dc7b178343daee2ec"
+    },
+    {
+      "file": "backend/modules/shipping/public/location.js",
+      "sha256": "2712ef4a191375cd7bc8ff5d163a6bda1c899a6f1958f3f678ac3852ac9c3ed0"
+    },
+    {
+      "file": "backend/modules/shipping/public/locationV2.js",
+      "sha256": "e66d78cf6b9e1a77792b45172c077fa9776a0a8141672bbbcaf9e0ff87d1cc1d"
+    },
+    {
+      "file": "backend/modules/shipping/public/providers/IShippingProvider.js",
+      "sha256": "bae4b5bc28eb39725c8003a472335f15572e355b6de76bd2742c171f703b9cfb"
+    },
+    {
+      "file": "backend/modules/shipping/public/providers/ghn/GHNAdapter.js",
+      "sha256": "b8721f5a9c7b54f9951a6c3e9f4a10ec60f8d4576273022686c66498ad1af35c"
+    },
+    {
+      "file": "backend/modules/shipping/public/providers/ghtk/GHTKAdapter.js",
+      "sha256": "a69c88f379c60576716afaf59f957b317915a861c56376381572a37d1c781701"
+    },
+    {
+      "file": "backend/modules/shipping/public/shipping.service.js",
+      "sha256": "f1125c3c94dce0641750bc604a66827135ac6f525802f95d7c38dc46822d02f7"
+    },
+    {
+      "file": "backend/modules/styling/application/fashionMemory.js",
+      "sha256": "eaa160445a222069eac83ded3e4c498a24ac684ab3961f441703787be224542d"
+    },
+    {
+      "file": "backend/modules/styling/application/fit.js",
+      "sha256": "bf8fa9b5cd5f2717376a6625d571c32db7f4460d16ae7d2bfa38f9a1208cd134"
+    },
+    {
+      "file": "backend/modules/styling/application/internal/fashionMemorySupport.js",
+      "sha256": "91f23b35de0844a9d2a00f1c7a6f9b6fa0c77b4613d951fd0af9f3063517f810"
+    },
+    {
+      "file": "backend/modules/styling/application/internal/fitSupport.js",
+      "sha256": "9dd5df6cbe490e834f2fffaa142b7f8fb4185058e9d654119074b9f193513ddc"
+    },
+    {
+      "file": "backend/modules/styling/application/internal/retrievalSupport.js",
+      "sha256": "71e3bdccc2597cbdcab888a034acbadd88a4c3059b19eeb3f3878067b38c74ad"
+    },
+    {
+      "file": "backend/modules/styling/application/internal/stylistWorkflowSupport.js",
+      "sha256": "0d0ec2ca9ed676bc7c33f5d73c272590a357fae62f6898a1e73e2fb36c13396d"
+    },
+    {
+      "file": "backend/modules/styling/application/internal/tryonProviderSupport.js",
+      "sha256": "8b042f3acaa44c9eeaf392219d11b4a226650c4f13562d5c3baccfd8914763ee"
+    },
+    {
+      "file": "backend/modules/styling/application/internal/tryonWorkflowSupport.js",
+      "sha256": "aa7abec5b955a4bd82015de90a5688502eb18c7ccbc9cc2cfbd8f2c087682288"
+    },
+    {
+      "file": "backend/modules/styling/application/ports/fashionMemoryPersistence.js",
+      "sha256": "2a76f9a6618de8cb3cd5eba5a71761a527be2fb86a1dc2f1780572fd27821fbd"
+    },
+    {
+      "file": "backend/modules/styling/application/ports/fitPersistence.js",
+      "sha256": "59ca6fe6caf71036ae36420d53abb82797f6e1af7c0b1c72b4e34735014b8fb1"
+    },
+    {
+      "file": "backend/modules/styling/application/ports/retrievalPersistence.js",
+      "sha256": "25879306d415bb790e8145aade75b52bf45c6b9046aaa2a6735aafeefca37756"
+    },
+    {
+      "file": "backend/modules/styling/application/ports/stylistWorkflowDependencies.js",
+      "sha256": "6cc223c757ec094437c0660d304410ec188f5ca5a1e8692cebc997ef1925bbf8"
+    },
+    {
+      "file": "backend/modules/styling/application/ports/tryonWorkflowDependencies.js",
+      "sha256": "b52f0a61fdd1a5079806ed69fed831143613f693eb105a9cd4b9bb19a6b6ffaa"
+    },
+    {
+      "file": "backend/modules/styling/application/retrieval.js",
+      "sha256": "5e54fbd5fa5b12ba12ceec9d11e6bebac28c02eaf7d0fa41d86f34e4e9c65f6c"
+    },
+    {
+      "file": "backend/modules/styling/application/tryonProvider.js",
+      "sha256": "ca7568c50c9db5a1caf471b13e82ae191979fcf07262d0fd3df130b3bdce2314"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/BuildStylistQueryText.js",
+      "sha256": "5b0c768622a5ea7c8fbeb98908f123ea96b88c6ae015a805d4b9d601fc91c194"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/CreateCatalogTryOnTask.js",
+      "sha256": "818b03341f3ea1ebb13247d2279baecd45dd1f472fe5456212664d397d1d7180"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/CreateCustomTryOnTask.js",
+      "sha256": "751f79e0092578fb066c97c50d2c67dc4e9e45bc42491c484e3822f1ac2f91ff"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/CreateFitFeedback.js",
+      "sha256": "9a63acae3c3626492782584add644c5892a87280eba8d90c2a9b714154263d82"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/CreateTryOnProviderTask.js",
+      "sha256": "ffa4477a8b49778fe4825dcc61ef3a2b642ae575a218c1d17eb20840650d320c"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/CreateTryOnTask.js",
+      "sha256": "afd44348cd82ffd30ba79d6d4d69d300ad83fbb64f2605ae34e315e4ac426527"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/GetTryOnProviderName.js",
+      "sha256": "9b9f5955d23663e10f72ed36dc01f50c7633919dba1395ffdc0fdbda6eb98f23"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/GetTryOnProviderTaskStatus.js",
+      "sha256": "1b6c79033edc00c890d36fe0f8797dd0e84a2e2ccc7e442abd293e27f8dc7ed6"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/GetTryOnTaskStatus.js",
+      "sha256": "4cd8ffc094f555b94b3a89aa2cff44458b1773788d94c0822c6fd48c685c494a"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/GetUserFashionMemory.js",
+      "sha256": "87c32172388437618e894c9e2bfab37b3baf90c4e0ca7b536ee31c3e13becd68"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/RecommendFit.js",
+      "sha256": "1e5684556254e3cde98f43d1e0a52c0771fbb8b0bb501c2bfeadebac2f97e912"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/RecommendOutfit.js",
+      "sha256": "a7456f9beaaf87f6d12e5ce87b1c457acd362ba60f75a891104f1af8f3e853f1"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/RecordFashionFeedback.js",
+      "sha256": "9c18e4dc5139cb65ff8e004468174d70615aeaba7ad8271f5b7e6d66084f6888"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/RetrieveStylistContext.js",
+      "sha256": "74d8b694af2e3d7780618b2389708a5550448652ac88cb848d27e411b55346dc"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/SubmitStylistFeedback.js",
+      "sha256": "7dc9d738e3607068b311bcde6a1cb1a816bd4b6407d6ce4da653f571b5c7e9b5"
+    },
+    {
+      "file": "backend/modules/styling/application/use-cases/TrackFitEvent.js",
+      "sha256": "1ef669e7034d92d15ebbfec9a2c77f49b9d6fd8ecb5c305e610599908eca16fc"
+    },
+    {
+      "file": "backend/modules/styling/domain/fit.js",
+      "sha256": "ad0678060349c499cfd0cb28c459c0e31ee19c3e3e9eb6d33a17885855104c89"
+    },
+    {
+      "file": "backend/modules/styling/domain/groundingValidation.js",
+      "sha256": "bb87152c50ba6810e56894e85c6322c80cfe254f1d03f1f692ab482798bd2e71"
+    },
+    {
+      "file": "backend/modules/styling/domain/outfitFallback.js",
+      "sha256": "0b61d36aabcf62e4d84d99bdf5b6964e7c9edee9f86b17f8b136de53480f9a51"
+    },
+    {
+      "file": "backend/modules/styling/domain/stylistDiversity.js",
+      "sha256": "889d1f629a244405882f5af10eaa0f0b03526f62a0dd25552b2e22f090bf2556"
+    },
+    {
+      "file": "backend/modules/styling/infrastructure/gemini.js",
+      "sha256": "49958104d0e9ecf2afb046b6a05a5e6818db801f88f5918175f3dcaa12e0765f"
+    },
+    {
+      "file": "backend/modules/styling/infrastructure/genlook.js",
+      "sha256": "e8e9f43a01226903d3f39bdc47302f0e3a840059de1b81d4c18a8b403e79535f"
+    },
+    {
+      "file": "backend/modules/styling/infrastructure/persistence/fashionMemoryRepository.js",
+      "sha256": "474e3b7f12d1f32555c9f5aab11de9e5d42ae29e36b0c4fbaed4261861a20473"
+    },
+    {
+      "file": "backend/modules/styling/infrastructure/persistence/fitRepository.js",
+      "sha256": "e6028256247875ff8f5abd01464e6b58a6f6c61c964f1a45637da8f32bc5feab"
+    },
+    {
+      "file": "backend/modules/styling/infrastructure/persistence/retrievalRepository.js",
+      "sha256": "278db1ffd0b71783e171ad7aeac22b45fc71009fd64fac8b85f92ccdc6273733"
+    },
+    {
+      "file": "backend/modules/styling/infrastructure/piapi.js",
+      "sha256": "1206b7385b29eb0a447bed037658ca46bbb098608350294ccc180660c7e6ce37"
+    },
+    {
+      "file": "backend/modules/styling/infrastructure/stylistWorkflowDependencies.js",
+      "sha256": "a1e2d6a4272fd35f4eb103e592b95498a218332604584e82d86e003972974f24"
+    },
+    {
+      "file": "backend/modules/styling/infrastructure/tryonWorkflowDependencies.js",
+      "sha256": "7670af82c4486eafc8a2e63931479456dfff131bb777faff3154683ad1ec9db4"
+    },
+    {
+      "file": "backend/modules/styling/interfaces/http/controllers/fit.controller.js",
+      "sha256": "6f2f981eee3917b7d02e95dcd3945689b5c6182e21061b5a2af98214abf68233"
+    },
+    {
+      "file": "backend/modules/styling/interfaces/http/controllers/stylist.controller.js",
+      "sha256": "3ed07df2c00bf4115b6eb4a01c3fe321512b1aa8aa5ec561bdb3e462cc1a8108"
+    },
+    {
+      "file": "backend/modules/styling/interfaces/http/controllers/tryon.controller.js",
+      "sha256": "2527f86473ab6c17766cccf042a067f046fcab14440256f8a50ede26887fdc61"
+    },
+    {
+      "file": "backend/modules/styling/interfaces/http/routes/fit.routes.js",
+      "sha256": "1c686c3450280cd96a0963b0ff27069060d7411780a432f6d8d50d5fb41f5e04"
+    },
+    {
+      "file": "backend/modules/styling/interfaces/http/routes/stylist.routes.js",
+      "sha256": "4a8fe5064299785b3d4f52ac0acaecd7c08d2d49ee5b8f8c9b087c2ee47950ba"
+    },
+    {
+      "file": "backend/modules/styling/interfaces/http/routes/tryon.routes.js",
+      "sha256": "49e0f756bef6e0481f906fee9d6566f820ae5de8b2291e033b9d8a8e8e31a08c"
+    },
+    {
+      "file": "backend/modules/styling/public/fashionMemory.js",
+      "sha256": "55d842610d740c4ebc8219e84bdb68255a7764384642cd176892f91630080e9b"
+    },
+    {
+      "file": "backend/modules/styling/public/fit.js",
+      "sha256": "b5d7c362b775e1e3c4264b781a1ee6ac75e240bed533041823168113d9470709"
+    },
+    {
+      "file": "backend/modules/styling/public/gemini.js",
+      "sha256": "eda8d0fdfd5e2617ee0e3ac82efa20459d176342f7d5ff1e7adebc03f47c42bc"
+    },
+    {
+      "file": "backend/modules/styling/public/genlook.js",
+      "sha256": "94230fb690678d5fb77d0cccb03d61059755ece3c09d89adee071862b23e7d14"
+    },
+    {
+      "file": "backend/modules/styling/public/groundingValidation.js",
+      "sha256": "2fc1ba52f81c4070e989de36c3c54da6ffeaf15e24e65506c65574f5b8de1f06"
+    },
+    {
+      "file": "backend/modules/styling/public/httpWorkflows.js",
+      "sha256": "c950da8d40a16a6b65f079fc18bd2380063dd3baad2a6842031929f40f6d7624"
+    },
+    {
+      "file": "backend/modules/styling/public/outfitFallback.js",
+      "sha256": "7ee01b59d9d9750d3997026f5df75f79ed0ddc44119287f8a9db1d5da71e6188"
+    },
+    {
+      "file": "backend/modules/styling/public/piapi.js",
+      "sha256": "06fce02a59f4fcac08298276ab629abe1be28ea53d4c1bf4bff2a3b90629829f"
+    },
+    {
+      "file": "backend/modules/styling/public/retrieval.js",
+      "sha256": "c33301038fad8d697d7caafb6bd3404a1a72668d396dba03c8f9a07dcc166a1d"
+    },
+    {
+      "file": "backend/modules/styling/public/stylistDiversity.js",
+      "sha256": "d81137aab498f7405b293a890f862d747d4ab9f188ac9feed974c5bb4879e317"
+    },
+    {
+      "file": "backend/modules/styling/public/tryonProvider.js",
+      "sha256": "d9bdb0a397c03dcab6323d7b8344516120499578f617e99a0d02de8b54960e71"
+    },
+    {
+      "file": "backend/services/accountMediaDeletion.service.js",
+      "sha256": "c116f46fd678ac79c919de1dafea43b82f79aed4fd99b4d3b91bf7c60e22d1b4"
+    },
+    {
+      "file": "backend/services/address.service.js",
+      "sha256": "331f2476bfe8ee98af3642585d131f0b96a7d4bd1ae6ba6fa288c2dd17388f9f"
+    },
+    {
+      "file": "backend/services/admin.service.js",
+      "sha256": "b094fb68d922ec4eb5d107b7d211741980c167ce4591c5ffaeefe92d9d1daa54"
+    },
+    {
+      "file": "backend/services/adminAuth.service.js",
+      "sha256": "b2afa1a1b384b00ff7f8fd5d3d2ce1612c3ccba5a503ca13d4972aee851e8bfe"
+    },
+    {
+      "file": "backend/services/adminRevenue.service.js",
+      "sha256": "182a39a053940a2c823e65cdc3db9ae56321e0b054756ff279425ea6c54ec033"
+    },
+    {
+      "file": "backend/services/aiUpdate.service.js",
+      "sha256": "e1d199da040297d4f735931c680f6cfd7aaf4ff6ee8b2b4b9a9714f418e17a42"
+    },
+    {
+      "file": "backend/services/billing.service.js",
+      "sha256": "19aa75def4b374a3193daef25fc7c67d32384ab1af9d0b3f81566261ceb770f9"
+    },
+    {
+      "file": "backend/services/catalog.service.js",
+      "sha256": "342b5ffffad195fd86c44e57dc31597e867a35bf311f5666210f7feaf2c25309"
+    },
+    {
+      "file": "backend/services/chat.service.js",
+      "sha256": "b1079e87c4b404a391bc26b9374846e08f9cbc608382133894814144d84e3c4c"
+    },
+    {
+      "file": "backend/services/chatRealtime.service.js",
+      "sha256": "6bc5246828059ce97ee9c4a93dcfc0003d3d19ebf98440e66d3a024ad821127d"
+    },
+    {
+      "file": "backend/services/chatSocket.service.js",
+      "sha256": "1d02496215083ebe2ff54f11e5cb6b75bc4d7c7b1edff5c5b26c2737c24572b3"
+    },
+    {
+      "file": "backend/services/cloudinary.service.js",
+      "sha256": "199811be5ca6de0246fa6a2a5e5f80ad0a61174fcf395099d54add6fd503e1e9"
+    },
+    {
+      "file": "backend/services/commerce.service.js",
+      "sha256": "132b814019425faa1e0d407519859e4d7574d0eb9c4eb8eac33738cf404c35e3"
+    },
+    {
+      "file": "backend/services/commerceIndexes.service.js",
+      "sha256": "c69cc4fa940d6fcdd55bedc960ac80b1ee31fa693b95d6119eaa94438a920df6"
+    },
+    {
+      "file": "backend/services/customerAnalytics.service.js",
+      "sha256": "c462609848c5c592246bff8c412156bd5beaf932985a5b2b2325dcc4b006e6c1"
+    },
+    {
+      "file": "backend/services/customerInsights.service.js",
+      "sha256": "e02425aaa80a6816c07ba33c5c95570efe74fad762390331865525081b279099"
+    },
+    {
+      "file": "backend/services/customerSimulation.service.js",
+      "sha256": "518fdf37c4131e334c213492c4fa7ed648fbca7d61a1c2ad3ba7245cb79b3dca"
+    },
+    {
+      "file": "backend/services/dispute.service.js",
+      "sha256": "71fe45e1a3863a868f8ad52e907fb618739bf84f1e700c546887bbede6a83867"
+    },
+    {
+      "file": "backend/services/embeddingText.service.js",
+      "sha256": "f4314281939069b82eccdaf4bc7aae7e6c428edfa29bb8bbb3e28e48176ec456"
+    },
+    {
+      "file": "backend/services/fashionMemory.service.js",
+      "sha256": "77714721e8859c3fea48eed913eba21eafdcba0b01f701ec24c01a5dc77d8d64"
+    },
+    {
+      "file": "backend/services/fit.service.js",
+      "sha256": "b4dd2607e5e0594c7493ca89a22d05836796800effec2f7c5b26632ee60e3f59"
+    },
+    {
+      "file": "backend/services/gemini.service.js",
+      "sha256": "80b8cddba281eabfaf65abef47f8205f5a376f2aa46f75b36eb0cbe0ca5e2ea8"
+    },
+    {
+      "file": "backend/services/genlook.service.js",
+      "sha256": "64d91157dd2ed7e00eed4e8a2a0374ab2e0dcb294f2000e2e493be8468060a79"
+    },
+    {
+      "file": "backend/services/groundingValidation.service.js",
+      "sha256": "d2131f99eadb15e69ed34beaa12c0fd44f13dbd0419fe1c83929e73900bff617"
+    },
+    {
+      "file": "backend/services/location.service.js",
+      "sha256": "9311a21a980468b3a45168f77aec74aa5af9898990a48c526a8069d0757bcf54"
+    },
+    {
+      "file": "backend/services/locationV2.service.js",
+      "sha256": "10283e9bdb9a4eb153626ce985f9d01d15928ce49add88441c833e849a4b53ac"
+    },
+    {
+      "file": "backend/services/mongo.service.js",
+      "sha256": "e2fdff75e2983b6cfac33907ea3b7ca7556c41eedac8b7e1c124e6469d4bb533"
+    },
+    {
+      "file": "backend/services/notification.service.js",
+      "sha256": "5db10ef142b12d800d79e9b3d9498e5c384ed118fffef78f6fdee81025293cdb"
+    },
+    {
+      "file": "backend/services/outfitFallback.service.js",
+      "sha256": "837ee000eeed8e8241286aef8ca3606adbc0123b73a68cc39b7d3b9b3b6fa3df"
+    },
+    {
+      "file": "backend/services/ownerDeletion.service.js",
+      "sha256": "dd303661591e30d47be5895cff63c2af526fa7788bae3439cca13d36a891b8f7"
+    },
+    {
+      "file": "backend/services/passwordReset.service.js",
+      "sha256": "cf148c74aa8d83e1510e0c3a140969c2cb6cf08e335248e6be67233a15d966ee"
+    },
+    {
+      "file": "backend/services/payment.service.js",
+      "sha256": "3efd7e173cdbfdb744dd893cb284f555c9bdf405a1cafc6a295cad008238f5e6"
+    },
+    {
+      "file": "backend/services/piapi.service.js",
+      "sha256": "909d51421f367d6a754b88d46e1bb5eb1a2e02ccc33e9a8adc546cce76acc1f4"
+    },
+    {
+      "file": "backend/services/planGrant.service.js",
+      "sha256": "e831ef21162b1a990e98a5436a9673863c6597abbe10c7e21fb0fba6df5fc505"
+    },
+    {
+      "file": "backend/services/product.service.js",
+      "sha256": "6653c024cc53059982503468c5a3fe12dc4f87a21ffb8858254fe56e6e45c862"
+    },
+    {
+      "file": "backend/services/productFeedback.service.js",
+      "sha256": "7f0ab35573d2cb7ac05fcc89c83f3a7ad6d5bedae655637cd3e6f61667dd3108"
+    },
+    {
+      "file": "backend/services/productImport.service.js",
+      "sha256": "c1a9b5352ae46c81470f7d3b1c228a98d902ad5eb4236dc71af3162bf0788f84"
+    },
+    {
+      "file": "backend/services/productSales.service.js",
+      "sha256": "ec8bbadb9c4af72c5a1c7913d83983f3b2f13be49a6d88eadb52f5fd89532950"
+    },
+    {
+      "file": "backend/services/retrieval.service.js",
+      "sha256": "35b6219025bbab9eebbe56aa3e306d7cd0a83db17dc6c43f62df7ff93d68e6b3"
+    },
+    {
+      "file": "backend/services/return.service.js",
+      "sha256": "7e8fad47f6de004aa96ad35415ba389afd723b98debb4242c25a25cf21362195"
+    },
+    {
+      "file": "backend/services/reviewSummary.service.js",
+      "sha256": "9b4c856c15cbb7b6ac67340dfe7f24cb774f8490cb6017830b968b2b88df990e"
+    },
+    {
+      "file": "backend/services/shipping/ShippingProviderFactory.js",
+      "sha256": "cb9df277d52c89a9346b1b0b5cd40d3fb5fa0f950807d4d214346ece4f70646b"
+    },
+    {
+      "file": "backend/services/shipping/defaultShipping.js",
+      "sha256": "7b98f829df250b92211efce0362d990c2fa6cb774181bb8b8766f4040905e854"
+    },
+    {
+      "file": "backend/services/shipping/providers/IShippingProvider.js",
+      "sha256": "21be74c7b38da20397e74335eb58b1fdb936b0ee8f1ddb0d567ecb4fb0f5ceca"
+    },
+    {
+      "file": "backend/services/shipping/providers/ghn/GHNAdapter.js",
+      "sha256": "d25e4a914c3f80473df3abcec59ce549cef5b62616bbe8bc9d1dcd75dfa3bf9a"
+    },
+    {
+      "file": "backend/services/shipping/providers/ghtk/GHTKAdapter.js",
+      "sha256": "41d624678dfabef9098911b3d4b809f5fa80ff91f7407594bd8d5735846fb3ff"
+    },
+    {
+      "file": "backend/services/shipping/shipping.service.js",
+      "sha256": "cd454c9e1e4236fb7d0f594561284fc57e1208dfc778d8ce1247cb12fdc7141e"
+    },
+    {
+      "file": "backend/services/shop.service.js",
+      "sha256": "4fef41408bccfc409a79bed06a3c5208bb6925692e0c70cf21a22f87a7708308"
+    },
+    {
+      "file": "backend/services/shopAdvice.service.js",
+      "sha256": "fb489980f8c6042bbe0fdb117cc684ccfe70221413489a97210aa459aaf52ffe"
+    },
+    {
+      "file": "backend/services/shopAdviceReport.service.js",
+      "sha256": "4affd8a6a8f615422d59768593b987fda783c386ee14c90d087da889ed487304"
+    },
+    {
+      "file": "backend/services/shopAnalytics.service.js",
+      "sha256": "4e2a49e8c5eea506940310111122a710c2d70a6021fd008b68398e1926657719"
+    },
+    {
+      "file": "backend/services/shopAuth.service.js",
+      "sha256": "bea44e45156b1a2639da503cbb9c588dea5e02662c661223f45da43a169b795b"
+    },
+    {
+      "file": "backend/services/stylistDiversity.service.js",
+      "sha256": "5d4b54747e94c393d3bb7caa549cd06671084588eb1b4a0af944db0139667c4e"
+    },
+    {
+      "file": "backend/services/subscription.service.js",
+      "sha256": "3d2b35a6dbcc893ebb196458946cfe5deaf314fcbfa6b5998965eb8b002039e8"
+    },
+    {
+      "file": "backend/services/tryonProvider.service.js",
+      "sha256": "3efcb71a7ca2ef67c00d05e92fe0acdafa9079050d330ea0cc9534ec601c1006"
+    },
+    {
+      "file": "backend/services/userAuth.service.js",
+      "sha256": "01f4143d33cb276f820fd53cd87f1fa260b264888c9ed2e65b21312acf29747b"
+    },
+    {
+      "file": "backend/services/welcomeOffer.service.js",
+      "sha256": "2e5921a96e78808eca832f7a876f03603035112b1c2010d2982329a1b5431506"
+    },
+    {
+      "file": "backend/services/xlsxImage.service.js",
+      "sha256": "83c9849c2e9de4dfb4685b640c279fe5feb87b295bb86d4f83a3d0f654a8f410"
+    },
+    {
+      "file": "backend/shared/application/Outcome.js",
+      "sha256": "3fd3639c1e7807278bd23e79334a59de32ff60227a6a35775daa1eca1d7cd718"
+    },
+    {
+      "file": "backend/shared/application/ports/createClientPort.js",
+      "sha256": "3ed00b94f65d62ff0e6e4ffbe48ddb6691066ea558d9cfc655f5f7630c1cda51"
+    },
+    {
+      "file": "backend/shared/application/ports/createPersistencePort.js",
+      "sha256": "fc0538da6ee4443afa7cd3d42fb9e9b38ca90cb0948f61e74fd85ecc5fe67dbb"
+    },
+    {
+      "file": "backend/shared/application/ports/mongo.js",
+      "sha256": "e92f4159fba53b50e7a358179c2e3a67dd96ae8fbc7c76f7679d93dcc0089a03"
+    },
+    {
+      "file": "backend/shared/interfaces/http/sendOutcome.js",
+      "sha256": "ffc0bfeb3f95c01d93da3012f749f40f9b46efb9990e1a3c36ee89bda9f4b21b"
+    },
+    {
+      "file": "backend/utils/findResultUrl.js",
+      "sha256": "dcaa664ab68152235d02d80ad6aef344ca9094feb6bb8910f8bfe35c1a60d438"
+    },
+    {
+      "file": "backend/utils/piapiErrors.js",
+      "sha256": "6684e63d6e62b2dd734561fba390664b7b8f85cc333c1975d9a6af59a006c7bf"
+    }
+  ],
+  "counts": {
+    "applicationManifestEntries": 192,
+    "useCases": 183,
+    "runtimeHttpMethodPathEntries": 164
+  },
+  "literalCollectionNames": [
+    "account_media_deletions",
+    "addresses",
+    "admin_users",
+    "ai_update_jobs",
+    "billing_cycles",
+    "billing_entries",
+    "billing_invoices",
+    "billing_tryon_tasks",
+    "carts",
+    "catalog_sales",
+    "chat_conversations",
+    "chat_messages",
+    "checkout_batches",
+    "fashion_feedback_events",
+    "fashion_rules",
+    "fit_events",
+    "fit_feedback",
+    "notifications",
+    "order_cost_snapshots",
+    "order_disputes",
+    "order_returns",
+    "orders",
+    "outfits",
+    "password_reset_otps",
+    "payment_orders",
+    "payment_plans",
+    "product_feedback_reviews",
+    "product_import_jobs",
+    "product_review_summaries",
+    "products",
+    "shop_advice",
+    "shop_events",
+    "shop_owners",
+    "shop_shipping_configs",
+    "shop_strategy_reports",
+    "shops",
+    "tryon_tasks",
+    "user_addresses",
+    "user_fashion_memory",
+    "users"
+  ],
+  "collectionCaveat": "Literal-name scan is incomplete for dynamic/variable collections; audit these in phase 0.",
+  "previousValidation": {
+    "createdAt": "09:35:27 2/12/2026",
+    "summary": {
+      "e2ePassed": 29,
+      "e2eFailed": 0,
+      "recordedBrowserErrors": 0,
+      "backendTestsPassed": 160,
+      "backendTestsFailed": 0,
+      "frontendBuild": "passed; existing large chunk warning"
+    },
+    "profile": "Isolated local MongoDB replica set; real Chrome headless, HTTP, application/domain/repositories and Socket.IO",
+    "externalBoundaries": "AI generation/status, image uploads and email delivery stubbed. No live payment, provider quality, live Atlas vector search, or real email delivery verified."
+  },
+  "implementationStarted": false
+}

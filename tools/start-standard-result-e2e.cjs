@@ -1,0 +1,13 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{spawn}=require('child_process');
+const root=path.resolve(__dirname,'..'),state=JSON.parse(fs.readFileSync(path.join(root,'work/test-state.json')));
+assert(state.uri.startsWith('mongodb://127.0.0.1:27029/')&&state.dbName.endsWith('_java'),'Only local fixture MongoDB is allowed');
+const runtime=path.join(root,'work/standard-result-e2e-runtime');fs.mkdirSync(runtime,{recursive:true});
+const jar=path.join(runtime,'miroir.jar');fs.copyFileSync(path.join(root,'miroir-start/target/miroir-start-1.0.0-SNAPSHOT.jar'),jar);
+const log=fs.openSync(path.join(root,'work/standard-result-e2e-server.log'),'w');
+const stop=path.join(runtime,'stop');if(fs.existsSync(stop))throw Error('Previous test launcher stop marker exists; inspect its state first.');
+const child=spawn('C:/Program Files/Eclipse Adoptium/jdk-21.0.12.101-hotspot/bin/java.exe',['-Xms128m','-Xmx512m','-jar',jar],{cwd:root,windowsHide:true,stdio:['ignore',log,log],env:{...process.env,MONGODB_URI:state.uri,MONGODB_DB_NAME:state.dbName,MIROIR_PROFILE:'test',WORKERS_ENABLED:'false',JWT_SECRET:'miroir-isolated-e2e-secret-not-for-production',PORT:'5017',SOCKET_PORT:'5018',MIROIR_TEST_IMAGE_URL:'http://127.0.0.1:5020/discover-1.png',PIAPI_KEY:'local-piapi-test-key',TRYON_PROVIDER:'piapi',GEMINI_API_KEY:'local-gemini-test-key',GROQ_API_KEY:'',STYLIST_GENERATION_PROVIDER:'gemini',GEMINI_EMBEDDING_RETRY_COUNT:'0',GEMINI_EMBEDDING_MIN_INTERVAL_MS:'0',MIROIR_TEST_PIAPI_URL:'http://127.0.0.1:5020/api/v1',MIROIR_TEST_GEMINI_URL:'http://127.0.0.1:5020/v1beta'}});
+fs.writeFileSync(path.join(runtime,'process.json'),JSON.stringify({pid:child.pid,http:5017,socket:5018,database:state.dbName},null,2));
+console.log('Started isolated standard-result test backend:',child.pid);
+const timer=setInterval(()=>{if(fs.existsSync(stop))child.kill();},1000);
+child.on('exit',code=>{clearInterval(timer);console.log('Isolated test backend exited:',code);process.exitCode=code||0;});
+process.on('SIGINT',()=>child.kill());process.on('SIGTERM',()=>child.kill());

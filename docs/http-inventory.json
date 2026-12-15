@@ -1,0 +1,1903 @@
+{
+  "generatedAt": "2026-12-02T06:31:02.172Z",
+  "source": "backend/app.js createHttpApplication; no dotenv, media init, server, workers or database calls",
+  "mode": "NODE_ENV=test, diagnostics disabled",
+  "runtimeMethodPathEntries": 164,
+  "mounts": [
+    {
+      "prefix": "/api/tryon",
+      "router": "tryOnRoutes",
+      "source": "./modules/styling/interfaces/http/routes/tryon.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/stylist",
+      "router": "stylistRoutes",
+      "source": "./modules/styling/interfaces/http/routes/stylist.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/catalog",
+      "router": "catalogRoutes",
+      "source": "./modules/catalog/interfaces/http/routes/catalog.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/user-auth",
+      "router": "userAuthRoutes",
+      "source": "./modules/identity/interfaces/http/routes/userAuth.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/users",
+      "router": "userRoutes",
+      "source": "./modules/identity/interfaces/http/routes/user.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/locations",
+      "router": "locationRoutes",
+      "source": "./modules/shipping/interfaces/http/routes/location.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/orders",
+      "router": "orderRoutes",
+      "source": "./modules/commerce/interfaces/http/routes/order.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/orders/returns",
+      "router": "returnRoutes",
+      "source": "./modules/returns/interfaces/http/routes/return.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/fit",
+      "router": "fitRoutes",
+      "source": "./modules/styling/interfaces/http/routes/fit.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/shop-orders/returns",
+      "router": "shopReturnRoutes",
+      "source": "./modules/returns/interfaces/http/routes/shopReturn.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/shop-orders",
+      "router": "shopOrderRoutes",
+      "source": "./modules/commerce/interfaces/http/routes/shopOrder.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/notifications",
+      "router": "notificationRoutes",
+      "source": "./modules/notification/interfaces/http/routes/notification.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/shop-notifications",
+      "router": "shopNotificationRoutes",
+      "source": "./modules/notification/interfaces/http/routes/shopNotification.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/chat",
+      "router": "chatRoutes",
+      "source": "./modules/conversation/interfaces/http/routes/chat.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/shop-chat",
+      "router": "shopChatRoutes",
+      "source": "./modules/conversation/interfaces/http/routes/shopChat.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/admin-auth",
+      "router": "adminAuthRoutes",
+      "source": "./modules/identity/interfaces/http/routes/adminAuth.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/admin",
+      "router": "adminRoutes",
+      "source": "./modules/reporting/interfaces/http/routes/admin.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/payments",
+      "router": "paymentRoutes",
+      "source": "./modules/billing/interfaces/http/routes/payment.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/auth",
+      "router": "passwordResetRoutes",
+      "source": "./modules/identity/interfaces/http/routes/passwordReset.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/shop-auth",
+      "router": "shopAuthRoutes",
+      "source": "./modules/identity/interfaces/http/routes/shopAuth.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/shops",
+      "router": "shopRoutes",
+      "source": "./modules/identity/interfaces/http/routes/shop.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/shipping-configs",
+      "router": "shippingRoutes",
+      "source": "./modules/shipping/interfaces/http/routes/shipping.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/shop-products",
+      "router": "shopProductRoutes",
+      "source": "./modules/catalog/interfaces/http/routes/shopProduct.routes.js",
+      "developmentOnly": false
+    },
+    {
+      "prefix": "/api/debug",
+      "router": "debugRoutes",
+      "source": "./modules/diagnostics/interfaces/http/routes/debug.routes.js",
+      "developmentOnly": true
+    },
+    {
+      "prefix": "/api/test-ghn",
+      "router": "testGhnRoutes",
+      "source": "./modules/diagnostics/interfaces/http/routes/testGhn.routes.js",
+      "developmentOnly": true
+    }
+  ],
+  "runtimeTree": [
+    {
+      "name": "query",
+      "regexp": "^\\/?(?=\\/|$)"
+    },
+    {
+      "name": "expressInit",
+      "regexp": "^\\/?(?=\\/|$)"
+    },
+    {
+      "name": "corsMiddleware",
+      "regexp": "^\\/?(?=\\/|$)"
+    },
+    {
+      "name": "jsonParser",
+      "regexp": "^\\/?(?=\\/|$)"
+    },
+    {
+      "path": "/api/health",
+      "methods": [
+        "get"
+      ],
+      "handlers": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/tryon\\/?(?=\\/|$)",
+      "children": [
+        {
+          "path": "/",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "createTryOnTask"
+          ]
+        },
+        {
+          "path": "/catalog",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "requireUser",
+            "multerMiddleware",
+            "createCatalogTryOnTask"
+          ]
+        },
+        {
+          "path": "/custom",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "requireUser",
+            "multerMiddleware",
+            "createCustomTryOnTask"
+          ]
+        },
+        {
+          "path": "/:taskId",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "getTryOnTaskStatus"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/stylist\\/?(?=\\/|$)",
+      "children": [
+        {
+          "path": "/recommend",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "optionalUser",
+            "recommendOutfit"
+          ]
+        },
+        {
+          "path": "/feedback",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "submitStylistFeedback"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/catalog\\/?(?=\\/|$)",
+      "children": [
+        {
+          "path": "/products",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "optionalUser",
+            "listProducts"
+          ]
+        },
+        {
+          "path": "/products/:productId",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "optionalUser",
+            "getProduct"
+          ]
+        },
+        {
+          "path": "/products/:productId/feedback",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "requireUser",
+            "submitProductFeedback"
+          ]
+        },
+        {
+          "path": "/outfits",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "listOutfits"
+          ]
+        },
+        {
+          "path": "/shops/:shopId",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "optionalUser",
+            "getShop"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/user-auth\\/?(?=\\/|$)",
+      "children": [
+        {
+          "path": "/register",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "register"
+          ]
+        },
+        {
+          "path": "/login",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "login"
+          ]
+        },
+        {
+          "path": "/me",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "requireUser",
+            "me"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/users\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireUser",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/me/profile",
+          "methods": [
+            "put"
+          ],
+          "handlers": [
+            "saveMyProfile"
+          ]
+        },
+        {
+          "path": "/me/profile/skip",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "skipMyProfile"
+          ]
+        },
+        {
+          "path": "/me/profile-photo",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "uploadMyProfilePhoto"
+          ]
+        },
+        {
+          "path": "/me/favorites",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "listFavoriteProducts"
+          ]
+        },
+        {
+          "path": "/me/favorites/:productId/toggle",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "toggleFavoriteProduct"
+          ]
+        },
+        {
+          "path": "/me/addresses",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "getMyAddresses"
+          ]
+        },
+        {
+          "path": "/me/addresses",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "createMyAddress"
+          ]
+        },
+        {
+          "path": "/me/addresses/:addressId",
+          "methods": [
+            "put"
+          ],
+          "handlers": [
+            "updateMyAddress"
+          ]
+        },
+        {
+          "path": "/me/addresses/:addressId/default",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "defaultMyAddress"
+          ]
+        },
+        {
+          "path": "/me/addresses/:addressId",
+          "methods": [
+            "delete"
+          ],
+          "handlers": [
+            "removeMyAddress"
+          ]
+        },
+        {
+          "path": "/me/cart",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "myCart"
+          ]
+        },
+        {
+          "path": "/me/cart/items",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "addToMyCart"
+          ]
+        },
+        {
+          "path": "/me/cart/items/:productId/:variantId",
+          "methods": [
+            "put"
+          ],
+          "handlers": [
+            "updateMyCartItem"
+          ]
+        },
+        {
+          "path": "/me/cart/items/:productId/:variantId",
+          "methods": [
+            "delete"
+          ],
+          "handlers": [
+            "removeMyCartItem"
+          ]
+        },
+        {
+          "path": "/me/cart/address",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "setMyCartAddress"
+          ]
+        },
+        {
+          "path": "/me",
+          "methods": [
+            "delete"
+          ],
+          "handlers": [
+            "deleteMyAccount"
+          ]
+        },
+        {
+          "path": "/me/account",
+          "methods": [
+            "delete"
+          ],
+          "handlers": [
+            "deleteMyAccount"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/locations\\/?(?=\\/|$)",
+      "children": [
+        {
+          "path": "/v2/provinces",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "<anonymous>"
+          ]
+        },
+        {
+          "path": "/v2/provinces/:provinceCode/wards",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "<anonymous>"
+          ]
+        },
+        {
+          "path": "/v2/provinces/:provinceCode/wards/:wardCode/delivery-areas",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "<anonymous>"
+          ]
+        },
+        {
+          "path": "/provinces",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "provinces"
+          ]
+        },
+        {
+          "path": "/provinces/:provinceCode/districts",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "districts"
+          ]
+        },
+        {
+          "path": "/districts/:districtCode/wards",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "wards"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/orders\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireUser",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/cart",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "myCart"
+          ]
+        },
+        {
+          "path": "/cart/items",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "addToMyCart"
+          ]
+        },
+        {
+          "path": "/cart/items/:productId/:variantId",
+          "methods": [
+            "put"
+          ],
+          "handlers": [
+            "updateMyCartItem"
+          ]
+        },
+        {
+          "path": "/cart/items/:productId/:variantId",
+          "methods": [
+            "delete"
+          ],
+          "handlers": [
+            "removeMyCartItem"
+          ]
+        },
+        {
+          "path": "/cart/address",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "setMyCartAddress"
+          ]
+        },
+        {
+          "path": "/shipping-rates",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "calculateShippingRatesForCheckout"
+          ]
+        },
+        {
+          "path": "/buy-now/preview",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "previewMyBuyNow"
+          ]
+        },
+        {
+          "path": "/checkout",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "checkout"
+          ]
+        },
+        {
+          "path": "/me",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "myOrders"
+          ]
+        },
+        {
+          "path": "/me/:orderId",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "myOrder"
+          ]
+        },
+        {
+          "path": "/me/:orderId/transfer-reported",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "reportMyTransfer"
+          ]
+        },
+        {
+          "path": "/me/:orderId/cancel",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "cancelMyOrder"
+          ]
+        },
+        {
+          "path": "/me/:orderId/fit-feedback",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "submitMyFitFeedback"
+          ]
+        },
+        {
+          "path": "/disputes/me",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "myDisputes"
+          ]
+        },
+        {
+          "path": "/disputes/me/:disputeId",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "myDispute"
+          ]
+        },
+        {
+          "path": "/me/:orderId/disputes",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "createMyDispute"
+          ]
+        },
+        {
+          "path": "/disputes/me/:disputeId/messages",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "replyMyDispute"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/orders\\/returns\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireUser",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/me",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "myReturns"
+          ]
+        },
+        {
+          "path": "/me/:returnId",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "myReturn"
+          ]
+        },
+        {
+          "path": "/me/:orderId",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "createMyReturn"
+          ]
+        },
+        {
+          "path": "/:returnId/shipment",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "submitMyReturnShipment"
+          ]
+        },
+        {
+          "path": "/:returnId/disputes",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "escalateMyReturn"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/fit\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireUser",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/recommendations",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "getFitRecommendation"
+          ]
+        },
+        {
+          "path": "/events",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "createFitEvent"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/shop-orders\\/returns\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireShopOwner",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "shopReturns"
+          ]
+        },
+        {
+          "path": "/:returnId",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "shopReturn"
+          ]
+        },
+        {
+          "path": "/:returnId/decision",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "decideShopReturn"
+          ]
+        },
+        {
+          "path": "/:returnId/received",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "receiveShopReturn"
+          ]
+        },
+        {
+          "path": "/:returnId/refund",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "refundShopReturn"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/shop-orders\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireShopOwner",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "shopOrders"
+          ]
+        },
+        {
+          "path": "/:orderId",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "shopOrder"
+          ]
+        },
+        {
+          "path": "/:orderId/status",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "changeShopOrderStatus"
+          ]
+        },
+        {
+          "path": "/:orderId/cancellation",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "resolveShopCancellation"
+          ]
+        },
+        {
+          "path": "/:orderId/payment",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "changeShopPayment"
+          ]
+        },
+        {
+          "path": "/disputes/all",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "ownerDisputes"
+          ]
+        },
+        {
+          "path": "/disputes/:disputeId",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "ownerDispute"
+          ]
+        },
+        {
+          "path": "/disputes/:disputeId/messages",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "replyOwnerDispute"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/notifications\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireUser",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "userNotifications"
+          ]
+        },
+        {
+          "path": "/:id/read",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "readUserNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/shop-notifications\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireShopOwner",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "shopNotifications"
+          ]
+        },
+        {
+          "path": "/:id/read",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "readShopNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/chat\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireUser",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/conversations",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "list"
+          ]
+        },
+        {
+          "path": "/conversations",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "<anonymous>",
+            "open"
+          ]
+        },
+        {
+          "path": "/conversations/:id/messages",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "messages"
+          ]
+        },
+        {
+          "path": "/conversations/:id/messages",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "<anonymous>",
+            "multerMiddleware",
+            "send"
+          ]
+        },
+        {
+          "path": "/conversations/:id/read",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/shop-chat\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireShopOwner",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/conversations",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "list"
+          ]
+        },
+        {
+          "path": "/conversations",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "<anonymous>",
+            "open"
+          ]
+        },
+        {
+          "path": "/conversations/:id/messages",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "messages"
+          ]
+        },
+        {
+          "path": "/conversations/:id/messages",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "<anonymous>",
+            "multerMiddleware",
+            "send"
+          ]
+        },
+        {
+          "path": "/conversations/:id/read",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/admin-auth\\/?(?=\\/|$)",
+      "children": [
+        {
+          "path": "/login",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "login"
+          ]
+        },
+        {
+          "path": "/me",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "requireAdmin",
+            "me"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/admin\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireAdmin",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/customers/analytics",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "customerAnalytics"
+          ]
+        },
+        {
+          "path": "/customers/simulate-activity",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "simulateCustomerActivity"
+          ]
+        },
+        {
+          "path": "/customers/simulate-views",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "simulateProductViewsController"
+          ]
+        },
+        {
+          "path": "/customers/revert-activity",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "revertCustomerActivity"
+          ]
+        },
+        {
+          "path": "/customers/:id",
+          "methods": [
+            "delete"
+          ],
+          "handlers": [
+            "deleteCustomers"
+          ]
+        },
+        {
+          "path": "/customers/delete",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "deleteCustomers"
+          ]
+        },
+        {
+          "path": "/payment-plans",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "listPaymentPlans"
+          ]
+        },
+        {
+          "path": "/billing-invoices",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "adminBillingInvoices"
+          ]
+        },
+        {
+          "path": "/revenue",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "adminRevenue"
+          ]
+        },
+        {
+          "path": "/payment-plans/:planCode",
+          "methods": [
+            "put"
+          ],
+          "handlers": [
+            "updatePaymentPlan"
+          ]
+        },
+        {
+          "path": "/shop-owners",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "listShopOwners"
+          ]
+        },
+        {
+          "path": "/shop-owners/:ownerId/grant-plan",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "grantPaymentPlan"
+          ]
+        },
+        {
+          "path": "/shop-owners/:ownerId/approve",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "approveShopOwner"
+          ]
+        },
+        {
+          "path": "/shop-owners/:ownerId/reject",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "rejectShopOwner"
+          ]
+        },
+        {
+          "path": "/shop-owners/:ownerId/deactivate",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "deactivateShopOwner"
+          ]
+        },
+        {
+          "path": "/shops",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "listShops"
+          ]
+        },
+        {
+          "path": "/shops",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "createShop"
+          ]
+        },
+        {
+          "path": "/shops/:shopId",
+          "methods": [
+            "put"
+          ],
+          "handlers": [
+            "updateShop"
+          ]
+        },
+        {
+          "path": "/shops/:shopId",
+          "methods": [
+            "delete"
+          ],
+          "handlers": [
+            "deleteShop"
+          ]
+        },
+        {
+          "path": "/shops/:shopId/products",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "listProducts"
+          ]
+        },
+        {
+          "path": "/shops/:shopId/products",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "createProduct"
+          ]
+        },
+        {
+          "path": "/shops/:shopId/products/export",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "exportProducts"
+          ]
+        },
+        {
+          "path": "/shops/:shopId/products/import",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "importProducts"
+          ]
+        },
+        {
+          "path": "/products/:productId",
+          "methods": [
+            "put"
+          ],
+          "handlers": [
+            "updateProduct"
+          ]
+        },
+        {
+          "path": "/products/:productId",
+          "methods": [
+            "delete"
+          ],
+          "handlers": [
+            "deleteProduct"
+          ]
+        },
+        {
+          "path": "/products/:productId/archive",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "archiveProduct"
+          ]
+        },
+        {
+          "path": "/products/:productId/restore",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "restoreProduct"
+          ]
+        },
+        {
+          "path": "/disputes",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "adminDisputes"
+          ]
+        },
+        {
+          "path": "/disputes/:disputeId",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "adminDispute"
+          ]
+        },
+        {
+          "path": "/disputes/:disputeId",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "updateAdminDispute"
+          ]
+        },
+        {
+          "path": "/returns/:returnId/decision",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "decideAdminReturn"
+          ]
+        },
+        {
+          "path": "/notifications",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "adminNotifications"
+          ]
+        },
+        {
+          "path": "/notifications/:id/read",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "readAdminNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/payments\\/?(?=\\/|$)",
+      "children": [
+        {
+          "path": "/plans",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "paymentPlans"
+          ]
+        },
+        {
+          "path": "/quote/:planCode",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "requirePaymentAccount",
+            "planQuote"
+          ]
+        },
+        {
+          "path": "/invoices",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "requirePaymentAccount",
+            "paymentInvoices"
+          ]
+        },
+        {
+          "path": "/create",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "requirePaymentAccount",
+            "createPayment"
+          ]
+        },
+        {
+          "path": "/trial",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "requirePaymentAccount",
+            "claimTrial"
+          ]
+        },
+        {
+          "path": "/payos-webhook",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "payosWebhook"
+          ]
+        },
+        {
+          "path": "/status/:orderCode",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "paymentStatus"
+          ]
+        },
+        {
+          "path": "/me",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "requirePaymentAccount",
+            "paymentMe"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/auth\\/?(?=\\/|$)",
+      "children": [
+        {
+          "path": "/password-reset/request",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "request"
+          ]
+        },
+        {
+          "path": "/password-reset/verify",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "verify"
+          ]
+        },
+        {
+          "path": "/password-reset/confirm",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "confirm"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/shop-auth\\/?(?=\\/|$)",
+      "children": [
+        {
+          "path": "/register",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "register"
+          ]
+        },
+        {
+          "path": "/login",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "login"
+          ]
+        },
+        {
+          "path": "/account",
+          "methods": [
+            "delete"
+          ],
+          "handlers": [
+            "accountDeletionRateLimit",
+            "deleteAccount"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/shops\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireShopOwner",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/me",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "listMyShops"
+          ]
+        },
+        {
+          "path": "/me/analytics",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "requireActiveShopSubscription",
+            "myShopAnalytics"
+          ]
+        },
+        {
+          "path": "/me/dashboard",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "requireActiveShopSubscription",
+            "myShopDashboard"
+          ]
+        },
+        {
+          "path": "/me/insights",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "requireGrowthShopSubscription",
+            "myShopInsights"
+          ]
+        },
+        {
+          "path": "/me/advice",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "requireGrowthShopSubscription",
+            "myShopAdvice"
+          ]
+        },
+        {
+          "path": "/me/strategy",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "requireGrowthShopSubscription",
+            "myShopStrategy"
+          ]
+        },
+        {
+          "path": "/me/payment-qr",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "multerMiddleware",
+            "uploadMyShopQr"
+          ]
+        },
+        {
+          "path": "/",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "createMyShop"
+          ]
+        },
+        {
+          "path": "/:id",
+          "methods": [
+            "put"
+          ],
+          "handlers": [
+            "updateMyShop"
+          ]
+        },
+        {
+          "path": "/:id",
+          "methods": [
+            "delete"
+          ],
+          "handlers": [
+            "deleteMyShop"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/shipping-configs\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireShopOwner",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/me",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "getMyShippingConfigs"
+          ]
+        },
+        {
+          "path": "/me/:provider",
+          "methods": [
+            "put"
+          ],
+          "handlers": [
+            "updateMyShippingConfig"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "router",
+      "regexp": "^\\/api\\/shop-products\\/?(?=\\/|$)",
+      "children": [
+        {
+          "name": "requireShopOwner",
+          "regexp": "^\\/?(?=\\/|$)"
+        },
+        {
+          "path": "/",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "listProducts"
+          ]
+        },
+        {
+          "path": "/",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "requireActiveShopSubscription",
+            "createShopProduct"
+          ]
+        },
+        {
+          "path": "/upload-image",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "requireActiveShopSubscription",
+            "multerMiddleware",
+            "uploadProductImage"
+          ]
+        },
+        {
+          "path": "/import-template",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "downloadImportTemplate"
+          ]
+        },
+        {
+          "path": "/import",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "requireActiveShopSubscription",
+            "multerMiddleware",
+            "importProducts"
+          ]
+        },
+        {
+          "path": "/import-jobs/:id",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "getProductImportJob"
+          ]
+        },
+        {
+          "path": "/update-ai",
+          "methods": [
+            "post"
+          ],
+          "handlers": [
+            "requireActiveShopSubscription",
+            "updateShopProductsAI"
+          ]
+        },
+        {
+          "path": "/ai-jobs/:id",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "getShopProductsAIJob"
+          ]
+        },
+        {
+          "path": "/:id",
+          "methods": [
+            "get"
+          ],
+          "handlers": [
+            "getProduct"
+          ]
+        },
+        {
+          "path": "/:id",
+          "methods": [
+            "put"
+          ],
+          "handlers": [
+            "requireActiveShopSubscription",
+            "updateShopProduct"
+          ]
+        },
+        {
+          "path": "/:id/archive",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "archiveShopProduct"
+          ]
+        },
+        {
+          "path": "/:id/restore",
+          "methods": [
+            "patch"
+          ],
+          "handlers": [
+            "restoreShopProduct"
+          ]
+        },
+        {
+          "path": "/:id/permanent",
+          "methods": [
+            "delete"
+          ],
+          "handlers": [
+            "hardDeleteShopProduct"
+          ]
+        },
+        {
+          "path": "/:id",
+          "methods": [
+            "delete"
+          ],
+          "handlers": [
+            "deleteShopProduct"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "<anonymous>",
+      "regexp": "^\\/?(?=\\/|$)"
+    }
+  ],
+  "notes": [
+    "Nested router paths must be joined with mount prefix.",
+    "Health included; diagnostics require separate gated inventory.",
+    "Behavior/status/request/response/authorization evidence must be added in phase 0."
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "type": "OBJECT",
+  "properties": {
+    "analysis": {
+      "type": "OBJECT",
+      "properties": {
+        "bodyShape": {
+          "type": "STRING"
+        },
+        "skinTone": {
+          "type": "STRING"
+        },
+        "styleMatch": {
+          "type": "STRING"
+        }
+      },
+      "required": [
+        "bodyShape",
+        "skinTone",
+        "styleMatch"
+      ]
+    },
+    "outfits": {
+      "type": "ARRAY",
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "id": {
+            "type": "STRING"
+          },
+          "title": {
+            "type": "STRING"
+          },
+          "score": {
+            "type": "NUMBER"
+          },
+          "items": {
+            "type": "ARRAY",
+            "items": {
+              "type": "OBJECT",
+              "properties": {
+                "productId": {
+                  "type": "STRING"
+                },
+                "reason": {
+                  "type": "STRING"
+                }
+              },
+              "required": [
+                "productId",
+                "reason"
+              ]
+            }
+          },
+          "whyItMatches": {
+            "type": "STRING"
+          },
+          "fitWarnings": {
+            "type": "ARRAY",
+            "items": {
+              "type": "STRING"
+            }
+          },
+          "fashionTips": {
+            "type": "ARRAY",
+            "items": {
+              "type": "STRING"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "score",
+          "items",
+          "whyItMatches",
+          "fitWarnings",
+          "fashionTips"
+        ]
+      }
+    },
+    "recommended_outfit": {
+      "type": "OBJECT",
+      "properties": {
+        "score": {
+          "type": "NUMBER"
+        },
+        "items": {
+          "type": "ARRAY",
+          "items": {
+            "type": "OBJECT",
+            "properties": {
+              "productId": {
+                "type": "STRING"
+              },
+              "reason": {
+                "type": "STRING"
+              }
+            },
+            "required": [
+              "productId",
+              "reason"
+            ]
+          }
+        },
+        "whyItMatches": {
+          "type": "STRING"
+        }
+      },
+      "required": [
+        "score",
+        "items",
+        "whyItMatches"
+      ]
+    },
+    "alternatives": {
+      "type": "ARRAY",
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "productId": {
+            "type": "STRING"
+          },
+          "reason": {
+            "type": "STRING"
+          }
+        },
+        "required": [
+          "productId",
+          "reason"
+        ]
+      }
+    },
+    "fitWarnings": {
+      "type": "ARRAY",
+      "items": {
+        "type": "STRING"
+      }
+    },
+    "fashionTips": {
+      "type": "ARRAY",
+      "items": {
+        "type": "STRING"
+      }
+    }
+  },
+  "required": [
+    "analysis",
+    "outfits",
+    "recommended_outfit",
+    "alternatives",
+    "fitWarnings",
+    "fashionTips"
+  ]
+}

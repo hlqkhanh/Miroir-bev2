@@ -1,0 +1,8 @@
+const fs=require('fs'),path=require('path'),{createRequire}=require('module');
+const source=path.resolve(__dirname,'../../miroir'),req=createRequire(path.join(source,'backend/package.json'));
+const env=req('dotenv').parse(fs.readFileSync(path.join(source,'backend/.env')));Object.assign(process.env,env,{GEMINI_EMBEDDING_RETRY_COUNT:'0',GEMINI_RETRY_COUNT:'0'});
+function safe(value){let text=String(value);for(const[k,v]of Object.entries(env))if(/KEY|SECRET|PASSWORD|TOKEN|MONGODB_URI/.test(k)&&v)text=text.split(v).join('[REDACTED]');return text;}
+(async()=>{const gemini=await import(require('url').pathToFileURL(path.join(source,'backend/modules/styling/infrastructure/gemini.js')).href);let results=[];
+try{let values=await gemini.generateEmbedding('Casual shirt and pants for office, neutral colors.');results.push({name:'Node existing embedding adapter',status:'passed',dimensions:values.length});}catch(e){results.push({name:'Node existing embedding adapter',status:'failed',error:safe(e.message),statusCode:e.statusCode||e.response?.status});}
+try{let r=await req('axios').post('https://generativelanguage.googleapis.com/v1beta/models/'+env.GEMINI_GENERATION_MODEL+':generateContent?key='+env.GEMINI_API_KEY,{contents:[{parts:[{text:'Return JSON {"ok":true}.'}]}]},{timeout:30000});results.push({name:'Node configured generation',status:'passed'});}catch(e){results.push({name:'Node configured generation',status:'failed',statusCode:e.response?.status,error:safe(e.response?.data?.error?.message||e.message)});}
+fs.writeFileSync(path.resolve(__dirname,'../work/live-node-reference.json'),JSON.stringify(results,null,2));console.log(JSON.stringify(results,null,2));})().catch(e=>{console.error(safe(e.message));process.exitCode=1;});

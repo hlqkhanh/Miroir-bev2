@@ -1,0 +1,28 @@
+Viết báo cáo tư vấn chiến lược kinh doanh cho shop. BẮT BUỘC TRẢ VỀ JSON theo cấu trúc sau (không kèm markdown block, chỉ trả về JSON thuần hợp lệ):
+{
+  "style": {
+    "topStyles": [{"name": "Tên", "count": 0, "percentage": 0}],
+    "customerProfile": {
+      "topGender": {"name": "Tên", "count": 0, "percentage": 0},
+      "topBodyShape": {"name": "Tên", "count": 0, "percentage": 0}
+    },
+    "favoriteColors": [{"name": "Tên màu", "count": 0, "hex": "#ffffff"}],
+    "advice": "Nhận định..."
+  },
+  "budget": {
+    "segments": [{"name": "Khoảng giá", "count": 0, "percentage": 0}],
+    "aov": "0 VND",
+    "insight": "Nhận định..."
+  },
+  "priorities": [
+    {
+      "id": 1,
+      "title": "Chiến lược...",
+      "evidences": ["Bằng chứng 1"],
+      "impact": {"revenue": "0 VND", "description": "Mô tả"},
+      "action": "Chi tiết hành động",
+      "actionLabel": "Đề xuất"
+    }
+  ],
+  "additionalAdvice": "Các lời khuyên khác bằng Markdown..."
+}

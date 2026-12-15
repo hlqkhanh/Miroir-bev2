@@ -1,0 +1,256 @@
+{
+  "uid": "miroir-ai-circuits",
+  "title": "Miroir — AI Circuit Breakers",
+  "schemaVersion": 41,
+  "version": 1,
+  "tags": [
+    "miroir",
+    "provisioned",
+    "resilience4j"
+  ],
+  "timezone": "browser",
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Scope and interpretation",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 4
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "Four in-memory circuits per process: Gemini generation, embedding, PiAPI create and status. Each instance decides independently. State gauges: 1 = active state, 0 = inactive. Failure/slow rate -1 means not enough calls. HTTP calls only; pending/failed async task status is not a transport failure. This dashboard scrapes the two APIs; worker events are logged separately. No user, task, model text, URLs or key labels."
+      }
+    },
+    {
+      "id": 2,
+      "title": "Active states (1 = active)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "miroir-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "resilience4j_circuitbreaker_state{job=\"miroir-api\",state=~\"closed|open|half_open|disabled\"}",
+          "legendFormat": "{{name}} {{instance}} {{state}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Provider HTTP calls / second",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "miroir-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (instance,name,kind) (rate(resilience4j_circuitbreaker_calls_seconds_count{job=\"miroir-api\"}[$__rate_interval]))",
+          "legendFormat": "{{name}} {{instance}} {{kind}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Failure rate (-1 = insufficient calls)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "miroir-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "resilience4j_circuitbreaker_failure_rate{job=\"miroir-api\"}",
+          "legendFormat": "{{name}} {{instance}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Slow call rate (-1 = insufficient calls)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "miroir-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "resilience4j_circuitbreaker_slow_call_rate{job=\"miroir-api\"}",
+          "legendFormat": "{{name}} {{instance}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Short-circuited calls / second",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "miroir-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (instance,name) (rate(resilience4j_circuitbreaker_not_permitted_calls_total{job=\"miroir-api\"}[$__rate_interval]))",
+          "legendFormat": "{{name}} {{instance}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Mean HTTP call duration",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "miroir-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (instance,name) (rate(resilience4j_circuitbreaker_calls_seconds_sum{job=\"miroir-api\"}[$__rate_interval])) / clamp_min(sum by (instance,name) (rate(resilience4j_circuitbreaker_calls_seconds_count{job=\"miroir-api\"}[$__rate_interval])),0.000001)",
+          "legendFormat": "{{name}} {{instance}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    }
+  ]
+}

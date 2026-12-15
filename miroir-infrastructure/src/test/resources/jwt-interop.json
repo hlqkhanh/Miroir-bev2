@@ -1,0 +1,7 @@
+{
+  "secret": "native-java-node-interop-fixture-secret",
+  "password": "Miroir-Interop-2026!",
+  "hash": "$2b$12$x/IV20fBQGgK3dAW22N7aOKflvga9Z0VN/tAOqCz9tOPL0SJt25Vq",
+  "valid": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJmaXh0dXJlLXVzZXIiLCJyb2xlIjoidXNlciIsImVtYWlsIjoiZml4dHVyZUBtaXJvaXIudGVzdCIsImlhdCI6MTAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.2KXbG0kG2uz9LeVRULcTX9UtbvmpxyR5SCShqRPvhrg",
+  "expired": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJmaXh0dXJlLXVzZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTAwMCwiZXhwIjoxMDAxfQ.R71rreBtO6evROnw83Ki5tyLDpPao-yvNYOoyz8pHEM"
+}

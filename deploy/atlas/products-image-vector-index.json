@@ -1,0 +1,42 @@
+{
+  "name": "products_image_embedding_index",
+  "type": "vectorSearch",
+  "definition": {
+    "fields": [
+      {
+        "type": "vector",
+        "path": "imageEmbedding",
+        "numDimensions": 768,
+        "similarity": "cosine"
+      },
+      {
+        "type": "filter",
+        "path": "shopId"
+      },
+      {
+        "type": "filter",
+        "path": "status"
+      },
+      {
+        "type": "filter",
+        "path": "price"
+      },
+      {
+        "type": "filter",
+        "path": "gender"
+      },
+      {
+        "type": "filter",
+        "path": "imageEmbeddingUsable"
+      },
+      {
+        "type": "filter",
+        "path": "imageEmbeddingModel"
+      },
+      {
+        "type": "filter",
+        "path": "imageEmbeddingDimensions"
+      }
+    ]
+  }
+}

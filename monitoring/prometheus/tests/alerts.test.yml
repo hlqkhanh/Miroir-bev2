@@ -1,0 +1,54 @@
+rule_files:
+  - /etc/prometheus/alerts.yml
+evaluation_interval: 15s
+tests:
+  - name: Scrape outage fires after one minute
+    interval: 15s
+    input_series:
+      - series: 'up{job="miroir-api",instance="test-api"}'
+        values: '0+0x8'
+    alert_rule_test:
+      - eval_time: 75s
+        alertname: MiroirApiDown
+        exp_alerts:
+          - exp_labels:
+              job: miroir-api
+              instance: test-api
+              severity: critical
+            exp_annotations:
+              summary: Miroir API metrics cannot be scraped
+              description: Check the backend process, metrics token and scrape target.
+
+  - name: A healthy backend does not trigger an availability alarm
+    interval: 15s
+    input_series:
+      - series: 'up{job="miroir-api",instance="test-api"}'
+        values: '1+0x12'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: MiroirApiDown
+        exp_alerts: []
+
+  - name: Sustained high 5xx traffic fires an error rate alarm
+    interval: 15s
+    input_series:
+      - series: 'http_server_requests_seconds_count{job="miroir-api",uri="/api/catalog/products",status="500"}'
+        values: '0+10x48'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: MiroirApiHighErrorRate
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: Over 5% API requests failed with HTTP 5xx
+
+  - name: One error without ongoing traffic does not fire a high rate alarm
+    interval: 15s
+    input_series:
+      - series: 'http_server_requests_seconds_count{job="miroir-api",uri="/api/catalog/products",status="500"}'
+        values: '1+0x48'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: MiroirApiHighErrorRate
+        exp_alerts: []

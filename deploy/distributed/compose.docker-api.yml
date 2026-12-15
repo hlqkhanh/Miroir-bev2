@@ -1,0 +1,39 @@
+# Overlay: Nginx and the two APIs communicate on the Compose bridge.
+# The worker remains a native process managed by start-distributed.ps1.
+x-api: &api
+  image: eclipse-temurin:21.0.12.1_1-jre@sha256:f37956012e0cb88400e5b3689aeae2d2d735364c1922ae2225536163b5a99f56
+  restart: unless-stopped
+  working_dir: /app
+  command: ["java", "-Xms64m", "-Xmx512m", "-jar", "/app/miroir.jar"]
+  volumes:
+    - ../../work/distributed/miroir.jar:/app/miroir.jar:ro
+  env_file:
+    - path: ../../work/distributed/docker-api.env
+      format: raw
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  mem_limit: 1g
+  stop_grace_period: 40s
+services:
+  gateway:
+    volumes:
+      - ./nginx.docker-api.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api-1
+      - api-2
+  api-1:
+    <<: *api
+    ports:
+      - "127.0.0.1:5101:5101"
+    environment:
+      INSTANCE_ID: api-1
+      PORT: "5101"
+      MANAGEMENT_PORT: "5101"
+  api-2:
+    <<: *api
+    ports:
+      - "127.0.0.1:5102:5102"
+    environment:
+      INSTANCE_ID: api-2
+      PORT: "5102"
+      MANAGEMENT_PORT: "5102"

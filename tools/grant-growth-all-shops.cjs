@@ -1,0 +1,17 @@
+// Explicit user request: grant the highest existing plan to owners of all shops.
+// Uses the real admin grant API; no PayOS payment is created or paid.
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{createRequire}=require('module');
+const root=path.resolve(__dirname,'..'),source=path.resolve(root,'../miroir'),req=createRequire(path.join(source,'backend/package.json')),env=req('dotenv').parse(fs.readFileSync(path.join(source,'backend/.env'))),{MongoClient,BSON}=req('mongodb');
+const reportPath=path.join(root,'work/growth-upgrade-report.json');
+const safe=s=>{let value=String(s);for(const[k,v]of Object.entries(env))if(/KEY|SECRET|PASSWORD|TOKEN|MONGODB_URI/.test(k)&&v)value=value.split(v).join('[REDACTED]');return value;};
+(async()=>{const client=new MongoClient(env.MONGODB_URI);await client.connect();const results=[];try{
+const db=client.db(env.MONGODB_DB_NAME),shops=await db.collection('shops').find({ownerId:{$type:'string'}}).project({id:1,ownerId:1,status:1,slug:1}).toArray(),ids=[...new Set(shops.map(s=>s.ownerId))],owners=await db.collection('shop_owners').find({id:{$in:ids}}).project({id:1,status:1,subscription:1}).toArray();
+const run=Date.now();fs.writeFileSync(path.join(root,'work/growth-before-'+run+'.bson'),BSON.serialize({at:new Date(),shops,owners}));
+const login=await fetch('http://127.0.0.1:5003/api/admin-auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:env.ADMIN_EMAIL,password:env.ADMIN_PASSWORD}),signal:AbortSignal.timeout(15000)});let auth=await login.json();assert.equal(login.status,200,'Configured admin login failed; no grants submitted');assert(auth.token);
+for(const ownerId of ids){const owner=owners.find(o=>o.id===ownerId);let row={ownerId,shopCount:shops.filter(s=>s.ownerId===ownerId).length};
+try{if(!owner){row.status='missing-owner';}else if(owner.status!=='active'){row.status='blocked-owner-status';row.ownerStatus=owner.status;}else if(owner.subscription?.planCode==='GROWTH'&&owner.subscription.status==='active'&&new Date(owner.subscription.expiresAt)>new Date()){row.status='already-growth';}
+else{let r=await fetch('http://127.0.0.1:5003/api/admin/shop-owners/'+encodeURIComponent(ownerId)+'/grant-plan',{method:'POST',headers:{Authorization:'Bearer '+auth.token,'Content-Type':'application/json'},body:JSON.stringify({planCode:'GROWTH'}),signal:AbortSignal.timeout(30000)});let body=await r.json();row.httpStatus=r.status;if(r.status===201){row.status='upgraded';row.grant=body.grant;}else{row.status='blocked';row.message=safe(body.message);}}}
+catch(e){row.status='failed';row.message=safe(e.message);}results.push(row);fs.writeFileSync(reportPath,JSON.stringify({at:new Date().toISOString(),shopCount:shops.length,ownerCount:ids.length,beforeSnapshot:'growth-before-'+run+'.bson',results},null,2));console.log(row.status,'owner',ownerId);}
+const after=await db.collection('shop_owners').find({id:{$in:ids}}).project({id:1,status:1,subscription:1}).toArray();fs.writeFileSync(path.join(root,'work/growth-after-'+run+'.bson'),BSON.serialize({at:new Date(),owners:after}));
+console.log(JSON.stringify({shopCount:shops.length,ownerCount:ids.length,upgraded:results.filter(r=>r.status==='upgraded').length,alreadyGrowth:results.filter(r=>r.status==='already-growth').length,blocked:results.filter(r=>!['upgraded','already-growth'].includes(r.status)).length},null,2));
+}finally{await client.close();}})().catch(e=>{console.error(safe(e.message));process.exitCode=1;});
